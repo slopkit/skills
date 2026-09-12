@@ -13,10 +13,14 @@ Personal skills for technical writing with coding agents.
 - `write-tech-pr-comment`
 - `write-tech-pr-description`
 - `write-tech-commit-message`
+- `refining-skills`
 
-Each skill is user-invoked. Name the skill when you want the agent to apply it.
-The focused skills load the shared evidence and style rules from
+Each write-tech skill is user-invoked. Name the skill when you want the agent
+to apply it. The focused skills load the shared evidence and style rules from
 `write-tech-core`.
+
+`refining-skills` is for improving an existing skill from a bad example and a
+comment.
 
 ## Install
 
