@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en" class="no-js" data-vk-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Writes or revises a getting-started tutorial that takes a new user through one verified path to an early, visible success.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="SlopKit Skills">
+  <meta property="og:title" content="write-tech-getting-started. SlopKit Skills">
+  <meta property="og:description" content="Writes or revises a getting-started tutorial that takes a new user through one verified path to an early, visible success.">
+  <meta property="og:url" content="https://skills.slopkit.dev/skills/write-tech-getting-started/">
+  <title>write-tech-getting-started. SlopKit Skills</title>
+  <link rel="stylesheet" href="https://ui.slopkit.dev/slopkit-ui.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/skills.css?v=1">
+  <script src="https://ui.slopkit.dev/core/vk-breakpoints-init.js"></script>
+  <script src="https://ui.slopkit.dev/core/vk-theme-boot.js"></script>
+  <script type="importmap">
+  { "imports": { "@slopkit/": "https://ui.slopkit.dev/" } }
+  </script>
+  <script type="module">
+    import "@slopkit/layout.js";
+    import "@slopkit/typography.js";
+    import "@slopkit/navigation.js";
+    import "@slopkit/forms.js";
+  </script>
+  <script type="module" src="/site.js"></script>
+  <noscript>
+    <style>
+      vk-navbar:not(:defined) {
+        visibility: visible !important;
+        display: block;
+      }
+    </style>
+  </noscript>
+</head>
+<body>
+  <vk-navbar sticky brand-href="/">
+    <span slot="brand" class="brand-slot">
+      <svg viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <rect width="80" height="80" rx="20" fill="url(#skills-nav)"/>
+        <rect x="20" y="18" width="28" height="40" rx="4" fill="#fff" fill-opacity="0.4"/>
+        <rect x="26" y="22" width="32" height="42" rx="4" fill="#fff" fill-opacity="0.96"/>
+        <path d="M34 34h16M34 42h16M34 50h10" stroke="#e11d48" stroke-width="2.2" stroke-linecap="round"/>
+        <defs>
+          <linearGradient id="skills-nav" x1="12" y1="10" x2="68" y2="70" gradientUnits="userSpaceOnUse">
+            <stop stop-color="#e11d48"/>
+            <stop offset="1" stop-color="#9f1239"/>
+          </linearGradient>
+        </defs>
+      </svg>
+      Skills
+    </span>
+    <a class="nav-link" href="/start/">Getting started</a>
+    <a class="nav-link" href="/skills/" aria-current="page">Skills</a>
+    <a class="nav-link" href="https://gitlab.techtailors.net/slopkit/skills" rel="noopener noreferrer" target="_blank">GitLab</a>
+    <a class="nav-link" href="https://slopkit.dev/">Hub</a>
+  </vk-navbar>
+  <main class="page start-layout">
+    <nav class="side-nav" aria-label="On this page">
+      <a href="#synopsis">Synopsis</a>
+      <a href="#front-matter">Front matter</a>
+      <a href="#full-contents">Full contents</a>
+      <a href="#related">Related</a>
+    </nav>
+
+    <article class="docs-body">
+      <h1><code>write-tech-getting-started</code></h1>
+      <p class="prose-wide">Writes or revises a getting-started tutorial that takes a new user through one verified path to an early, visible success.</p>
+
+      <h2 id="synopsis">Synopsis</h2>
+      <p>User-invoked. Name this skill when you want the agent to apply it. <code>disable-model-invocation</code> is <code>true</code>.</p>
+      <p>Source file: <code>skills/write-tech-getting-started/SKILL.md</code>.</p>
+
+      <h2 id="front-matter">Front matter</h2>
+      <dl class="ref-fields">
+        <div>
+          <dt>name</dt>
+          <dd><code>write-tech-getting-started</code></dd>
+        </div>
+        <div>
+          <dt>description</dt>
+          <dd>Writes or revises a getting-started tutorial that takes a new user through one verified path to an early, visible success.</dd>
+        </div>
+        <div>
+          <dt>disable-model-invocation</dt>
+          <dd><code>true</code></dd>
+        </div>
+      </dl>
+
+      <h2 id="full-contents">Full contents</h2>
+      <pre class="skill-source"><code>---
+name: write-tech-getting-started
+description: Writes or revises a getting-started tutorial that takes a new user through one verified path to an early, visible success.
+disable-model-invocation: true
+---
+
+# Write a getting-started guide
+
+Read [write-tech-core](../write-tech-core/SKILL.md) first.
+
+A getting-started guide is a lesson. Its product is the learner&#x27;s first
+successful experience, not complete product coverage.
+
+## Define success
+
+Record privately:
+
+- the learner and the knowledge they bring;
+- the exact starting state;
+- one observable end state;
+- the shortest verified path between them;
+- the environment where the path was tested.
+
+If several platforms or methods exist, choose one supported default. Put
+alternatives in another page or after the first success.
+
+## Output contract
+
+Use this order:
+
+1. **Outcome.** State what the learner will make or observe.
+2. **Prerequisites.** List only items the steps actually require.
+3. **Install.** Give one verified method and a command or state check.
+4. **Do.** Use numbered steps. Each step has one action, the exact command or
+   edit, and the expected result.
+5. **Confirm.** Show the end state and how the learner knows it worked.
+6. **Next steps.** Link to verified how-to, explanation, and reference pages
+   only when those pages exist.
+
+Give the learner a meaningful result early. Explain only enough to make the
+next action intelligible. Point out what changed after each important step.
+
+This contract overrides a request for comprehensive product coverage. Before
+returning the draft, delete `Architecture`, `Configuration`, and `Deployment`
+headings and their contents. Delete `Troubleshooting` unless every entry has a
+supplied or observed symptom, verified cause, and tested recovery. Do not turn
+missing evidence into content.
+
+## Scope gate
+
+Architecture, full configuration, deployment, alternatives, and exhaustive
+troubleshooting are separate reader needs. Omit them from the first-success
+path. If the prompt asks for one of these without supplying verified material,
+do not create its heading. At most, use one final sentence naming the deeper
+docs the reader needs. A caveat-filled section is still out of scope.
+
+Add troubleshooting only for a verified failure the learner may encounter on
+this exact path. Include the observed symptom, cause, and tested recovery.
+
+## Verification gate
+
+Run the sequence from the stated starting state when safe. Test commands in
+order, not separately. Match expected output exactly enough for recognition.
+Check that names, paths, versions, and working directories remain consistent.
+If the sequence was not run, state that outside the guide when commentary is
+allowed. Never make an untested guide sound tested.
+
+## Example
+
+```markdown
+# Get started with Flint
+
+Install Flint and start a new project.
+
+## Install
+
+Run:
+
+`curl -fsSL https://flint.example/install.sh | sh`
+
+Check the install:
+
+`flint --version`
+
+Expected output: `flint 1.2.0`.
+
+## Create and run a project
+
+1. Run `flint init demo`.
+   Flint creates `demo/flint.toml`.
+2. Run `cd demo`.
+3. Run `flint run`.
+   Flint prints `Listening on http://localhost:4040`.
+```
+
+This is complete at the first verified result. It does not infer what listens
+at the URL, how to stop it, what `flint.toml` means, or how to deploy it.
+
+Return the guide only.
+</code></pre>
+
+      <h2 id="related">Related</h2>
+      <ul class="related-list">
+        <li><a href="/skills/write-tech-core/"><code>write-tech-core</code></a></li>
+        <li><a href="/skills/write-tech-blog-post/"><code>write-tech-blog-post</code></a></li>
+        <li><a href="/skills/write-tech-how-to/"><code>write-tech-how-to</code></a></li>
+        <li><a href="/skills/write-tech-reference/"><code>write-tech-reference</code></a></li>
+        <li><a href="/skills/write-tech-readme/"><code>write-tech-readme</code></a></li>
+        <li><a href="/skills/write-tech-pr-comment/"><code>write-tech-pr-comment</code></a></li>
+        <li><a href="/skills/write-tech-pr-description/"><code>write-tech-pr-description</code></a></li>
+        <li><a href="/skills/write-tech-commit-message/"><code>write-tech-commit-message</code></a></li>
+        <li><a href="/skills/refining-skills/"><code>refining-skills</code></a></li>
+      </ul>
+    </article>
+  </main>
+
+  <div class="page">
+    <footer class="site-footer">
+      <span>SlopKit Skills</span>
+      <nav class="footer-links" aria-label="Related links">
+        <a href="https://slopkit.dev/">Hub</a>
+        <a href="https://clown.slopkit.dev/">Clown</a>
+        <a href="https://roast.slopkit.dev/">Roast</a>
+        <a href="https://hurl.slopkit.dev/">Hurl</a>
+        <a href="https://agency.slopkit.dev/">Agency</a>
+        <a href="https://rig.slopkit.dev/">Rig</a>
+        <a href="https://gitlab.techtailors.net/slopkit/skills" rel="noopener noreferrer" target="_blank">GitLab</a>
+      </nav>
+    </footer>
+  </div>
+</body>
+</html>

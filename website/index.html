@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en" class="no-js" data-vk-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Install user-invoked writing skills for Cursor. Getting started, how-to, reference, README, pull requests, and commits.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="SlopKit Skills">
+  <meta property="og:title" content="Skills. Tell the agent which writing job this is">
+  <meta property="og:description" content="Install user-invoked writing skills for Cursor. Getting started, how-to, reference, README, pull requests, and commits.">
+  <meta property="og:url" content="https://skills.slopkit.dev/">
+  <title>Skills. Tell the agent which writing job this is</title>
+  <link rel="stylesheet" href="https://ui.slopkit.dev/slopkit-ui.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/skills.css?v=1">
+  <script src="https://ui.slopkit.dev/core/vk-breakpoints-init.js"></script>
+  <script src="https://ui.slopkit.dev/core/vk-theme-boot.js"></script>
+  <script type="importmap">
+  { "imports": { "@slopkit/": "https://ui.slopkit.dev/" } }
+  </script>
+  <script type="module">
+    import "@slopkit/layout.js";
+    import "@slopkit/typography.js";
+    import "@slopkit/navigation.js";
+    import "@slopkit/forms.js";
+  </script>
+  <script type="module" src="/site.js"></script>
+  <noscript>
+    <style>
+      vk-navbar:not(:defined) {
+        visibility: visible !important;
+        display: block;
+      }
+    </style>
+  </noscript>
+</head>
+<body>
+  <vk-navbar sticky brand-href="/">
+    <span slot="brand" class="brand-slot">
+      <svg viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <rect width="80" height="80" rx="20" fill="url(#skills-nav)"/>
+        <rect x="20" y="18" width="28" height="40" rx="4" fill="#fff" fill-opacity="0.4"/>
+        <rect x="26" y="22" width="32" height="42" rx="4" fill="#fff" fill-opacity="0.96"/>
+        <path d="M34 34h16M34 42h16M34 50h10" stroke="#e11d48" stroke-width="2.2" stroke-linecap="round"/>
+        <defs>
+          <linearGradient id="skills-nav" x1="12" y1="10" x2="68" y2="70" gradientUnits="userSpaceOnUse">
+            <stop stop-color="#e11d48"/>
+            <stop offset="1" stop-color="#9f1239"/>
+          </linearGradient>
+        </defs>
+      </svg>
+      Skills
+    </span>
+    <a class="nav-link" href="/start/">Getting started</a>
+    <a class="nav-link" href="/skills/">Skills</a>
+    <a class="nav-link" href="https://gitlab.techtailors.net/slopkit/skills" rel="noopener noreferrer" target="_blank">GitLab</a>
+    <a class="nav-link" href="https://slopkit.dev/">Hub</a>
+  </vk-navbar>
+
+  <main class="page">
+    <section class="hero">
+      <div>
+        <p class="eyebrow">SlopKit Skills</p>
+        <h1>Name the document type</h1>
+        <p class="lede">
+          Ten Cursor skills for technical writing. Name the skill when you want
+          it applied. The write-tech set loads shared evidence rules from
+          <code>write-tech-core</code>.
+        </p>
+        <div class="actions">
+          <a class="vk-btn" href="/start/">Get them installed</a>
+          <a class="vk-btn vk-btn--secondary" href="/skills/">Skill reference</a>
+          <a class="vk-btn vk-btn--ghost" href="https://gitlab.techtailors.net/slopkit/skills" rel="noopener noreferrer" target="_blank">Source</a>
+        </div>
+        <pre class="install-cmd">npx skills add https://gitlab.techtailors.net/slopkit/skills.git \
+  --agent cursor \
+  --skill '*' \
+  --yes</pre>
+      </div>
+      <div class="sheet" aria-label="Skills in this pack">
+        <div class="sheet-head">
+          <p>Pack</p>
+          <p>10 skills</p>
+        </div>
+        <ol>
+          <li>
+            <a href="/skills/write-tech-core/">
+              <span class="sheet-n">01</span>
+              <span>
+                <span class="sheet-name">write-tech-core</span>
+                <span class="sheet-desc">Shared evidence, audience, and verification rules.</span>
+              </span>
+            </a>
+          </li>
+          <li>
+            <a href="/skills/write-tech-blog-post/">
+              <span class="sheet-n">02</span>
+              <span>
+                <span class="sheet-name">write-tech-blog-post</span>
+                <span class="sheet-desc">One claim, verified examples, an authorial voice.</span>
+              </span>
+            </a>
+          </li>
+          <li>
+            <a href="/skills/write-tech-getting-started/">
+              <span class="sheet-n">03</span>
+              <span>
+                <span class="sheet-name">write-tech-getting-started</span>
+                <span class="sheet-desc">One verified path to a first visible success.</span>
+              </span>
+            </a>
+          </li>
+          <li>
+            <a href="/skills/write-tech-how-to/">
+              <span class="sheet-n">04</span>
+              <span>
+                <span class="sheet-name">write-tech-how-to</span>
+                <span class="sheet-desc">One task, exact commands, a check at the end.</span>
+              </span>
+            </a>
+          </li>
+          <li>
+            <a href="/skills/write-tech-reference/">
+              <span class="sheet-n">05</span>
+              <span>
+                <span class="sheet-name">write-tech-reference</span>
+                <span class="sheet-desc">Lookup pages for commands, APIs, and schemas.</span>
+              </span>
+            </a>
+          </li>
+          <li>
+            <a href="/skills/write-tech-readme/">
+              <span class="sheet-n">06</span>
+              <span>
+                <span class="sheet-name">write-tech-readme</span>
+                <span class="sheet-desc">Repository front door: try, use, navigate.</span>
+              </span>
+            </a>
+          </li>
+          <li>
+            <a href="/skills/write-tech-pr-comment/">
+              <span class="sheet-n">07</span>
+              <span>
+                <span class="sheet-name">write-tech-pr-comment</span>
+                <span class="sheet-desc">Review comments that ask for a change.</span>
+              </span>
+            </a>
+          </li>
+          <li>
+            <a href="/skills/write-tech-pr-description/">
+              <span class="sheet-n">08</span>
+              <span>
+                <span class="sheet-name">write-tech-pr-description</span>
+                <span class="sheet-desc">Title and body for the review, not the diff.</span>
+              </span>
+            </a>
+          </li>
+          <li>
+            <a href="/skills/write-tech-commit-message/">
+              <span class="sheet-n">09</span>
+              <span>
+                <span class="sheet-name">write-tech-commit-message</span>
+                <span class="sheet-desc">Subject and body for one coherent change.</span>
+              </span>
+            </a>
+          </li>
+          <li>
+            <a href="/skills/refining-skills/">
+              <span class="sheet-n">10</span>
+              <span>
+                <span class="sheet-name">refining-skills</span>
+                <span class="sheet-desc">Patch a skill from a failing example, then re-run it.</span>
+              </span>
+            </a>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>What you install</h2>
+      <p class="section-lede">The pack is GitLab <code>slopkit/skills</code>. Cursor copies each skill into <code>./.agents/skills/</code>.</p>
+      <div class="split">
+        <article class="panel">
+          <h3>write-tech</h3>
+          <p>Nine skills. You name the one you want. Each focused skill loads <code>write-tech-core</code> first. Claims need a source. Missing facts stay out of the draft.</p>
+        </article>
+        <article class="panel">
+          <h3>refining-skills</h3>
+          <p>Use it when a skill already exists and someone shows a bad output plus what was wrong. Diagnose, reproduce, patch, verify. Do not edit from the comment alone.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="close">
+      <h2>Install them in this project</h2>
+      <p>The getting-started path uses <code>npx skills add</code> for Cursor, then <code>npx skills list --agent cursor</code>. Ten names is the check.</p>
+      <div class="actions">
+        <a class="vk-btn" href="/start/">Get them installed</a>
+        <a class="vk-btn vk-btn--secondary" href="/skills/">Skill reference</a>
+      </div>
+    </section>
+
+    <footer class="site-footer">
+      <span>SlopKit Skills</span>
+      <nav class="footer-links" aria-label="Related links">
+        <a href="https://slopkit.dev/">Hub</a>
+        <a href="https://clown.slopkit.dev/">Clown</a>
+        <a href="https://roast.slopkit.dev/">Roast</a>
+        <a href="https://hurl.slopkit.dev/">Hurl</a>
+        <a href="https://agency.slopkit.dev/">Agency</a>
+        <a href="https://rig.slopkit.dev/">Rig</a>
+        <a href="https://gitlab.techtailors.net/slopkit/skills" rel="noopener noreferrer" target="_blank">GitLab</a>
+      </nav>
+    </footer>
+  </main>
+</body>
+</html>

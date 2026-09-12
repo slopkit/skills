@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en" class="no-js" data-vk-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Writes or revises a precise, scannable reference page for a command, API, configuration surface, schema, or other technical interface.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="SlopKit Skills">
+  <meta property="og:title" content="write-tech-reference. SlopKit Skills">
+  <meta property="og:description" content="Writes or revises a precise, scannable reference page for a command, API, configuration surface, schema, or other technical interface.">
+  <meta property="og:url" content="https://skills.slopkit.dev/skills/write-tech-reference/">
+  <title>write-tech-reference. SlopKit Skills</title>
+  <link rel="stylesheet" href="https://ui.slopkit.dev/slopkit-ui.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/skills.css?v=1">
+  <script src="https://ui.slopkit.dev/core/vk-breakpoints-init.js"></script>
+  <script src="https://ui.slopkit.dev/core/vk-theme-boot.js"></script>
+  <script type="importmap">
+  { "imports": { "@slopkit/": "https://ui.slopkit.dev/" } }
+  </script>
+  <script type="module">
+    import "@slopkit/layout.js";
+    import "@slopkit/typography.js";
+    import "@slopkit/navigation.js";
+    import "@slopkit/forms.js";
+  </script>
+  <script type="module" src="/site.js"></script>
+  <noscript>
+    <style>
+      vk-navbar:not(:defined) {
+        visibility: visible !important;
+        display: block;
+      }
+    </style>
+  </noscript>
+</head>
+<body>
+  <vk-navbar sticky brand-href="/">
+    <span slot="brand" class="brand-slot">
+      <svg viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <rect width="80" height="80" rx="20" fill="url(#skills-nav)"/>
+        <rect x="20" y="18" width="28" height="40" rx="4" fill="#fff" fill-opacity="0.4"/>
+        <rect x="26" y="22" width="32" height="42" rx="4" fill="#fff" fill-opacity="0.96"/>
+        <path d="M34 34h16M34 42h16M34 50h10" stroke="#e11d48" stroke-width="2.2" stroke-linecap="round"/>
+        <defs>
+          <linearGradient id="skills-nav" x1="12" y1="10" x2="68" y2="70" gradientUnits="userSpaceOnUse">
+            <stop stop-color="#e11d48"/>
+            <stop offset="1" stop-color="#9f1239"/>
+          </linearGradient>
+        </defs>
+      </svg>
+      Skills
+    </span>
+    <a class="nav-link" href="/start/">Getting started</a>
+    <a class="nav-link" href="/skills/" aria-current="page">Skills</a>
+    <a class="nav-link" href="https://gitlab.techtailors.net/slopkit/skills" rel="noopener noreferrer" target="_blank">GitLab</a>
+    <a class="nav-link" href="https://slopkit.dev/">Hub</a>
+  </vk-navbar>
+  <main class="page start-layout">
+    <nav class="side-nav" aria-label="On this page">
+      <a href="#synopsis">Synopsis</a>
+      <a href="#front-matter">Front matter</a>
+      <a href="#full-contents">Full contents</a>
+      <a href="#related">Related</a>
+    </nav>
+
+    <article class="docs-body">
+      <h1><code>write-tech-reference</code></h1>
+      <p class="prose-wide">Writes or revises a precise, scannable reference page for a command, API, configuration surface, schema, or other technical interface.</p>
+
+      <h2 id="synopsis">Synopsis</h2>
+      <p>User-invoked. Name this skill when you want the agent to apply it. <code>disable-model-invocation</code> is <code>true</code>.</p>
+      <p>Source file: <code>skills/write-tech-reference/SKILL.md</code>.</p>
+
+      <h2 id="front-matter">Front matter</h2>
+      <dl class="ref-fields">
+        <div>
+          <dt>name</dt>
+          <dd><code>write-tech-reference</code></dd>
+        </div>
+        <div>
+          <dt>description</dt>
+          <dd>Writes or revises a precise, scannable reference page for a command, API, configuration surface, schema, or other technical interface.</dd>
+        </div>
+        <div>
+          <dt>disable-model-invocation</dt>
+          <dd><code>true</code></dd>
+        </div>
+      </dl>
+
+      <h2 id="full-contents">Full contents</h2>
+      <pre class="skill-source"><code>---
+name: write-tech-reference
+description: Writes or revises a precise, scannable reference page for a command, API, configuration surface, schema, or other technical interface.
+disable-model-invocation: true
+---
+
+# Write a reference page
+
+Read [write-tech-core](../write-tech-core/SKILL.md) first.
+
+Reference describes technical machinery so readers can look up exact behavior.
+It does not teach a first experience or lead readers through a task.
+
+## Establish the contract
+
+Record privately:
+
+- the exact interface and version or source revision;
+- its canonical name and signature;
+- every supplied argument, field, option, type, unit, default, constraint,
+  return value, output, error, and side effect;
+- which examples were verified.
+
+Treat source code, generated schemas, tests, and observed output as stronger
+evidence than nearby prose. Resolve conflicts or state a narrow version
+boundary. Never merge behavior from different versions.
+
+## Output contract
+
+Use this order when the evidence supports each part:
+
+1. Exact interface name and a one-sentence factual summary.
+2. Canonical synopsis, signature, or schema.
+3. Arguments, fields, and options in the interface&#x27;s natural order.
+4. Output, return values, exit status, errors, and side effects.
+5. Minimal verified examples.
+6. Related reference entries that actually exist.
+
+For each entry, preserve the difference between required and optional, unset
+and false, default and example, bytes and characters, and input and output.
+State types, units, defaults, ranges, and constraints only when sourced. Use
+the same terms and notation throughout.
+
+This contract overrides a request to fill a standard template. Before
+returning the page, delete headings with no verified content. Do not inventory
+unknown aliases, environment variables, precedence rules, errors, internals,
+edge cases, or related commands. Do not replace missing facts with &quot;not
+verified&quot; sections. Absence of evidence is not an interface guarantee.
+
+## Examples and prose
+
+Examples are executable claims. Include only inputs and outputs established by
+tests, observation, or supplied substitution rules. Keep placeholders visibly
+distinct from literal values.
+
+Write for lookup: short paragraphs, parallel entry descriptions, and stable
+heading names. Put shared semantics once before the entries they govern. Link
+to a tutorial, how-to, or explanation instead of embedding it.
+
+## Verification gate
+
+Compare every identifier and literal with the source. Check copied signatures,
+defaults, types, units, output streams, exit codes, and example results. Run
+examples when safe. Mark version-specific behavior at the smallest useful
+scope.
+
+## Example
+
+```markdown
+# `flint cache`
+
+## Synopsis
+
+`flint cache [--ttl SECONDS] PATH`
+
+## Arguments
+
+`PATH`
+: Required project directory.
+
+## Options
+
+`--ttl SECONDS`
+: Optional integer number of seconds. Default: `60`.
+
+## Exit status
+
+`0` on success. `2` when `--ttl` is invalid.
+```
+
+Return the reference page only.
+</code></pre>
+
+      <h2 id="related">Related</h2>
+      <ul class="related-list">
+        <li><a href="/skills/write-tech-core/"><code>write-tech-core</code></a></li>
+        <li><a href="/skills/write-tech-blog-post/"><code>write-tech-blog-post</code></a></li>
+        <li><a href="/skills/write-tech-getting-started/"><code>write-tech-getting-started</code></a></li>
+        <li><a href="/skills/write-tech-how-to/"><code>write-tech-how-to</code></a></li>
+        <li><a href="/skills/write-tech-readme/"><code>write-tech-readme</code></a></li>
+        <li><a href="/skills/write-tech-pr-comment/"><code>write-tech-pr-comment</code></a></li>
+        <li><a href="/skills/write-tech-pr-description/"><code>write-tech-pr-description</code></a></li>
+        <li><a href="/skills/write-tech-commit-message/"><code>write-tech-commit-message</code></a></li>
+        <li><a href="/skills/refining-skills/"><code>refining-skills</code></a></li>
+      </ul>
+    </article>
+  </main>
+
+  <div class="page">
+    <footer class="site-footer">
+      <span>SlopKit Skills</span>
+      <nav class="footer-links" aria-label="Related links">
+        <a href="https://slopkit.dev/">Hub</a>
+        <a href="https://clown.slopkit.dev/">Clown</a>
+        <a href="https://roast.slopkit.dev/">Roast</a>
+        <a href="https://hurl.slopkit.dev/">Hurl</a>
+        <a href="https://agency.slopkit.dev/">Agency</a>
+        <a href="https://rig.slopkit.dev/">Rig</a>
+        <a href="https://gitlab.techtailors.net/slopkit/skills" rel="noopener noreferrer" target="_blank">GitLab</a>
+      </nav>
+    </footer>
+  </div>
+</body>
+</html>

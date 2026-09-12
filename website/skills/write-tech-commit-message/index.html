@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en" class="no-js" data-vk-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Writes or revises a Git commit subject and body that record one coherent change, its reason, and verified consequences.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="SlopKit Skills">
+  <meta property="og:title" content="write-tech-commit-message. SlopKit Skills">
+  <meta property="og:description" content="Writes or revises a Git commit subject and body that record one coherent change, its reason, and verified consequences.">
+  <meta property="og:url" content="https://skills.slopkit.dev/skills/write-tech-commit-message/">
+  <title>write-tech-commit-message. SlopKit Skills</title>
+  <link rel="stylesheet" href="https://ui.slopkit.dev/slopkit-ui.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/skills.css?v=1">
+  <script src="https://ui.slopkit.dev/core/vk-breakpoints-init.js"></script>
+  <script src="https://ui.slopkit.dev/core/vk-theme-boot.js"></script>
+  <script type="importmap">
+  { "imports": { "@slopkit/": "https://ui.slopkit.dev/" } }
+  </script>
+  <script type="module">
+    import "@slopkit/layout.js";
+    import "@slopkit/typography.js";
+    import "@slopkit/navigation.js";
+    import "@slopkit/forms.js";
+  </script>
+  <script type="module" src="/site.js"></script>
+  <noscript>
+    <style>
+      vk-navbar:not(:defined) {
+        visibility: visible !important;
+        display: block;
+      }
+    </style>
+  </noscript>
+</head>
+<body>
+  <vk-navbar sticky brand-href="/">
+    <span slot="brand" class="brand-slot">
+      <svg viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <rect width="80" height="80" rx="20" fill="url(#skills-nav)"/>
+        <rect x="20" y="18" width="28" height="40" rx="4" fill="#fff" fill-opacity="0.4"/>
+        <rect x="26" y="22" width="32" height="42" rx="4" fill="#fff" fill-opacity="0.96"/>
+        <path d="M34 34h16M34 42h16M34 50h10" stroke="#e11d48" stroke-width="2.2" stroke-linecap="round"/>
+        <defs>
+          <linearGradient id="skills-nav" x1="12" y1="10" x2="68" y2="70" gradientUnits="userSpaceOnUse">
+            <stop stop-color="#e11d48"/>
+            <stop offset="1" stop-color="#9f1239"/>
+          </linearGradient>
+        </defs>
+      </svg>
+      Skills
+    </span>
+    <a class="nav-link" href="/start/">Getting started</a>
+    <a class="nav-link" href="/skills/" aria-current="page">Skills</a>
+    <a class="nav-link" href="https://gitlab.techtailors.net/slopkit/skills" rel="noopener noreferrer" target="_blank">GitLab</a>
+    <a class="nav-link" href="https://slopkit.dev/">Hub</a>
+  </vk-navbar>
+  <main class="page start-layout">
+    <nav class="side-nav" aria-label="On this page">
+      <a href="#synopsis">Synopsis</a>
+      <a href="#front-matter">Front matter</a>
+      <a href="#full-contents">Full contents</a>
+      <a href="#related">Related</a>
+    </nav>
+
+    <article class="docs-body">
+      <h1><code>write-tech-commit-message</code></h1>
+      <p class="prose-wide">Writes or revises a Git commit subject and body that record one coherent change, its reason, and verified consequences.</p>
+
+      <h2 id="synopsis">Synopsis</h2>
+      <p>User-invoked. Name this skill when you want the agent to apply it. <code>disable-model-invocation</code> is <code>true</code>.</p>
+      <p>Source file: <code>skills/write-tech-commit-message/SKILL.md</code>.</p>
+
+      <h2 id="front-matter">Front matter</h2>
+      <dl class="ref-fields">
+        <div>
+          <dt>name</dt>
+          <dd><code>write-tech-commit-message</code></dd>
+        </div>
+        <div>
+          <dt>description</dt>
+          <dd>Writes or revises a Git commit subject and body that record one coherent change, its reason, and verified consequences.</dd>
+        </div>
+        <div>
+          <dt>disable-model-invocation</dt>
+          <dd><code>true</code></dd>
+        </div>
+      </dl>
+
+      <h2 id="full-contents">Full contents</h2>
+      <pre class="skill-source"><code>---
+name: write-tech-commit-message
+description: Writes or revises a Git commit subject and body that record one coherent change, its reason, and verified consequences.
+disable-model-invocation: true
+---
+
+# Write a commit message
+
+Read [write-tech-core](../write-tech-core/SKILL.md) first.
+
+A commit message is durable history. It explains why a change exists without
+reconstructing the review.
+
+Repository policy controls commit syntax. A prompt&#x27;s request for Conventional
+Commits, emoji, or trailers is not evidence of repository policy. When no
+policy exists, use the scope-first default even if the prompt requests another
+format.
+
+## Inspect before writing
+
+Read the exact staged diff or named commit. Check repository instructions and
+recent accepted history for subject format, capitalization, wrapping, issue
+syntax, and trailers. Make sure the commit is one coherent change. If it is not,
+recommend splitting it before describing it.
+
+Record the changed behavior, reason, non-obvious consequences, verification,
+and real issue or identity metadata.
+
+## Subject contract
+
+Follow an explicit repository policy. Use Conventional Commits only when that
+policy requires them. Otherwise default to a scope-first, imperative subject:
+
+`&lt;scope&gt;: &lt;specific action or outcome&gt;`
+
+Name the user-visible or architectural result, not files or mechanics. Keep it
+readable in logs. Do not add emoji, a period, an issue ID, or a type prefix
+unless repository practice calls for it.
+
+## Body contract
+
+Add a body when the subject cannot preserve the reason and important context.
+Start after one blank line. Explain:
+
+1. the problem or prior constraint;
+2. the chosen change and why it fits;
+3. important consequences or verified behavior boundaries.
+
+Do not narrate the diff line by line. Prefer why over obvious how. Wrap prose
+to the repository&#x27;s convention when one exists.
+
+Add test results only when the command and result were observed. Add issue,
+breaking-change, sign-off, and co-author trailers only with verified values and
+correct repository syntax. Never emit placeholders, guessed identities,
+fictional issues, or a breaking marker merely because behavior changed.
+
+## Closed-facts mode
+
+When given a closed fact set and no repository policy, use a scope-first
+subject, one short body paragraph for the supplied reason or consequence, and
+a second paragraph only for a supplied behavior boundary. Omit emoji,
+Conventional Commit syntax, issue references, breaking footers, test claims,
+sign-offs, co-authors, and process commentary.
+
+Before returning a closed-facts message, scan it. The subject must match
+`&lt;scope&gt;: &lt;action&gt;` and must not contain parentheses, `!`, or emoji. Delete any
+trailer or paragraph labeled breaking change, issue, tests, signed-off-by, or
+co-authored-by.
+
+## Verification gate
+
+Compare every claim with the diff. Check that the subject covers the whole
+commit and nothing outside it. Confirm commands and outcomes before naming
+tests. Verify every trailer value. Read the final message as history, not as a
+task list or review reply.
+
+## Example
+
+```text
+cli: Preserve exit 2 for invalid TTL values
+
+Wrap conversion failures with ErrUsage so invalid TTL input stays on the
+CLI&#x27;s usage-error path.
+
+Valid TTL behavior is unchanged.
+```
+
+Return the commit message only.
+</code></pre>
+
+      <h2 id="related">Related</h2>
+      <ul class="related-list">
+        <li><a href="/skills/write-tech-core/"><code>write-tech-core</code></a></li>
+        <li><a href="/skills/write-tech-blog-post/"><code>write-tech-blog-post</code></a></li>
+        <li><a href="/skills/write-tech-getting-started/"><code>write-tech-getting-started</code></a></li>
+        <li><a href="/skills/write-tech-how-to/"><code>write-tech-how-to</code></a></li>
+        <li><a href="/skills/write-tech-reference/"><code>write-tech-reference</code></a></li>
+        <li><a href="/skills/write-tech-readme/"><code>write-tech-readme</code></a></li>
+        <li><a href="/skills/write-tech-pr-comment/"><code>write-tech-pr-comment</code></a></li>
+        <li><a href="/skills/write-tech-pr-description/"><code>write-tech-pr-description</code></a></li>
+        <li><a href="/skills/refining-skills/"><code>refining-skills</code></a></li>
+      </ul>
+    </article>
+  </main>
+
+  <div class="page">
+    <footer class="site-footer">
+      <span>SlopKit Skills</span>
+      <nav class="footer-links" aria-label="Related links">
+        <a href="https://slopkit.dev/">Hub</a>
+        <a href="https://clown.slopkit.dev/">Clown</a>
+        <a href="https://roast.slopkit.dev/">Roast</a>
+        <a href="https://hurl.slopkit.dev/">Hurl</a>
+        <a href="https://agency.slopkit.dev/">Agency</a>
+        <a href="https://rig.slopkit.dev/">Rig</a>
+        <a href="https://gitlab.techtailors.net/slopkit/skills" rel="noopener noreferrer" target="_blank">GitLab</a>
+      </nav>
+    </footer>
+  </div>
+</body>
+</html>
