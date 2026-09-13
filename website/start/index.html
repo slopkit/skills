@@ -3,11 +3,11 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="One command writes 10 skills into .agents/skills.">
+  <meta name="description" content="Install the SlopKit skills so any agent can use them.">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="SlopKit Skills">
   <meta property="og:title" content="Getting started. SlopKit Skills">
-  <meta property="og:description" content="One command writes 10 skills into .agents/skills.">
+  <meta property="og:description" content="Install the SlopKit skills so any agent can use them.">
   <meta property="og:url" content="https://skills.slopkit.dev/start/">
   <title>Getting started. SlopKit Skills</title>
   <link rel="stylesheet" href="https://ui.slopkit.dev/slopkit-ui.css">
@@ -61,42 +61,34 @@
 
   <main class="page start-layout">
     <nav class="side-nav" aria-label="On this page">
-      <a href="#need">Prerequisites</a>
+      <a href="#npx">Check npx</a>
       <a href="#install">Install</a>
-      <a href="#do">Do</a>
-      <a href="#confirm">Confirm</a>
-      <a href="#next">Next steps</a>
+      <a href="#files">Check the files</a>
+      <a href="#next">Open the skill pages</a>
     </nav>
 
     <article class="start-body">
       <h1>Getting started</h1>
-      <p class="prose-wide">One command writes 10 skills into <code>./.agents/skills/</code>.</p>
+      <p class="prose-wide">This guide installs the SlopKit skills so any agent can use them.</p>
 
-      <h2 id="need">Prerequisites</h2>
+      <h2 id="npx">Check npx</h2>
       <ul>
         <li><code>npx</code> on your <code>PATH</code>.</li>
-        <li>A project directory.</li>
       </ul>
 
       <h2 id="install">Install</h2>
-      <p>From that project directory, run:</p>
+      <p>Run:</p>
       <pre>npx skills add https://gitlab.techtailors.net/slopkit/skills.git \
   --skill '*' \
   --yes</pre>
+      <pre>Found 11 skills
+Installed 11 skills</pre>
+      <p>The command writes the pack into <code>./.agents/skills/</code>.</p>
 
-      <h2 id="do">Do</h2>
-      <ol>
-        <li>Change to the project directory.</li>
-        <li>
-          Run the command.
-          <pre>Found 10 skills
-Installed 10 skills</pre>
-        </li>
-      </ol>
-
-      <h2 id="confirm">Confirm</h2>
+      <h2 id="files">Check the files</h2>
       <pre>.agents/skills
 ├── refining-skills
+├── slopkit-push
 ├── write-tech-blog-post
 ├── write-tech-commit-message
 ├── write-tech-core
@@ -107,8 +99,8 @@ Installed 10 skills</pre>
 ├── write-tech-readme
 └── write-tech-reference</pre>
 
-      <h2 id="next">Next steps</h2>
-      <p>Name a skill when you want it applied. The contracts live on <a href="/skills/">Skills</a>.</p>
+      <h2 id="next">Open the skill pages</h2>
+      <p>Open <a href="/skills/">Skills</a> for skill descriptions and the full skill text.</p>
     </article>
   </main>
 

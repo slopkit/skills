@@ -7,8 +7,7 @@ disable-model-invocation: true
 # Write a getting-started guide
 
 Read [write-tech-core](../write-tech-core/SKILL.md) first. Keep that ledger
-private. The page is the default command plus a code-block sample of the
-files on disk.
+private.
 
 A getting-started guide is a lesson. Its product is the learner's first
 successful experience, not complete product coverage.
@@ -27,20 +26,27 @@ If several platforms or methods exist, choose one supported default. Put
 alternatives in another page or after the first success.
 
 When several products read the same artifact, the default path is the
-command that writes that artifact. The end state is those files on disk.
+command that writes that artifact. Confirm that artifact. Do not name a
+product from the test machine as a prerequisite.
 
 ## Output contract
 
-Use this order. This is the whole page:
+These are author slots, not headings. Headings name the learner's action.
 
-1. **Outcome.** The end state after one command.
-2. **Prerequisites.** Only what that command needs to run.
-3. **Install.** That command.
-4. **Do.** Numbered steps. Each expected result is a code-block sample of
-   output or of files written.
-5. **Confirm.** One code-block sample of the files on disk. Then stop.
-6. **Next steps.** Link to verified how-to, explanation, and reference pages
-   only when those pages exist.
+1. **Outcome.** One or two sentences that say what the learner will be able
+   to do after this path, such as install the skills so any agent can use
+   them. Confirm holds the path.
+2. **Prerequisites.** Only what the command needs to run. Include a working
+   directory only if that command requires that directory. A git URL is not a
+   working-directory requirement.
+3. **Install.** The default command, then a code-block sample of its result.
+4. **First use.** Numbered steps for the first success after install, each with a
+   code-block sample. Skip this slot when install is the first success. If first
+   use is in scope and unverified, ask one question instead of inventing steps.
+5. **Confirm.** One code-block sample of the files on disk.
+6. **Next steps.** One sentence that says the reader can open the linked page
+   for skill descriptions and the full skill text. Link only when that page
+   exists.
 
 The sample is the lines the learner must match.
 
@@ -48,9 +54,14 @@ The sample is the lines the learner must match.
 |--------|---------|
 | A second verified command shows a product picked it up | Confirm is a sample of the files on disk. |
 | A product on the test machine is a prerequisite | Prerequisites are what the writer command needs. |
-| Name the products that read the directory so the result is meaningful | Outcome is the files on disk. |
+| Outcome is the path written | Outcome says what they will be able to do. |
+| Put the slot name in the heading | Headings name the learner's action. |
+| Install cloned a git URL, so start in a project | A remote source is not a working-directory requirement. |
+| Next steps: the contracts live on that page | The reader can open that page for descriptions and the full skill text. |
 
-Stop if Outcome, Prerequisites, or Confirm names a product that reads the files, or if a second command exists to name that product.
+Stop if a heading is `Do`, if a section only repeats Install, if
+Prerequisites invent a project directory, or if Next steps calls the linked
+pages contracts.
 
 Give the learner a meaningful result early. Explain only enough to make the
 next action intelligible. Point out what changed after each important step.
@@ -85,7 +96,7 @@ allowed. Never make an untested guide sound tested.
 ```markdown
 # Get started with Flint
 
-Install Flint and start a new project.
+This guide installs Flint and starts a project you can run.
 
 ## Install
 
@@ -112,7 +123,7 @@ Check the install:
 ```
 
 This is complete at the first verified result. It does not infer what listens
-at the URL, how to stop it, what `flint.toml` means, or how to deploy it. The
-end state is the files and output the commands wrote.
+at the URL, how to stop it, what `flint.toml` means, or how to deploy it.
 
-Return the guide only.
+If first use is in scope and unverified, ask one question. Otherwise return
+the guide only.
