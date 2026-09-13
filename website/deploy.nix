@@ -4,13 +4,6 @@
     type = "static";
     domain = "skills.slopkit.dev";
 
-    resources = {
-      cpu = "100m";
-      memory = "128Mi";
-    };
-
-    replicas = 1;
-
     staticPaths = [
       "index.html"
       "skills.css"
@@ -27,6 +20,7 @@
       "skills/write-tech-pr-description/index.html"
       "skills/write-tech-commit-message/index.html"
       "skills/refining-skills/index.html"
+      "skills/slopkit-push/index.html"
     ];
   };
 }

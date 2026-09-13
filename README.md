@@ -1,6 +1,6 @@
 # SlopKit skills
 
-Personal skills for technical writing with coding agents.
+Personal skills for technical writing and SlopKit Push deploys.
 
 ## Included skills
 
@@ -14,6 +14,7 @@ Personal skills for technical writing with coding agents.
 - `write-tech-pr-description`
 - `write-tech-commit-message`
 - `refining-skills`
+- `slopkit-push`
 
 Each write-tech skill is user-invoked. Name the skill when you want the agent
 to apply it. The focused skills load the shared evidence and style rules from
@@ -22,23 +23,27 @@ to apply it. The focused skills load the shared evidence and style rules from
 `refining-skills` is for improving an existing skill from a bad example and a
 comment.
 
+`slopkit-push` is for `deploy.nix`, the GitLab catalog component, and k3s
+deploys. The agent applies it when that work starts.
+
 ## Install
 
-Install all skills globally for Cursor:
+Install all skills into `.agents/skills`:
 
 ```bash
 npx skills add https://gitlab.techtailors.net/slopkit/skills.git \
-  --global \
-  --agent cursor \
   --skill '*' \
   --yes
 ```
 
-List the installed skills:
+After install, the project has:
 
-```bash
-npx skills list --global --agent cursor
+```text
+.agents/skills/write-tech-core
+.agents/skills/slopkit-push
 ```
+
+and the rest of the pack under the same directory.
 
 ## Sources
 

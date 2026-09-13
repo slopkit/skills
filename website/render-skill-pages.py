@@ -23,6 +23,7 @@ ORDER = [
     "write-tech-pr-description",
     "write-tech-commit-message",
     "refining-skills",
+    "slopkit-push",
 ]
 
 

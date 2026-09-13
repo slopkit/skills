@@ -3,18 +3,18 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Install the SlopKit Skills pack for Cursor in this project, then list the ten skills.">
+  <meta name="description" content="One command writes 10 skills into .agents/skills.">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="SlopKit Skills">
   <meta property="og:title" content="Getting started. SlopKit Skills">
-  <meta property="og:description" content="Install the SlopKit Skills pack for Cursor in this project, then list the ten skills.">
+  <meta property="og:description" content="One command writes 10 skills into .agents/skills.">
   <meta property="og:url" content="https://skills.slopkit.dev/start/">
   <title>Getting started. SlopKit Skills</title>
   <link rel="stylesheet" href="https://ui.slopkit.dev/slopkit-ui.css">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/skills.css?v=1">
+  <link rel="stylesheet" href="/skills.css?v=2">
   <script src="https://ui.slopkit.dev/core/vk-breakpoints-init.js"></script>
   <script src="https://ui.slopkit.dev/core/vk-theme-boot.js"></script>
   <script type="importmap">
@@ -63,47 +63,52 @@
     <nav class="side-nav" aria-label="On this page">
       <a href="#need">Prerequisites</a>
       <a href="#install">Install</a>
+      <a href="#do">Do</a>
       <a href="#confirm">Confirm</a>
       <a href="#next">Next steps</a>
     </nav>
 
     <article class="start-body">
       <h1>Getting started</h1>
-      <p class="prose-wide">Install the SlopKit Skills pack for Cursor in the project directory. Then list the ten skills.</p>
+      <p class="prose-wide">One command writes 10 skills into <code>./.agents/skills/</code>.</p>
 
       <h2 id="need">Prerequisites</h2>
       <ul>
         <li><code>npx</code> on your <code>PATH</code>.</li>
-        <li>A project directory you want Cursor to load skills from.</li>
+        <li>A project directory.</li>
       </ul>
 
       <h2 id="install">Install</h2>
       <p>From that project directory, run:</p>
       <pre>npx skills add https://gitlab.techtailors.net/slopkit/skills.git \
-  --agent cursor \
   --skill '*' \
   --yes</pre>
-      <p class="expect">The CLI prints <code>Found 10 skills</code>, then <code>Installed 10 skills</code>. Each skill is copied to <code>./.agents/skills/&lt;name&gt;</code>:</p>
-      <ul>
-        <li><code>write-tech-core</code></li>
-        <li><code>write-tech-blog-post</code></li>
-        <li><code>write-tech-getting-started</code></li>
-        <li><code>write-tech-how-to</code></li>
-        <li><code>write-tech-reference</code></li>
-        <li><code>write-tech-readme</code></li>
-        <li><code>write-tech-pr-comment</code></li>
-        <li><code>write-tech-pr-description</code></li>
-        <li><code>write-tech-commit-message</code></li>
-        <li><code>refining-skills</code></li>
-      </ul>
+
+      <h2 id="do">Do</h2>
+      <ol>
+        <li>Change to the project directory.</li>
+        <li>
+          Run the command.
+          <pre>Found 10 skills
+Installed 10 skills</pre>
+        </li>
+      </ol>
 
       <h2 id="confirm">Confirm</h2>
-      <p>Run:</p>
-      <pre>npx skills list --agent cursor</pre>
-      <p class="expect">The heading is <code>Project Skills</code>. The list names those ten skills. Each entry shows <code>Agents: Cursor</code> and source <code>https://gitlab.techtailors.net/slopkit/skills.git</code>.</p>
+      <pre>.agents/skills
+├── refining-skills
+├── write-tech-blog-post
+├── write-tech-commit-message
+├── write-tech-core
+├── write-tech-getting-started
+├── write-tech-how-to
+├── write-tech-pr-comment
+├── write-tech-pr-description
+├── write-tech-readme
+└── write-tech-reference</pre>
 
       <h2 id="next">Next steps</h2>
-      <p>Name a skill when you want Cursor to apply it. The contracts live on <a href="/skills/">Skills</a>.</p>
+      <p>Name a skill when you want it applied. The contracts live on <a href="/skills/">Skills</a>.</p>
     </article>
   </main>
 

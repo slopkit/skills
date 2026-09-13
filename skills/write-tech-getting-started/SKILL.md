@@ -6,7 +6,9 @@ disable-model-invocation: true
 
 # Write a getting-started guide
 
-Read [write-tech-core](../write-tech-core/SKILL.md) first.
+Read [write-tech-core](../write-tech-core/SKILL.md) first. Keep that ledger
+private. The page is the default command plus a code-block sample of the
+files on disk.
 
 A getting-started guide is a lesson. Its product is the learner's first
 successful experience, not complete product coverage.
@@ -24,18 +26,31 @@ Record privately:
 If several platforms or methods exist, choose one supported default. Put
 alternatives in another page or after the first success.
 
+When several products read the same artifact, the default path is the
+command that writes that artifact. The end state is those files on disk.
+
 ## Output contract
 
-Use this order:
+Use this order. This is the whole page:
 
-1. **Outcome.** State what the learner will make or observe.
-2. **Prerequisites.** List only items the steps actually require.
-3. **Install.** Give one verified method and a command or state check.
-4. **Do.** Use numbered steps. Each step has one action, the exact command or
-   edit, and the expected result.
-5. **Confirm.** Show the end state and how the learner knows it worked.
+1. **Outcome.** The end state after one command.
+2. **Prerequisites.** Only what that command needs to run.
+3. **Install.** That command.
+4. **Do.** Numbered steps. Each expected result is a code-block sample of
+   output or of files written.
+5. **Confirm.** One code-block sample of the files on disk. Then stop.
 6. **Next steps.** Link to verified how-to, explanation, and reference pages
    only when those pages exist.
+
+The sample is the lines the learner must match.
+
+| Excuse | Reality |
+|--------|---------|
+| A second verified command shows a product picked it up | Confirm is a sample of the files on disk. |
+| A product on the test machine is a prerequisite | Prerequisites are what the writer command needs. |
+| Name the products that read the directory so the result is meaningful | Outcome is the files on disk. |
+
+Stop if Outcome, Prerequisites, or Confirm names a product that reads the files, or if a second command exists to name that product.
 
 Give the learner a meaningful result early. Explain only enough to make the
 next action intelligible. Point out what changed after each important step.
@@ -82,18 +97,22 @@ Check the install:
 
 `flint --version`
 
-Expected output: `flint 1.2.0`.
+    flint 1.2.0
 
 ## Create and run a project
 
 1. Run `flint init demo`.
-   Flint creates `demo/flint.toml`.
+
+       demo/flint.toml
+
 2. Run `cd demo`.
 3. Run `flint run`.
-   Flint prints `Listening on http://localhost:4040`.
+
+       Listening on http://localhost:4040
 ```
 
 This is complete at the first verified result. It does not infer what listens
-at the URL, how to stop it, what `flint.toml` means, or how to deploy it.
+at the URL, how to stop it, what `flint.toml` means, or how to deploy it. The
+end state is the files and output the commands wrote.
 
 Return the guide only.

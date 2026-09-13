@@ -3,18 +3,18 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Install user-invoked writing skills for Cursor. Getting started, how-to, reference, README, pull requests, and commits.">
+  <meta name="description" content="Install writing skills and SlopKit Push into .agents/skills. Getting started, how-to, reference, README, pull requests, commits, and deploys.">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="SlopKit Skills">
   <meta property="og:title" content="Skills. Tell the agent which writing job this is">
-  <meta property="og:description" content="Install user-invoked writing skills for Cursor. Getting started, how-to, reference, README, pull requests, and commits.">
+  <meta property="og:description" content="Install writing skills and SlopKit Push into .agents/skills. Getting started, how-to, reference, README, pull requests, commits, and deploys.">
   <meta property="og:url" content="https://skills.slopkit.dev/">
   <title>Skills. Tell the agent which writing job this is</title>
   <link rel="stylesheet" href="https://ui.slopkit.dev/slopkit-ui.css">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/skills.css?v=1">
+  <link rel="stylesheet" href="/skills.css?v=2">
   <script src="https://ui.slopkit.dev/core/vk-breakpoints-init.js"></script>
   <script src="https://ui.slopkit.dev/core/vk-theme-boot.js"></script>
   <script type="importmap">
@@ -65,9 +65,9 @@
         <p class="eyebrow">SlopKit Skills</p>
         <h1>Name the document type</h1>
         <p class="lede">
-          Ten Cursor skills for technical writing. Name the skill when you want
-          it applied. The write-tech set loads shared evidence rules from
-          <code>write-tech-core</code>.
+          Skills for technical writing, plus SlopKit Push. Name a write-tech
+          skill when you want it applied. The write-tech set loads shared
+          evidence rules from <code>write-tech-core</code>.
         </p>
         <div class="actions">
           <a class="vk-btn" href="/start/">Get them installed</a>
@@ -75,14 +75,13 @@
           <a class="vk-btn vk-btn--ghost" href="https://gitlab.techtailors.net/slopkit/skills" rel="noopener noreferrer" target="_blank">Source</a>
         </div>
         <pre class="install-cmd">npx skills add https://gitlab.techtailors.net/slopkit/skills.git \
-  --agent cursor \
   --skill '*' \
   --yes</pre>
       </div>
       <div class="sheet" aria-label="Skills in this pack">
         <div class="sheet-head">
           <p>Pack</p>
-          <p>10 skills</p>
+          <p>11 skills</p>
         </div>
         <ol>
           <li>
@@ -175,13 +174,22 @@
               </span>
             </a>
           </li>
+          <li>
+            <a href="/skills/slopkit-push/">
+              <span class="sheet-n">11</span>
+              <span>
+                <span class="sheet-name">slopkit-push</span>
+                <span class="sheet-desc">deploy.nix, GitLab catalog, k3s.</span>
+              </span>
+            </a>
+          </li>
         </ol>
       </div>
     </section>
 
     <section class="section">
       <h2>What you install</h2>
-      <p class="section-lede">The pack is GitLab <code>slopkit/skills</code>. Cursor copies each skill into <code>./.agents/skills/</code>.</p>
+      <p class="section-lede">The pack is GitLab <code>slopkit/skills</code>. Install copies each skill into <code>./.agents/skills/</code>.</p>
       <div class="split">
         <article class="panel">
           <h3>write-tech</h3>
@@ -191,12 +199,16 @@
           <h3>refining-skills</h3>
           <p>Use it when a skill already exists and someone shows a bad output plus what was wrong. Diagnose, reproduce, patch, verify. Do not edit from the comment alone.</p>
         </article>
+        <article class="panel">
+          <h3>slopkit-push</h3>
+          <p>Declare <code>deploy.nix</code>, include the catalog component, ship dockerfile or static apps. Set CPU, memory, or replicas only when you named a size or need more than one replica.</p>
+        </article>
       </div>
     </section>
 
     <section class="close">
       <h2>Install them in this project</h2>
-      <p>The getting-started path uses <code>npx skills add</code> for Cursor, then <code>npx skills list --agent cursor</code>. Ten names is the check.</p>
+      <p>The getting-started path uses <code>npx skills add</code>. The check is the directories under <code>./.agents/skills/</code>.</p>
       <div class="actions">
         <a class="vk-btn" href="/start/">Get them installed</a>
         <a class="vk-btn vk-btn--secondary" href="/skills/">Skill reference</a>
