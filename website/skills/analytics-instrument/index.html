@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en" class="no-js" data-vk-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Use when adding a new SlopKit Analytics event or metric to a product — pick a name and schema, implement the track or metric call, write the catalog file, then add a dedicated panel page. After the name exists, use analytics-page for the page. Do not invent generic views that already exist on /events and /metrics.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="SlopKit Skills">
+  <meta property="og:title" content="analytics-instrument. SlopKit Skills">
+  <meta property="og:description" content="Use when adding a new SlopKit Analytics event or metric to a product — pick a name and schema, implement the track or metric call, write the catalog file, then add a dedicated panel page. After the name exists, use analytics-page for the page. Do not invent generic views that already exist on /events and /metrics.">
+  <meta property="og:url" content="https://skills.slopkit.dev/skills/analytics-instrument/">
+  <title>analytics-instrument. SlopKit Skills</title>
+  <link rel="stylesheet" href="https://ui.slopkit.dev/slopkit-ui.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/skills.css?v=2">
+  <script src="https://ui.slopkit.dev/core/vk-breakpoints-init.js"></script>
+  <script src="https://ui.slopkit.dev/core/vk-theme-boot.js"></script>
+  <script type="importmap">
+  { "imports": { "@slopkit/": "https://ui.slopkit.dev/" } }
+  </script>
+  <script type="module">
+    import "@slopkit/layout.js";
+    import "@slopkit/typography.js";
+    import "@slopkit/navigation.js";
+    import "@slopkit/forms.js";
+  </script>
+  <script type="module" src="/site.js"></script>
+  <noscript>
+    <style>
+      vk-navbar:not(:defined) {
+        visibility: visible !important;
+        display: block;
+      }
+    </style>
+  </noscript>
+</head>
+<body>
+  <vk-navbar sticky brand-href="/">
+    <span slot="brand" class="brand-slot">
+      <svg viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <rect width="80" height="80" rx="20" fill="url(#skills-nav)"/>
+        <rect x="20" y="18" width="28" height="40" rx="4" fill="#fff" fill-opacity="0.4"/>
+        <rect x="26" y="22" width="32" height="42" rx="4" fill="#fff" fill-opacity="0.96"/>
+        <path d="M34 34h16M34 42h16M34 50h10" stroke="#e11d48" stroke-width="2.2" stroke-linecap="round"/>
+        <defs>
+          <linearGradient id="skills-nav" x1="12" y1="10" x2="68" y2="70" gradientUnits="userSpaceOnUse">
+            <stop stop-color="#e11d48"/>
+            <stop offset="1" stop-color="#9f1239"/>
+          </linearGradient>
+        </defs>
+      </svg>
+      Skills
+    </span>
+    <a class="nav-link" href="/start/">Getting started</a>
+    <a class="nav-link" href="/skills/" aria-current="page">Skills</a>
+    <a class="nav-link" href="https://gitlab.techtailors.net/slopkit/skills" rel="noopener noreferrer" target="_blank">GitLab</a>
+    <a class="nav-link" href="https://slopkit.dev/">Hub</a>
+  </vk-navbar>
+  <main class="page start-layout">
+    <nav class="side-nav" aria-label="On this page">
+      <a href="#synopsis">Synopsis</a>
+      <a href="#front-matter">Front matter</a>
+      <a href="#full-contents">Full contents</a>
+      <a href="#related">Related</a>
+    </nav>
+
+    <article class="docs-body">
+      <h1><code>analytics-instrument</code></h1>
+      <p class="prose-wide">Use when adding a new SlopKit Analytics event or metric to a product — pick a name and schema, implement the track or metric call, write the catalog file, then add a dedicated panel page. After the name exists, use analytics-page for the page. Do not invent generic views that already exist on /events and /metrics.</p>
+
+      <h2 id="synopsis">Synopsis</h2>
+      <p>The YAML description states when to use this skill. <code>disable-model-invocation</code> is unset.</p>
+      <p>Source file: <code>skills/analytics-instrument/SKILL.md</code>.</p>
+
+      <h2 id="front-matter">Front matter</h2>
+      <dl class="ref-fields">
+        <div>
+          <dt>name</dt>
+          <dd><code>analytics-instrument</code></dd>
+        </div>
+        <div>
+          <dt>description</dt>
+          <dd>Use when adding a new SlopKit Analytics event or metric to a product — pick a name and schema, implement the track or metric call, write the catalog file, then add a dedicated panel page. After the name exists, use analytics-page for the page. Do not invent generic views that already exist on /events and /metrics.</dd>
+        </div>
+        <div>
+          <dt>disable-model-invocation</dt>
+          <dd>unset</dd>
+        </div>
+      </dl>
+
+      <h2 id="full-contents">Full contents</h2>
+      <pre class="skill-source"><code>---
+name: analytics-instrument
+description: Use when adding a new SlopKit Analytics event or metric to a product — pick a name and schema, implement the track or metric call, write the catalog file, then add a dedicated panel page. After the name exists, use analytics-page for the page. Do not invent generic views that already exist on /events and /metrics.
+---
+
+# Analytics instrument
+
+Add a **new** event or metric to the product, then a page that is about that name. Invoke from the product repo.
+
+If the name already exists in catalog or infer, do not invent a second name. Use `analytics-page` only.
+
+## Name and schema
+
+- Event: a verb phrase the product already uses in the UI or logs (`Signed Up`, `Checkout Failed`). Track needs `event` plus `userId` or `anonymousId`.
+- Metric: a dotted name (`checkout.latency`) with a numeric `value`. Attributes are opaque keys.
+- Catalog is one DuckDB `STRUCT` file: `catalog/events/&lt;name&gt;.struct` casts `events.properties`; `catalog/metrics/&lt;name&gt;.struct` casts `metrics.attributes`. The STRUCT body does not repeat the column name. Percent-encode path-illegal characters in the stem.
+
+Do not invent a third property bag. Keep Segment `properties` and OTLP `attributes`.
+
+## Implement in the product
+
+Find how this product already POSTs to the collector (`/v1/track`, `/v1/batch`, `/v1/metrics`). Match that style, URL, and write key. Do not add a new client library unless the product has none.
+
+Call the new name from the real feature path, not from a one-off script you leave behind.
+
+## Slices
+
+Brainstorm cuts that this name can actually answer: a property you just stored, a failure reason, a step, a duration. Write those down, then keep the ones the schema supports.
+
+Do **not** add generic views that `/events` and `/metrics` already serve (all names, daily volume for everything, a raw log of everything).
+
+## Page
+
+Read [analytics-page](../analytics-page/SKILL.md) and follow it for the dedicated `/p` page. The name now exists, so that skill may use it. One page, one question, named SQL, no clone of the system lists.
+</code></pre>
+
+      <h2 id="related">Related</h2>
+      <ul class="related-list">
+        <li><a href="/skills/write-tech-core/"><code>write-tech-core</code></a></li>
+        <li><a href="/skills/write-tech-blog-post/"><code>write-tech-blog-post</code></a></li>
+        <li><a href="/skills/write-tech-getting-started/"><code>write-tech-getting-started</code></a></li>
+        <li><a href="/skills/write-tech-how-to/"><code>write-tech-how-to</code></a></li>
+        <li><a href="/skills/write-tech-reference/"><code>write-tech-reference</code></a></li>
+        <li><a href="/skills/write-tech-readme/"><code>write-tech-readme</code></a></li>
+        <li><a href="/skills/write-tech-pr-comment/"><code>write-tech-pr-comment</code></a></li>
+        <li><a href="/skills/write-tech-pr-description/"><code>write-tech-pr-description</code></a></li>
+        <li><a href="/skills/write-tech-commit-message/"><code>write-tech-commit-message</code></a></li>
+        <li><a href="/skills/write-tech-landing/"><code>write-tech-landing</code></a></li>
+        <li><a href="/skills/refining-skills/"><code>refining-skills</code></a></li>
+        <li><a href="/skills/slopkit-push/"><code>slopkit-push</code></a></li>
+        <li><a href="/skills/analytics-page/"><code>analytics-page</code></a></li>
+      </ul>
+    </article>
+  </main>
+
+  <div class="page">
+    <footer class="site-footer">
+      <span>SlopKit Skills</span>
+      <nav class="footer-links" aria-label="Related links">
+        <a href="https://slopkit.dev/">Hub</a>
+        <a href="https://clown.slopkit.dev/">Clown</a>
+        <a href="https://roast.slopkit.dev/">Roast</a>
+        <a href="https://hurl.slopkit.dev/">Hurl</a>
+        <a href="https://agency.slopkit.dev/">Agency</a>
+        <a href="https://rig.slopkit.dev/">Rig</a>
+        <a href="https://gitlab.techtailors.net/slopkit/skills" rel="noopener noreferrer" target="_blank">GitLab</a>
+      </nav>
+    </footer>
+  </div>
+</body>
+</html>

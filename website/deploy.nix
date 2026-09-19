@@ -19,8 +19,11 @@
       "skills/write-tech-pr-comment/index.html"
       "skills/write-tech-pr-description/index.html"
       "skills/write-tech-commit-message/index.html"
+      "skills/write-tech-landing/index.html"
       "skills/refining-skills/index.html"
       "skills/slopkit-push/index.html"
+      "skills/analytics-page/index.html"
+      "skills/analytics-instrument/index.html"
     ];
   };
 }

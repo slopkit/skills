@@ -13,8 +13,11 @@ Personal skills for technical writing and SlopKit Push deploys.
 - `write-tech-pr-comment`
 - `write-tech-pr-description`
 - `write-tech-commit-message`
+- `write-tech-landing`
 - `refining-skills`
 - `slopkit-push`
+- `analytics-page`
+- `analytics-instrument`
 
 Each write-tech skill is user-invoked. Name the skill when you want the agent
 to apply it. The focused skills load the shared evidence and style rules from
@@ -23,8 +26,15 @@ to apply it. The focused skills load the shared evidence and style rules from
 `refining-skills` is for improving an existing skill from a bad example and a
 comment.
 
+`write-tech-landing` is for a public product pitch. It loads
+`write-tech-getting-started`, `write-tech-reference`, `frontend-design`,
+and `grilling` for product values.
+
 `slopkit-push` is for `deploy.nix`, the GitLab catalog component, and k3s
 deploys. The agent applies it when that work starts.
+
+`analytics-page` and `analytics-instrument` are for SlopKit Analytics panel
+pages and new event or metric names.
 
 ## Install
 
