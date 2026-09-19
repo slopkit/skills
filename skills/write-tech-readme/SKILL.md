@@ -37,6 +37,9 @@ Use the smallest supported subset of this order:
 6. Verified compatibility, project status, contributing, support, and license
    information.
 
+When both a local setup path and a deployment path are verified, put local
+setup first. Deployment comes after first use.
+
 Optimize the first screen for recognition and first use. Use concrete nouns and
 commands. Keep detailed tutorials, full reference, architecture, and project
 history in linked documents.
