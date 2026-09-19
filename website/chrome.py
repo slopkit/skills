@@ -76,6 +76,8 @@ FOOTER = """    <footer class="site-footer">
     </footer>
 """
 
-TAIL = """</body>
+TAIL = """  <script src=\"https://analytics.slopkit.dev/sdk.js\"></script>
+  <script>slopkit.init(\"sk_6740c26539eaf391f80516df050c67942dfa337077a076b1\");</script>
+</body>
 </html>
 """
