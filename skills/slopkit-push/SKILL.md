@@ -15,7 +15,7 @@ Public names (not repo/k8s names): **Clown** (`clown.slopkit.dev`, legacy `ui.sl
 
 `deploy.nix` → Kubenix YAML → kubectl onto k3s (omega or local VM). Dockerfile apps: podman build, then registry push or k3s import. Static apps: S3Bucket (`website = true`) on Garage, files uploaded with rclone; `static-nginx` keeps pinned `nginx:1.27.4-alpine` and a content PVC. Ingress: Traefik + cert-manager ClusterIssuer `default`. Static S3 Ingress lives in the `garage` namespace and targets the Garage website port.
 
-Catalog job clones `slopkit/push@latest` into `.push` and runs `ci/deploy.sh`. Target (first match): host kubeconfig → `DEPLOY_HOST` + SSH key → `KUBECONFIG` / `DEPLOY_KUBECONFIG`.
+Catalog job prefetches `slopkit/push` at the component ref (`@main`) and runs `ci/deploy.sh`. Target (first match): host kubeconfig → `DEPLOY_HOST` + SSH key → `KUBECONFIG` / `DEPLOY_KUBECONFIG`.
 
 ## `deploy.nix`
 
@@ -58,7 +58,7 @@ Multi-process: `apps/example-web` (`frontend` `/` + `backend` `/api`). Static: `
 ```nix
 # flake.nix — input name `push` (CI evals the cloned Push flake; this is for local lib)
 {
-  inputs.push.url = "git+https://gitlab.techtailors.net/slopkit/push?ref=latest";
+  inputs.push.url = "git+https://gitlab.techtailors.net/slopkit/push?ref=main";
   inputs.nixpkgs.follows = "push/nixpkgs";
   outputs = { push, ... }: { lib.x86_64-linux = push.lib.x86_64-linux; };
 }
@@ -67,7 +67,7 @@ Multi-process: `apps/example-web` (`frontend` `/` + `backend` `/api`). Static: `
 ```yaml
 # .gitlab-ci.yml — catalog only, never include: project:
 include:
-  - component: $CI_SERVER_FQDN/slopkit/push/deploy@latest
+  - component: $CI_SERVER_FQDN/slopkit/push/deploy@main
     inputs:
       deploy_nix: deploy.nix
       push_root_domain: slopkit.dev
@@ -75,7 +75,7 @@ deploy:
   extends: .push:deploy
 ```
 
-Always `@latest`. Allowlist the app on slopkit/push job tokens (or the `slopkit` group). `.push:shell` tags `[nix]`; `.push:deploy` tags `[nix, k8s]`. Inputs: `deploy_nix`, `push_root_domain`, `push_project_path`, `container_runtime` (podman), `container_platform` (`linux/amd64`).
+Always `@main`; no `latest` ref exists (tags are `1.2.x`). Allowlist the app on slopkit/push job tokens (or the `slopkit` group); outside the group: `glab api -X POST projects/292/job_token_scope/allowlist -H 'Content-Type: application/json' --input - <<<'{"target_project_id":<id>}'` (numeric id; the `slopkit%2Fpush` path form fails on POST). `.push:shell` tags `[nix]`; `.push:deploy` tags `[nix, k8s]`. Inputs: `deploy_nix`, `push_root_domain`, `push_project_path`, `container_runtime` (podman), `container_platform` (`linux/amd64`).
 
 Set group deploy token `REGISTRY_PULL_USER` / `REGISTRY_PULL_PASSWORD` (job tokens die with the pipeline). Always `CONTAINER_PLATFORM=linux/amd64` on the x86_64 VM.
 
@@ -83,7 +83,7 @@ Cancel running GitLab pipelines on the project before pushing CI fixes (shared `
 
 ## Ingress / local URLs
 
-`ingressClassName: traefik`. Prod TLS: ClusterIssuer **`default`**. Local nip.io: pin Traefik entrypoint **`web`**. Do **not** pin `websecure`-only in prod.
+`ingressClassName: traefik`. Prod TLS: ClusterIssuer **`default`**, one Cloudflare dns01 solver for `techtailors.net`, `wsosnowski.pl`, `wito.dev`, `slopkit.dev` only. New root domain: add it to `dnsZones` in nix-configs `kubenix/services/cluster-issuer.nix` and give the `cloudflare-api` token DNS edit on that zone before the first deploy. Local nip.io: pin Traefik entrypoint **`web`**. Do **not** pin `websecure`-only in prod.
 
 SSO (`app.sso.enable`): `*.slopkit.dev` / `*.wito.dev` → `authelia-authelia-proto` + `sso-bridge-authz`; else `authelia-authelia`. `localOnly` → `traefik-lan-only`, no public DNS.
 
@@ -100,6 +100,7 @@ devenv + `./test/e2e.sh` (zellij: e2e / VM logs / k9s). `--no-zellij` for one te
 - Local 404 → missing nip.io Host
 - Static S3 404 → Garage website Host must equal the bucket alias (`app.domain` or `<name>.<rootDomain>`); S3Instance `garage` must exist
 - Ingress stuck → issuer `default`, no `websecure`-only pin
+- Certificate never Ready, Order `no configured challenge solvers`, Cloudflare 525 → root domain missing from issuer `dnsZones`
 - Empty env → missing GitLab `variables.NAME`
 - Clone fails → job-token allowlist
 - ImagePullBackOff after CI → group registry token
