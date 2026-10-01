@@ -25,7 +25,7 @@ Catalog job prefetches `slopkit/push` at the component ref (`@main`) and runs `c
 | --- | --- |
 | `type` | `"dockerfile"`, `"static"` (S3/Garage), or `"static-nginx"` (PVC+nginx) |
 | `domain` | Hostname; `null` → `<name>.<rootDomain>` |
-| `extraDomains` | Extra hostnames, same routes (static S3: redirect to primary) |
+| `extraDomains` | Extra hostnames, same routes (static S3: 301 to primary via Middleware `garage-<name>-redirect-primary`); DNS records are not created |
 | `env` | Attrset → Secret. `{ variables, ... }:` + `variables.NAME` for GitLab CI/CD (empty discovered values fail) |
 | `components` | Named processes; `{}` = one process |
 | `sso.enable` | Authelia on non-`localOnly` routes |
@@ -83,7 +83,9 @@ Cancel running GitLab pipelines on the project before pushing CI fixes (shared `
 
 ## Ingress / local URLs
 
-`ingressClassName: traefik`. Prod TLS: ClusterIssuer **`default`**, one Cloudflare dns01 solver for `techtailors.net`, `wsosnowski.pl`, `wito.dev`, `slopkit.dev` only. New root domain: add it to `dnsZones` in nix-configs `kubenix/services/cluster-issuer.nix` and give the `cloudflare-api` token DNS edit on that zone before the first deploy. Local nip.io: pin Traefik entrypoint **`web`**. Do **not** pin `websecure`-only in prod.
+`ingressClassName: traefik`. Public path: Cloudflare proxied CNAME -> `flyio.wsosnowski.pl` (Fly app `home-gateway`, socat 80/443) -> Tailscale -> Traefik on omega. Zones run Cloudflare SSL **Flexible**: Cloudflare talks to Traefik on port 80 only; origin 443 is unused and does not work through the gateway. Prod TLS: ClusterIssuer **`default`**, one Cloudflare dns01 solver for `techtailors.net`, `wsosnowski.pl`, `wito.dev`, `slopkit.dev`, `podule.dev`; the cert only serves LAN clients that hit Traefik directly.
+
+New root domain checklist (push does none of it): Cloudflare zone SSL mode Flexible (new zones default to Full); proxied CNAME for the apex and every `extraDomains` entry -> `flyio.wsosnowski.pl`; root domain in `dnsZones` in nix-configs `kubenix/services/cluster-issuer.nix` with `cloudflare-api` token DNS edit on that zone (`./reload-service.sh cluster-issuer`, check `./result` is fresh). Local nip.io: pin Traefik entrypoint **`web`**. Do **not** pin `websecure`-only in prod.
 
 SSO (`app.sso.enable`): `*.slopkit.dev` / `*.wito.dev` → `authelia-authelia-proto` + `sso-bridge-authz`; else `authelia-authelia`. `localOnly` → `traefik-lan-only`, no public DNS.
 
@@ -100,7 +102,10 @@ devenv + `./test/e2e.sh` (zellij: e2e / VM logs / k9s). `--no-zellij` for one te
 - Local 404 → missing nip.io Host
 - Static S3 404 → Garage website Host must equal the bucket alias (`app.domain` or `<name>.<rootDomain>`); S3Instance `garage` must exist
 - Ingress stuck → issuer `default`, no `websecure`-only pin
-- Certificate never Ready, Order `no configured challenge solvers`, Cloudflare 525 → root domain missing from issuer `dnsZones`
+- Certificate never Ready, Order `no configured challenge solvers` → root domain missing from issuer `dnsZones`
+- Cloudflare 525 on HTTPS, HTTP 200, origin cert fine → new zone in SSL mode Full; set Flexible like the other zones (DNS-scoped token cannot; use the dashboard)
+- extraDomain host 404 (Traefik log `middleware ... does not exist`) → kubernetescrd middleware refs are `<namespace>-<name>@kubernetescrd`
+- Alias/apex unreachable from the internet → DNS record missing; add the proxied CNAME by hand
 - Empty env → missing GitLab `variables.NAME`
 - Clone fails → job-token allowlist
 - ImagePullBackOff after CI → group registry token
