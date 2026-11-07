@@ -14,13 +14,17 @@ OUT = Path(__file__).resolve().parent
 
 ORDER = [
     "write-tech-core",
+    "write-tech-spec",
+    "write-tech-epic-plan",
+    "write-tech-task-plan",
+    "write-tech-pr-description",
+    "write-tech-pr-description-docs",
     "write-tech-blog-post",
     "write-tech-getting-started",
     "write-tech-how-to",
     "write-tech-reference",
     "write-tech-readme",
     "write-tech-pr-comment",
-    "write-tech-pr-description",
     "write-tech-commit-message",
     "write-tech-landing",
     "refining-skills",

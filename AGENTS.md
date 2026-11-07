@@ -7,6 +7,7 @@
 
 ## Learned Workspace Facts
 - This repo is the SlopKit skills pack (GitLab `slopkit/skills`); the public landing is https://skills.slopkit.dev.
+- Rules that several skills must carry live in `fragments/`; `scripts/render-skills.mjs` writes them into each skill between `<!-- fragment:NAME -->` markers, and CI runs `--check`. Edit the fragment, render, commit the skill files.
 - Skills are agent-agnostic; the universal install path is `./.agents/skills/`.
 - The static site lives under `website/` and deploys with Push like other SlopKit landings.
 - Sibling landings share `vk-navbar`; this site's identity color is rose (`#e11d48`).

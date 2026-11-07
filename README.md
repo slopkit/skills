@@ -12,6 +12,10 @@ Personal skills for technical writing and SlopKit Push deploys.
 - `write-tech-readme`
 - `write-tech-pr-comment`
 - `write-tech-pr-description`
+- `write-tech-pr-description-docs`
+- `write-tech-spec`
+- `write-tech-epic-plan`
+- `write-tech-task-plan`
 - `write-tech-commit-message`
 - `write-tech-landing`
 - `refining-skills`
@@ -29,6 +33,31 @@ comment.
 `write-tech-landing` is for a public product pitch. It loads
 `write-tech-getting-started`, `write-tech-reference`, `frontend-design`,
 and `grilling` for product values.
+
+`write-tech-spec`, `write-tech-epic-plan`, and `write-tech-task-plan` cover the
+planning artifacts: a spec states the problem and the outcome, an epic plan
+cuts the work into dependent tasks, and a task plan states the behaviour in
+scope, its acceptance criteria, and its proof. None of them chooses files for
+the developer.
+
+`write-tech-pr-description` writes a merge-request description in two blocks: a
+planning block owned by the planning agent and an execution block owned by the
+developer. `write-tech-pr-description-docs` covers documentation MRs, including
+what was deliberately not documented.
+
+## Fragments
+
+Rules that several skills must carry live in `fragments/`. A skill holds a
+`<!-- fragment:NAME -->` marker, and `scripts/render-skills.mjs` writes the
+fragment body there, so the same rule appears in every skill byte for byte.
+
+```bash
+node scripts/render-skills.mjs          # rewrite the blocks
+node scripts/render-skills.mjs --check  # fail when a block is stale
+```
+
+CI runs `--check` in the `skills:check` job. Edit `fragments/NAME.md`, render,
+and commit the result; never edit a generated block by hand.
 
 `slopkit-push` is for `deploy.nix`, the GitLab catalog component, and k3s
 deploys. The agent applies it when that work starts.
