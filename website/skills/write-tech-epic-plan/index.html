@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en" class="no-js" data-vk-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Writes or revises an epic plan — its outcome, the real problems it solves, task boundaries, cross-task dependencies, epic acceptance, and proof. Use when an epic MR is drafted, or when a merged epic is split into task plans.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="SlopKit Skills">
+  <meta property="og:title" content="write-tech-epic-plan. SlopKit Skills">
+  <meta property="og:description" content="Writes or revises an epic plan — its outcome, the real problems it solves, task boundaries, cross-task dependencies, epic acceptance, and proof. Use when an epic MR is drafted, or when a merged epic is split into task plans.">
+  <meta property="og:url" content="https://skills.slopkit.dev/skills/write-tech-epic-plan/">
+  <title>write-tech-epic-plan. SlopKit Skills</title>
+  <link rel="stylesheet" href="https://ui.slopkit.dev/slopkit-ui.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/skills.css?v=2">
+  <script src="https://ui.slopkit.dev/core/vk-breakpoints-init.js"></script>
+  <script src="https://ui.slopkit.dev/core/vk-theme-boot.js"></script>
+  <script type="importmap">
+  { "imports": { "@slopkit/": "https://ui.slopkit.dev/" } }
+  </script>
+  <script type="module">
+    import "@slopkit/layout.js";
+    import "@slopkit/typography.js";
+    import "@slopkit/navigation.js";
+    import "@slopkit/forms.js";
+  </script>
+  <script type="module" src="/site.js"></script>
+  <noscript>
+    <style>
+      vk-navbar:not(:defined) {
+        visibility: visible !important;
+        display: block;
+      }
+    </style>
+  </noscript>
+</head>
+<body>
+  <vk-navbar sticky brand-href="/">
+    <span slot="brand" class="brand-slot">
+      <svg viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <rect width="80" height="80" rx="20" fill="url(#skills-nav)"/>
+        <rect x="20" y="18" width="28" height="40" rx="4" fill="#fff" fill-opacity="0.4"/>
+        <rect x="26" y="22" width="32" height="42" rx="4" fill="#fff" fill-opacity="0.96"/>
+        <path d="M34 34h16M34 42h16M34 50h10" stroke="#e11d48" stroke-width="2.2" stroke-linecap="round"/>
+        <defs>
+          <linearGradient id="skills-nav" x1="12" y1="10" x2="68" y2="70" gradientUnits="userSpaceOnUse">
+            <stop stop-color="#e11d48"/>
+            <stop offset="1" stop-color="#9f1239"/>
+          </linearGradient>
+        </defs>
+      </svg>
+      Skills
+    </span>
+    <a class="nav-link" href="/start/">Getting started</a>
+    <a class="nav-link" href="/skills/" aria-current="page">Skills</a>
+    <a class="nav-link" href="https://gitlab.techtailors.net/slopkit/skills" rel="noopener noreferrer" target="_blank">GitLab</a>
+    <a class="nav-link" href="https://slopkit.dev/">Hub</a>
+  </vk-navbar>
+  <main class="page start-layout">
+    <nav class="side-nav" aria-label="On this page">
+      <a href="#synopsis">Synopsis</a>
+      <a href="#front-matter">Front matter</a>
+      <a href="#full-contents">Full contents</a>
+      <a href="#related">Related</a>
+    </nav>
+
+    <article class="docs-body">
+      <h1><code>write-tech-epic-plan</code></h1>
+      <p class="prose-wide">Writes or revises an epic plan — its outcome, the real problems it solves, task boundaries, cross-task dependencies, epic acceptance, and proof. Use when an epic MR is drafted, or when a merged epic is split into task plans.</p>
+
+      <h2 id="synopsis">Synopsis</h2>
+      <p>User-invoked. Name this skill when you want the agent to apply it. <code>disable-model-invocation</code> is <code>true</code>.</p>
+      <p>Source file: <code>skills/write-tech-epic-plan/SKILL.md</code>.</p>
+
+      <h2 id="front-matter">Front matter</h2>
+      <dl class="ref-fields">
+        <div>
+          <dt>name</dt>
+          <dd><code>write-tech-epic-plan</code></dd>
+        </div>
+        <div>
+          <dt>description</dt>
+          <dd>Writes or revises an epic plan — its outcome, the real problems it solves, task boundaries, cross-task dependencies, epic acceptance, and proof. Use when an epic MR is drafted, or when a merged epic is split into task plans.</dd>
+        </div>
+        <div>
+          <dt>disable-model-invocation</dt>
+          <dd><code>true</code></dd>
+        </div>
+      </dl>
+
+      <h2 id="full-contents">Full contents</h2>
+      <pre class="skill-source"><code>---
+name: write-tech-epic-plan
+description: Writes or revises an epic plan — its outcome, the real problems it solves, task boundaries, cross-task dependencies, epic acceptance, and proof. Use when an epic MR is drafted, or when a merged epic is split into task plans.
+disable-model-invocation: true
+---
+
+# Write an epic plan
+
+Read [write-tech-core](../write-tech-core/SKILL.md) first.
+
+An epic plan answers three questions: what this epic makes true, which pieces
+can ship on their own, and what order the dependency graph forces. It is not a
+directory listing, and it does not plan how any single task is implemented.
+
+## Template
+
+```markdown
+# &lt;Epic outcome&gt;
+
+**Outcome:** what is true when the epic is done.
+**Spec:** `.slopkit/specs/&lt;slug&gt;/SPEC.md`.            (only when true)
+**Delivery shape:** size · shape · one-sentence rationale.
+
+## Problem and evidence
+## What the epic delivers
+## Out of scope
+## Tasks and order
+## Risks that shape the split
+## Acceptance criteria
+## Proof
+## Open decisions
+```
+
+## Problem and evidence
+
+The problem the epic exists to solve, with the observation that proved it: a
+failing schedule, a repeated support question, a security review finding, a
+customer report. Cite the source. Do not restate the spec.
+
+## What the epic delivers
+
+The behaviour a reader gets when every task has landed, written for that
+reader. Out of scope is a separate list and is required.
+
+## Tasks and order
+
+One task per independently reviewable end-to-end behaviour. A task is a
+vertical slice: it cuts through the layers the behaviour needs, so a reviewer
+can accept or reject it on its own.
+
+- The count follows from the work. Keep it a reasonable number for one epic.
+  When it does not fit — when the tasks would ship as separate products, or a
+  single epic would carry a dozen tasks — split the work into more epics
+  instead of growing this one.
+- Split by functionality, not by layer. Never create a task whose subject is
+  &quot;write the tests&quot;, &quot;update the docs&quot;, &quot;wire it up&quot;, or &quot;refactor first&quot;.
+- Never create a task that only verifies work another task delivered.
+- Order by dependency, not convenience. Schemas, contracts, and interfaces
+  come before their callers; risky shared-state changes come early enough to
+  fail cheaply.
+- A task with no blocker says `—`. A blank cell hides whether ordering was
+  considered.
+- Each row says what the task delivers, not which files it touches. The
+  developer decides the files.
+
+```markdown
+| # | Task | Blocked by | Delivers |
+| --- | --- | --- | --- |
+| 1 | Relay refuses an unsigned webhook | — | a forged request gets 401 and no session |
+| 2 | Session token cannot push the default branch | 1 | a session push to `main` fails with a named error |
+| 3 | Cleanup archives then deletes `test-*` projects | — | a leftover project is gone after two schedules |
+```
+
+The task&#x27;s own acceptance criteria belong in the task plan. The epic states
+the behaviour each task owns, so the split can be judged before any task
+exists.
+
+## Risks that shape the split
+
+Only risks that change the order or the boundaries: a contract that must
+exist before two tasks can start, a migration that cannot be reversed, a
+dependency on another repository. Say which task absorbs the risk.
+
+&lt;!-- fragment:acceptance_template --&gt;
+## Acceptance criteria
+
+Write each criterion as external behaviour: the actor, the starting state, the
+action, and the result. Add the denial or failure path when one exists. A
+developer must be able to deliver the criterion, and a reviewer must be able to
+see that it holds.
+
+Do not describe how the criterion is tested. Evidence belongs under Proof, and
+a check is not the behaviour it checks.
+&lt;!-- /fragment:acceptance_template --&gt;
+
+Epic-level criteria describe the behaviour at the end of the epic. A criterion
+that can only hold after task 2 belongs under task 2, not here.
+
+&lt;!-- fragment:proof_template --&gt;
+## Proof
+
+Record evidence that each acceptance criterion holds. Any form counts: a
+command and its output, a log line, a screenshot, a recording, a page the
+reader can open, a pipeline job. Name what you ran or where you looked, and
+include the part of the result that settles the question.
+
+Choose the evidence the behaviour needs. A narrow check does not prove a wide
+behaviour, and a wide check is noise when one line settles it.
+&lt;!-- /fragment:proof_template --&gt;
+
+## Open decisions
+
+Only decisions that block the split. Name the person who decides.
+
+## Self-check
+
+1. Does every task deliver a behaviour a reviewer could accept alone?
+2. Does any task exist only to support another task&#x27;s plumbing or tests?
+3. Is the order justified by a stated dependency, or by habit?
+4. Does any acceptance criterion name a check instead of a behaviour?
+5. If the tasks landed one by one, would each leave the system working?
+</code></pre>
+
+      <h2 id="related">Related</h2>
+      <ul class="related-list">
+        <li><a href="/skills/write-tech-core/"><code>write-tech-core</code></a></li>
+        <li><a href="/skills/write-tech-spec/"><code>write-tech-spec</code></a></li>
+        <li><a href="/skills/write-tech-task-plan/"><code>write-tech-task-plan</code></a></li>
+        <li><a href="/skills/write-tech-pr-description/"><code>write-tech-pr-description</code></a></li>
+        <li><a href="/skills/write-tech-pr-description-docs/"><code>write-tech-pr-description-docs</code></a></li>
+        <li><a href="/skills/write-tech-blog-post/"><code>write-tech-blog-post</code></a></li>
+        <li><a href="/skills/write-tech-getting-started/"><code>write-tech-getting-started</code></a></li>
+        <li><a href="/skills/write-tech-how-to/"><code>write-tech-how-to</code></a></li>
+        <li><a href="/skills/write-tech-reference/"><code>write-tech-reference</code></a></li>
+        <li><a href="/skills/write-tech-readme/"><code>write-tech-readme</code></a></li>
+        <li><a href="/skills/write-tech-pr-comment/"><code>write-tech-pr-comment</code></a></li>
+        <li><a href="/skills/write-tech-commit-message/"><code>write-tech-commit-message</code></a></li>
+        <li><a href="/skills/write-tech-landing/"><code>write-tech-landing</code></a></li>
+        <li><a href="/skills/refining-skills/"><code>refining-skills</code></a></li>
+        <li><a href="/skills/slopkit-push/"><code>slopkit-push</code></a></li>
+        <li><a href="/skills/analytics-page/"><code>analytics-page</code></a></li>
+        <li><a href="/skills/analytics-instrument/"><code>analytics-instrument</code></a></li>
+      </ul>
+    </article>
+  </main>
+
+  <div class="page">
+    <footer class="site-footer">
+      <span>SlopKit Skills</span>
+      <nav class="footer-links" aria-label="Related links">
+        <a href="https://slopkit.dev/">Hub</a>
+        <a href="https://clown.slopkit.dev/">Clown</a>
+        <a href="https://roast.slopkit.dev/">Roast</a>
+        <a href="https://hurl.slopkit.dev/">Hurl</a>
+        <a href="https://agency.slopkit.dev/">Agency</a>
+        <a href="https://rig.slopkit.dev/">Rig</a>
+        <a href="https://gitlab.techtailors.net/slopkit/skills" rel="noopener noreferrer" target="_blank">GitLab</a>
+      </nav>
+    </footer>
+  </div>
+  <script src="https://analytics.slopkit.dev/sdk.js"></script>
+  <script>slopkit.init("sk_6740c26539eaf391f80516df050c67942dfa337077a076b1");</script>
+</body>
+</html>

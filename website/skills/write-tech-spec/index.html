@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en" class="no-js" data-vk-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Writes or revises a spec for a work item — the problem, the intended outcome, user-visible stories, decisions already made, and what is out of scope. Use when a kit::spec MR needs its SPEC.md written or corrected, before any plan exists.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="SlopKit Skills">
+  <meta property="og:title" content="write-tech-spec. SlopKit Skills">
+  <meta property="og:description" content="Writes or revises a spec for a work item — the problem, the intended outcome, user-visible stories, decisions already made, and what is out of scope. Use when a kit::spec MR needs its SPEC.md written or corrected, before any plan exists.">
+  <meta property="og:url" content="https://skills.slopkit.dev/skills/write-tech-spec/">
+  <title>write-tech-spec. SlopKit Skills</title>
+  <link rel="stylesheet" href="https://ui.slopkit.dev/slopkit-ui.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/skills.css?v=2">
+  <script src="https://ui.slopkit.dev/core/vk-breakpoints-init.js"></script>
+  <script src="https://ui.slopkit.dev/core/vk-theme-boot.js"></script>
+  <script type="importmap">
+  { "imports": { "@slopkit/": "https://ui.slopkit.dev/" } }
+  </script>
+  <script type="module">
+    import "@slopkit/layout.js";
+    import "@slopkit/typography.js";
+    import "@slopkit/navigation.js";
+    import "@slopkit/forms.js";
+  </script>
+  <script type="module" src="/site.js"></script>
+  <noscript>
+    <style>
+      vk-navbar:not(:defined) {
+        visibility: visible !important;
+        display: block;
+      }
+    </style>
+  </noscript>
+</head>
+<body>
+  <vk-navbar sticky brand-href="/">
+    <span slot="brand" class="brand-slot">
+      <svg viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <rect width="80" height="80" rx="20" fill="url(#skills-nav)"/>
+        <rect x="20" y="18" width="28" height="40" rx="4" fill="#fff" fill-opacity="0.4"/>
+        <rect x="26" y="22" width="32" height="42" rx="4" fill="#fff" fill-opacity="0.96"/>
+        <path d="M34 34h16M34 42h16M34 50h10" stroke="#e11d48" stroke-width="2.2" stroke-linecap="round"/>
+        <defs>
+          <linearGradient id="skills-nav" x1="12" y1="10" x2="68" y2="70" gradientUnits="userSpaceOnUse">
+            <stop stop-color="#e11d48"/>
+            <stop offset="1" stop-color="#9f1239"/>
+          </linearGradient>
+        </defs>
+      </svg>
+      Skills
+    </span>
+    <a class="nav-link" href="/start/">Getting started</a>
+    <a class="nav-link" href="/skills/" aria-current="page">Skills</a>
+    <a class="nav-link" href="https://gitlab.techtailors.net/slopkit/skills" rel="noopener noreferrer" target="_blank">GitLab</a>
+    <a class="nav-link" href="https://slopkit.dev/">Hub</a>
+  </vk-navbar>
+  <main class="page start-layout">
+    <nav class="side-nav" aria-label="On this page">
+      <a href="#synopsis">Synopsis</a>
+      <a href="#front-matter">Front matter</a>
+      <a href="#full-contents">Full contents</a>
+      <a href="#related">Related</a>
+    </nav>
+
+    <article class="docs-body">
+      <h1><code>write-tech-spec</code></h1>
+      <p class="prose-wide">Writes or revises a spec for a work item — the problem, the intended outcome, user-visible stories, decisions already made, and what is out of scope. Use when a kit::spec MR needs its SPEC.md written or corrected, before any plan exists.</p>
+
+      <h2 id="synopsis">Synopsis</h2>
+      <p>User-invoked. Name this skill when you want the agent to apply it. <code>disable-model-invocation</code> is <code>true</code>.</p>
+      <p>Source file: <code>skills/write-tech-spec/SKILL.md</code>.</p>
+
+      <h2 id="front-matter">Front matter</h2>
+      <dl class="ref-fields">
+        <div>
+          <dt>name</dt>
+          <dd><code>write-tech-spec</code></dd>
+        </div>
+        <div>
+          <dt>description</dt>
+          <dd>Writes or revises a spec for a work item — the problem, the intended outcome, user-visible stories, decisions already made, and what is out of scope. Use when a kit::spec MR needs its SPEC.md written or corrected, before any plan exists.</dd>
+        </div>
+        <div>
+          <dt>disable-model-invocation</dt>
+          <dd><code>true</code></dd>
+        </div>
+      </dl>
+
+      <h2 id="full-contents">Full contents</h2>
+      <pre class="skill-source"><code>---
+name: write-tech-spec
+description: Writes or revises a spec for a work item — the problem, the intended outcome, user-visible stories, decisions already made, and what is out of scope. Use when a kit::spec MR needs its SPEC.md written or corrected, before any plan exists.
+disable-model-invocation: true
+---
+
+# Write a spec
+
+Read [write-tech-core](../write-tech-core/SKILL.md) first.
+
+A spec records what to build and why. It does not choose files, plan the
+implementation, or repeat the codebase. Write it at the size the work deserves:
+a tiny change earns a short spec, not a product brief.
+
+## Before writing
+
+- Read the code the change touches, the domain glossary, and any ADR in that
+  area. The spec uses the words the codebase already uses.
+- Read the brief that started the work. If the brief and the repository
+  disagree, say so; do not smooth it over.
+- Size the work with the `scaffolding` skill when it is installed. The size
+  decides the delivery shape and how much spec the work earns.
+- Ask the human only what the repository cannot answer, in a merge-request
+  comment, one focused question at a time. Keep `status::draft` until they
+  agree.
+
+## Template
+
+```markdown
+## Problem Statement
+## Solution
+## Delivery shape
+## User Stories
+## Implementation Decisions
+## Testing Decisions
+## Out of Scope
+## Further Notes
+```
+
+### Problem Statement
+
+The problem from the user&#x27;s side: who hits it, what they cannot do, what it
+costs. Evidence first — a report, a failing job, a measured number. Not the
+architecture that will fix it.
+
+### Solution
+
+The outcome from the user&#x27;s side, in a short paragraph. Say what becomes
+possible. Leave the mechanism to Implementation Decisions.
+
+### Delivery shape
+
+```markdown
+- Size: tiny | medium | large
+- Shape: single-task | epic+tasks | milestones
+- Rationale: one sentence
+```
+
+The human can correct this before the work starts. Everything after a spec
+merge follows it.
+
+### User Stories
+
+A numbered list, each in the form &quot;As an &lt;actor&gt;, I want &lt;feature&gt;, so that
+&lt;benefit&gt;&quot;. Scale the count to the size: about two to five for tiny work,
+enough to cover a medium feature without padding, full coverage for agreed
+large scope. Do not invent stories for metadata, README, accessibility, or
+polish unless the brief asked for them.
+
+A story is an outcome, not a task. &quot;As an operator, I want the relay to refuse
+an unsigned hook, so a forged event cannot start a session&quot; belongs here. &quot;As
+a developer, I want a `verifyToken` helper&quot; does not.
+
+### Implementation Decisions
+
+The decisions already made: modules to build or change, their interfaces,
+schema and API contracts, interactions, technical clarifications. No file
+paths and no code snippets — they go stale before the work starts.
+
+One exception: when a prototype produced a shape that prose cannot carry — a
+state machine, a reducer, a schema, a type — inline the decision-rich part and
+say it came from a prototype.
+
+### Testing Decisions
+
+What makes a good test here, which modules get one, and the seam each test
+uses. Prefer an existing seam over a new one, and the highest seam available;
+fewer seams across the codebase is better. State the prior art the tests should
+follow.
+
+This is not a list of test cases. It says where the behaviour is observed, not
+which assertions to write.
+
+### Out of Scope
+
+Required. Name what a reader would reasonably expect to be included and is
+not, so the boundary is visible before anyone builds past it.
+
+### Further Notes
+
+Only what the sections above cannot hold: a rejected alternative and why, a
+constraint from outside the repository, a question that must be answered
+before a plan is written.
+
+## Rules
+
+- Never name a file, a function, or a line as the place to change. If you must
+  name a file for evidence, link it and say what it does today.
+- Never break the work into tasks. Sizing decides the shape; the epic plan
+  decides the tasks.
+- Never write acceptance criteria here. The user stories carry the outcomes;
+  acceptance criteria belong to the plans that deliver them.
+- Whenever you name a file, link it: relative to the document, so the reader
+  can open it.
+
+## Example
+
+```markdown
+## Problem Statement
+
+A spec becomes four epics and a dozen merge requests, and nothing shows that as
+one object. The operator reads GitLab project by project and works out by hand
+which agent is working, which is stuck, and which waits for a person.
+
+## Solution
+
+One console on the relay: the items that need a human, a spec run that owns its
+epics and tasks as one execution, and one page per merge request for
+conversation, diff review, and agent control.
+
+## Delivery shape
+
+- Size: large
+- Shape: milestones
+- Rationale: three surfaces that can ship separately, each useful on its own.
+
+## User Stories
+
+1. As an operator, I want one inbox of items that need a human, so I stop
+   scanning every project.
+2. As an operator, I want a spec&#x27;s epics and tasks shown as one execution, so I
+   can see how far the work has got.
+3. As an operator, I want to start and stop an agent from its merge request, so
+   a stuck session does not need a terminal.
+```
+
+## Self-check
+
+1. Does the Problem Statement cite observed evidence, not a theory?
+2. Could a reader who has never seen the ticket understand the outcome?
+3. Does any section name a file, a function, or a test case?
+4. Is Out of Scope non-empty?
+5. Does the Delivery shape follow from the work, not from ambition?
+</code></pre>
+
+      <h2 id="related">Related</h2>
+      <ul class="related-list">
+        <li><a href="/skills/write-tech-core/"><code>write-tech-core</code></a></li>
+        <li><a href="/skills/write-tech-epic-plan/"><code>write-tech-epic-plan</code></a></li>
+        <li><a href="/skills/write-tech-task-plan/"><code>write-tech-task-plan</code></a></li>
+        <li><a href="/skills/write-tech-pr-description/"><code>write-tech-pr-description</code></a></li>
+        <li><a href="/skills/write-tech-pr-description-docs/"><code>write-tech-pr-description-docs</code></a></li>
+        <li><a href="/skills/write-tech-blog-post/"><code>write-tech-blog-post</code></a></li>
+        <li><a href="/skills/write-tech-getting-started/"><code>write-tech-getting-started</code></a></li>
+        <li><a href="/skills/write-tech-how-to/"><code>write-tech-how-to</code></a></li>
+        <li><a href="/skills/write-tech-reference/"><code>write-tech-reference</code></a></li>
+        <li><a href="/skills/write-tech-readme/"><code>write-tech-readme</code></a></li>
+        <li><a href="/skills/write-tech-pr-comment/"><code>write-tech-pr-comment</code></a></li>
+        <li><a href="/skills/write-tech-commit-message/"><code>write-tech-commit-message</code></a></li>
+        <li><a href="/skills/write-tech-landing/"><code>write-tech-landing</code></a></li>
+        <li><a href="/skills/refining-skills/"><code>refining-skills</code></a></li>
+        <li><a href="/skills/slopkit-push/"><code>slopkit-push</code></a></li>
+        <li><a href="/skills/analytics-page/"><code>analytics-page</code></a></li>
+        <li><a href="/skills/analytics-instrument/"><code>analytics-instrument</code></a></li>
+      </ul>
+    </article>
+  </main>
+
+  <div class="page">
+    <footer class="site-footer">
+      <span>SlopKit Skills</span>
+      <nav class="footer-links" aria-label="Related links">
+        <a href="https://slopkit.dev/">Hub</a>
+        <a href="https://clown.slopkit.dev/">Clown</a>
+        <a href="https://roast.slopkit.dev/">Roast</a>
+        <a href="https://hurl.slopkit.dev/">Hurl</a>
+        <a href="https://agency.slopkit.dev/">Agency</a>
+        <a href="https://rig.slopkit.dev/">Rig</a>
+        <a href="https://gitlab.techtailors.net/slopkit/skills" rel="noopener noreferrer" target="_blank">GitLab</a>
+      </nav>
+    </footer>
+  </div>
+  <script src="https://analytics.slopkit.dev/sdk.js"></script>
+  <script>slopkit.init("sk_6740c26539eaf391f80516df050c67942dfa337077a076b1");</script>
+</body>
+</html>

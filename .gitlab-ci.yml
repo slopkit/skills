@@ -12,8 +12,15 @@ include:
       agency_project: "slopkit/agency"
 
 stages:
+  - check
   - sync
   - deploy
+
+skills:check:
+  stage: check
+  tags: [nix]
+  script:
+    - nix run --inputs-from . nixpkgs#nodejs_26 -- scripts/render-skills.mjs --check
 
 deploy:
   extends: .push:deploy
