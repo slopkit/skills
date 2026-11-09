@@ -30,10 +30,13 @@ each version. The guidance used here:
 - Deprecations, removals, and breaking changes must be listed. A reader should
   be able to upgrade to a release that announces a deprecation, remove the
   deprecated use, and only then upgrade to the release that removes it.
-- The file is named `CHANGELOG.md`.
+- When creating a changelog, the file is named `CHANGELOG.md`. An existing
+  `HISTORY.md`, `NEWS.md`, or docs changelog is a valid home; use it and match
+  its style instead of starting a second file.
 
 The fixed group order, the `Unreleased` section, the ISO date, and the
-linkable version headings come from this source.
+linkable version headings come from this source, and apply when this skill
+creates a new changelog.
 
 ### Semantic Versioning 2.0.0
 

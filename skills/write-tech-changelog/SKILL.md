@@ -1,6 +1,6 @@
 ---
 name: write-tech-changelog
-description: Writes or revises a repository CHANGELOG.md entry for a user-visible change, using the Keep a Changelog structure and a fixed, reviewable format.
+description: Writes or revises a repository changelog entry for a user-visible change, following the repository's existing changelog style or creating a new CHANGELOG.md with the Keep a Changelog structure.
 disable-model-invocation: true
 ---
 
@@ -12,10 +12,31 @@ A changelog is a curated record for the people who use the software. It is not
 a commit log, a diff summary, or a release announcement. One entry answers one
 question: what changed for a reader who upgrades from the previous version?
 
-The file is always `CHANGELOG.md` at the repository root. Do not create
-`CHANGELOG`, `docs/CHANGELOG.md`, `HISTORY.md`, or `NEWS.md`. If one of those
-exists instead, report the mismatch and stop rather than starting a second
-changelog.
+## Choose the file first
+
+Use the changelog the repository already has. A second changelog splits the
+record and is worse than a slightly imperfect existing one.
+
+1. Look for an existing changelog: root `CHANGELOG.md`, `CHANGELOG`,
+   `CHANGELOG.rst`, `docs/CHANGELOG.md`, `docs/changelog.md`, `HISTORY.md`,
+   `NEWS.md`, a `CHANGELOG/` directory, or a release-notes page the README or
+   contributing guide names.
+2. If exactly one exists, use it. Match its existing structure, heading names,
+   group order, date format, link style, tense, and tone. Add the entry where
+   that file already puts unreleased work. Do not rename it, do not convert it
+   to the template below, and do not create a second file.
+3. If several exist, follow the one the repository's contributing or release
+   docs name. If none is named, report the ambiguity and stop; do not pick one
+   silently.
+4. If the file is generated (changesets, conventional commits, a release tool),
+   do not hand-edit it. Add the source entry in the format its generator
+   expects, or report that the generated file needs a different workflow.
+5. If no changelog exists, create root `CHANGELOG.md` with the fixed structure
+   below.
+
+The template is a starting point for a repository that has no changelog. An
+existing file's style wins, even when it is flatter, older, or less strict
+than this skill. Preserve it.
 
 ## Decide whether the change belongs
 
@@ -46,9 +67,11 @@ Deprecation is not removal. `Deprecated` keeps the behaviour and says when it
 will go. `Removed` says it is gone now. A breaking removal also needs a
 `Migration` block, described below.
 
-## Fixed structure
+## New changelog: fixed structure
 
-Use this layout exactly. The blank lines are part of the shape.
+Use this layout only when the repository has no changelog. If one exists, stop
+reading this section and follow that file's style instead. For a new file, the
+blank lines are part of the shape.
 
 ```markdown
 # Changelog
@@ -95,7 +118,7 @@ All notable changes to this project are documented here. The format follows [Kee
 [x.y.z]: <repository-url>/-/compare/<previous-tag>...<tag>
 ```
 
-Rules for the shell:
+Rules for a new file:
 
 - `# Changelog` is the first line.
 - The intro is one line and names both Keep a Changelog and Semantic
@@ -151,6 +174,10 @@ tells the reader what to do rather than what changed.
 
 ## Version, date, and links
 
+For a new changelog, use the rules in this section. For an existing changelog,
+follow its version, date, and link conventions even when they differ from the
+example.
+
 Do not invent a version or a date. Leave the work under `## [Unreleased]`
 unless the release process supplies the exact version and release date. When
 it does, add the released heading above the older versions, move the bullets
@@ -180,7 +207,10 @@ same order as the headings:
 - Open the URLs, or report that you did not. Never write that links were
   checked when only the Markdown was written.
 
-## Worked example
+## Worked example (new changelog)
+
+This example shows the fixed structure for a repository that had no changelog.
+It is not a target for an existing file.
 
 ```markdown
 # Changelog
@@ -244,20 +274,25 @@ All notable changes to this project are documented here. The format follows [Kee
 
 ## Before handoff
 
-- [ ] The file is the repository-root `CHANGELOG.md`.
-- [ ] The intro is the canonical one-line sentence, and `## [Unreleased]` is
-      present.
-- [ ] Every change bullet is one line, past tense, ends with a period, and
-      names a user-visible effect. Every `Migration` bullet states the required
-      action.
+- [ ] If the repository already had a changelog, the entry is in that file and
+      its structure, headings, dates, links, tense, and tone are preserved. It
+      was not renamed, converted to this template, or duplicated.
+- [ ] If no changelog existed, the new file is the repository-root
+      `CHANGELOG.md` with the fixed structure above.
+- [ ] The entry is under the file's unreleased/next-release area, or in the
+      place its existing pattern uses for incoming changes.
+- [ ] Every change bullet is one line, names a user-visible effect, and ends
+      with a period (or matches the file's existing bullet convention). Every
+      `Migration` bullet states the required action.
 - [ ] No bullet contains a commit hash, merge-request number, file path,
       internal symbol, or implementation narration.
-- [ ] Groups follow the fixed order, empty groups are deleted, and `Migration`
-      appears only for a breaking change.
+- [ ] For a new file, groups follow the fixed order, empty groups are deleted,
+      and `Migration` appears only for a breaking change.
 - [ ] No version or date was invented. Released work came from the release
-      process; everything else stayed under `Unreleased`.
-- [ ] Every heading label has a link definition, and the URLs use the
-      repository's real tags.
+      process; everything else stayed under `Unreleased` or the file's
+      equivalent.
+- [ ] Link definitions, when the file uses them, follow its existing style and
+      the repository's real tags.
 - [ ] Any check you report, including a link check, was actually run.
 
 Return only the changelog file or the edited section unless the user asks for
