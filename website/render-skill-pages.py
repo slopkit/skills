@@ -26,6 +26,7 @@ ORDER = [
     "write-tech-readme",
     "write-tech-pr-comment",
     "write-tech-commit-message",
+    "write-tech-changelog",
     "write-tech-landing",
     "refining-skills",
     "slopkit-push",
