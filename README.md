@@ -46,9 +46,11 @@ planning block owned by the planning agent and an execution block owned by the
 developer. `write-tech-pr-description-docs` covers documentation MRs, including
 what was deliberately not documented.
 
-`write-tech-changelog` writes or revises the repository-root `CHANGELOG.md`
-using the Keep a Changelog structure: a fixed group order, past-tense bullets
-that name the user-visible effect, and link definitions for every version.
+`write-tech-changelog` writes or revises a repository changelog. It uses the
+file the repo already has and matches its structure and style; when none exists,
+it creates a root `CHANGELOG.md` with the Keep a Changelog structure, a fixed
+group order, past-tense bullets that name the user-visible effect, and link
+definitions for every version.
 
 ## Fragments
 
