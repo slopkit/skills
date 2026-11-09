@@ -17,6 +17,7 @@ Personal skills for technical writing and SlopKit Push deploys.
 - `write-tech-epic-plan`
 - `write-tech-task-plan`
 - `write-tech-commit-message`
+- `write-tech-changelog`
 - `write-tech-landing`
 - `refining-skills`
 - `slopkit-push`
@@ -44,6 +45,10 @@ the developer.
 planning block owned by the planning agent and an execution block owned by the
 developer. `write-tech-pr-description-docs` covers documentation MRs, including
 what was deliberately not documented.
+
+`write-tech-changelog` writes or revises the repository-root `CHANGELOG.md`
+using the Keep a Changelog structure: a fixed group order, past-tense bullets
+that name the user-visible effect, and link definitions for every version.
 
 ## Fragments
 

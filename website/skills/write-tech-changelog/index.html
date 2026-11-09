@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="en" class="no-js" data-vk-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Writes or revises a repository CHANGELOG.md entry for a user-visible change, using the Keep a Changelog structure and a fixed, reviewable format.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="SlopKit Skills">
+  <meta property="og:title" content="write-tech-changelog. SlopKit Skills">
+  <meta property="og:description" content="Writes or revises a repository CHANGELOG.md entry for a user-visible change, using the Keep a Changelog structure and a fixed, reviewable format.">
+  <meta property="og:url" content="https://skills.slopkit.dev/skills/write-tech-changelog/">
+  <title>write-tech-changelog. SlopKit Skills</title>
+  <link rel="stylesheet" href="https://ui.slopkit.dev/slopkit-ui.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/skills.css?v=2">
+  <script src="https://ui.slopkit.dev/core/vk-breakpoints-init.js"></script>
+  <script src="https://ui.slopkit.dev/core/vk-theme-boot.js"></script>
+  <script type="importmap">
+  { "imports": { "@slopkit/": "https://ui.slopkit.dev/" } }
+  </script>
+  <script type="module">
+    import "@slopkit/layout.js";
+    import "@slopkit/typography.js";
+    import "@slopkit/navigation.js";
+    import "@slopkit/forms.js";
+  </script>
+  <script type="module" src="/site.js"></script>
+  <noscript>
+    <style>
+      vk-navbar:not(:defined) {
+        visibility: visible !important;
+        display: block;
+      }
+    </style>
+  </noscript>
+</head>
+<body>
+  <vk-navbar sticky brand-href="/">
+    <span slot="brand" class="brand-slot">
+      <svg viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <rect width="80" height="80" rx="20" fill="url(#skills-nav)"/>
+        <rect x="20" y="18" width="28" height="40" rx="4" fill="#fff" fill-opacity="0.4"/>
+        <rect x="26" y="22" width="32" height="42" rx="4" fill="#fff" fill-opacity="0.96"/>
+        <path d="M34 34h16M34 42h16M34 50h10" stroke="#e11d48" stroke-width="2.2" stroke-linecap="round"/>
+        <defs>
+          <linearGradient id="skills-nav" x1="12" y1="10" x2="68" y2="70" gradientUnits="userSpaceOnUse">
+            <stop stop-color="#e11d48"/>
+            <stop offset="1" stop-color="#9f1239"/>
+          </linearGradient>
+        </defs>
+      </svg>
+      Skills
+    </span>
+    <a class="nav-link" href="/start/">Getting started</a>
+    <a class="nav-link" href="/skills/" aria-current="page">Skills</a>
+    <a class="nav-link" href="https://gitlab.techtailors.net/slopkit/skills" rel="noopener noreferrer" target="_blank">GitLab</a>
+    <a class="nav-link" href="https://slopkit.dev/">Hub</a>
+  </vk-navbar>
+  <main class="page start-layout">
+    <nav class="side-nav" aria-label="On this page">
+      <a href="#synopsis">Synopsis</a>
+      <a href="#front-matter">Front matter</a>
+      <a href="#full-contents">Full contents</a>
+      <a href="#related">Related</a>
+    </nav>
+
+    <article class="docs-body">
+      <h1><code>write-tech-changelog</code></h1>
+      <p class="prose-wide">Writes or revises a repository CHANGELOG.md entry for a user-visible change, using the Keep a Changelog structure and a fixed, reviewable format.</p>
+
+      <h2 id="synopsis">Synopsis</h2>
+      <p>User-invoked. Name this skill when you want the agent to apply it. <code>disable-model-invocation</code> is <code>true</code>.</p>
+      <p>Source file: <code>skills/write-tech-changelog/SKILL.md</code>.</p>
+
+      <h2 id="front-matter">Front matter</h2>
+      <dl class="ref-fields">
+        <div>
+          <dt>name</dt>
+          <dd><code>write-tech-changelog</code></dd>
+        </div>
+        <div>
+          <dt>description</dt>
+          <dd>Writes or revises a repository CHANGELOG.md entry for a user-visible change, using the Keep a Changelog structure and a fixed, reviewable format.</dd>
+        </div>
+        <div>
+          <dt>disable-model-invocation</dt>
+          <dd><code>true</code></dd>
+        </div>
+      </dl>
+
+      <h2 id="full-contents">Full contents</h2>
+      <pre class="skill-source"><code>---
+name: write-tech-changelog
+description: Writes or revises a repository CHANGELOG.md entry for a user-visible change, using the Keep a Changelog structure and a fixed, reviewable format.
+disable-model-invocation: true
+---
+
+# Write a changelog entry
+
+Read [write-tech-core](../write-tech-core/SKILL.md) first.
+
+A changelog is a curated record for the people who use the software. It is not
+a commit log, a diff summary, or a release announcement. One entry answers one
+question: what changed for a reader who upgrades from the previous version?
+
+The file is always `CHANGELOG.md` at the repository root. Do not create
+`CHANGELOG`, `docs/CHANGELOG.md`, `HISTORY.md`, or `NEWS.md`. If one of those
+exists instead, report the mismatch and stop rather than starting a second
+changelog.
+
+## Decide whether the change belongs
+
+Record a change only when a person using the released software can observe it:
+new behaviour, changed behaviour, a deprecation, a removal, a fix, or a
+security fix. Take the fact from the diff, tests, documentation, or release
+notes. A commit title is a lead, not a finished entry.
+
+| Observed change | Group |
+| --- | --- |
+| New capability the reader can use | `Added` |
+| Existing behaviour that now works differently | `Changed` |
+| Behaviour that still works but will be removed later | `Deprecated` |
+| Capability that no longer exists | `Removed` |
+| Incorrect behaviour that now behaves correctly | `Fixed` |
+| Vulnerability or exposure that is closed | `Security` |
+
+Omit changes with no reader-visible effect: internal refactors, test-only and
+CI-only changes, formatting, comment edits, and development-only dependency
+bumps. A dependency bump belongs only when it changes behaviour, supported
+runtimes, or security, and then it is described by that effect.
+
+Do not record work that was reverted before a release. Do not record code that
+only ever existed on an unreleased branch and then disappeared; there is no
+difference for the reader to upgrade across.
+
+Deprecation is not removal. `Deprecated` keeps the behaviour and says when it
+will go. `Removed` says it is gone now. A breaking removal also needs a
+`Migration` block, described below.
+
+## Fixed structure
+
+Use this layout exactly. The blank lines are part of the shape.
+
+```markdown
+# Changelog
+
+All notable changes to this project are documented here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
+
+## [Unreleased]
+
+### Added
+
+- &lt;One past-tense sentence naming the reader-visible effect.&gt;
+
+## [x.y.z] - YYYY-MM-DD
+
+### Added
+
+- &lt;One past-tense sentence naming the reader-visible effect.&gt;
+
+### Changed
+
+- &lt;One past-tense sentence naming the reader-visible effect.&gt;
+
+### Migration
+
+- &lt;What the reader must do, and what happens if they do not.&gt;
+
+### Deprecated
+
+- &lt;What still works, and the version that will remove it.&gt;
+
+### Removed
+
+- &lt;What no longer works, and what replaces it.&gt;
+
+### Fixed
+
+- &lt;The incorrect behaviour and the corrected result.&gt;
+
+### Security
+
+- &lt;The affected surface and the exposure that is closed.&gt;
+
+[Unreleased]: &lt;repository-url&gt;/-/compare/&lt;latest-tag&gt;...HEAD
+[x.y.z]: &lt;repository-url&gt;/-/compare/&lt;previous-tag&gt;...&lt;tag&gt;
+```
+
+Rules for the shell:
+
+- `# Changelog` is the first line.
+- The intro is one line and names both Keep a Changelog and Semantic
+  Versioning. Keep a repository-specific intro only when it already names both.
+- `## [Unreleased]` is always present, directly after the intro. Leave it
+  without groups when nothing is unreleased.
+- Released sections are newest first by semantic version, not by the order the
+  tags were pushed.
+- A released heading is exactly `## [x.y.z] - YYYY-MM-DD`, with no `v` prefix
+  and an ISO 8601 calendar date. Add ` [YANKED]` only when the release was
+  withdrawn.
+- Under each version, use only these groups, in this order: `Added`,
+  `Changed`, `Migration`, `Deprecated`, `Removed`, `Fixed`, `Security`.
+  Delete a group with no entries.
+- When an entry needs a group that is not there yet, create the group in its
+  fixed position.
+- `Migration` appears only for a breaking change, immediately after `Changed`.
+  When there is no `Changed` group, it is the first group in that version.
+- Do not add other headings, prose between groups, tables, or nested lists.
+
+## Write one bullet per change
+
+Each change bullet is one line, starts with the past-tense verb for its group,
+names the reader-visible result, and ends with a period. A `Migration` bullet
+is the exception: it states the required action in the imperative, because it
+tells the reader what to do rather than what changed.
+
+```markdown
+- Added `acorn sync --dry-run`, which lists the files a sync would write without changing the destination.
+- Changed the default sync concurrency to the number of available CPU cores.
+- Fixed `acorn login` rejecting tokens that contain a `+` character.
+```
+
+- Merge related commits into one bullet. A feature delivered over five commits
+  is one `Added` entry, not five.
+- Name what the reader can now do, see, or no longer do. &quot;Added timeouts to
+  `acorn sync`&quot; is weak; &quot;Added a `--timeout` flag that stops a sync after the
+  given number of seconds&quot; gives the effect.
+- Keep product and interface nouns exact: command names, flag names, option
+  keys, file formats, and error text. A name that appears in the user interface
+  is allowed in the bullet. An internal function, class, table, or source path
+  is not.
+- Do not include commit hashes, merge-request numbers, file paths, or a list of
+  changed files. The changelog is not a pointer to the diff.
+- Do not promote the change, estimate severity, or describe the implementation.
+  State the difference, not the effort.
+- A `Security` entry names the affected surface and the exposure that is
+  closed. Link an advisory only when the URL exists and you opened it. Do not
+  publish exploit steps that the advisory withholds.
+- A `Migration` bullet tells the reader what to do now. The breaking change
+  still appears under `Changed` or `Removed`; `Migration` is the instruction,
+  not a second list of changes.
+
+## Version, date, and links
+
+Do not invent a version or a date. Leave the work under `## [Unreleased]`
+unless the release process supplies the exact version and release date. When
+it does, add the released heading above the older versions, move the bullets
+into it, and leave `Unreleased` empty.
+
+Keep released sections stable once published. Correct an error when the text
+is wrong, but do not add a change that shipped in an earlier version.
+
+Every heading label needs a link definition at the bottom of the file, in the
+same order as the headings:
+
+```markdown
+[Unreleased]: https://gitlab.example.com/acme/acorn/-/compare/v2.0.0...HEAD
+[2.0.0]: https://gitlab.example.com/acme/acorn/-/compare/v1.4.0...v2.0.0
+[1.4.0]: https://gitlab.example.com/acme/acorn/-/tags/v1.4.0
+```
+
+- Use the repository&#x27;s real tag names in URLs, including a `v` prefix when the
+  tags have one. The heading never carries the prefix; the URL does.
+- Compare from the previous release to the current tag. Link the oldest
+  release to its tag.
+- Until the first tag exists, point `[Unreleased]` at the repository&#x27;s commits
+  page for the default branch. Replace it with a compare URL at the first
+  release.
+- On GitHub, drop the `/-/` segment: `/compare/&lt;a&gt;...&lt;b&gt;` and
+  `/releases/tag/&lt;tag&gt;`. Follow the host the repository actually uses.
+- Open the URLs, or report that you did not. Never write that links were
+  checked when only the Markdown was written.
+
+## Worked example
+
+```markdown
+# Changelog
+
+All notable changes to this project are documented here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
+
+## [Unreleased]
+
+### Added
+
+- Added `acorn sync --dry-run`, which lists the files a sync would write without changing the destination.
+
+### Deprecated
+
+- Deprecated `acorn login --token` in favour of the interactive login, which stores the credential outside the shell history. `--token` will be removed in 3.0.0.
+
+### Fixed
+
+- Fixed a crash when a sync source path ended with a trailing slash.
+
+## [2.0.0] - 2026-09-18
+
+### Changed
+
+- Changed `acorn sync` to stop and list untracked destination files instead of overwriting them. Pass `--force` to overwrite.
+
+### Migration
+
+- Add `--force` to scripts that sync into a directory containing files Acorn did not create, or remove those files before the first sync. Without either, the sync exits with status 3.
+
+### Removed
+
+- Removed the `acorn publish --legacy` flag. Use `acorn publish` instead.
+
+### Fixed
+
+- Fixed `acorn status` reporting a stale remote after a failed sync.
+
+### Security
+
+- Fixed a path traversal in `acorn sync` that allowed an archive entry to write outside the destination directory.
+
+## [1.4.0] - 2026-08-27
+
+### Added
+
+- Added support for `.acornignore` files, so generated directories can stay out of a sync.
+
+### Changed
+
+- Changed the default sync concurrency from four workers to the number of available CPU cores.
+
+### Fixed
+
+- Fixed `acorn login` rejecting tokens that contain a `+` character.
+
+[Unreleased]: https://gitlab.example.com/acme/acorn/-/compare/v2.0.0...HEAD
+[2.0.0]: https://gitlab.example.com/acme/acorn/-/compare/v1.4.0...v2.0.0
+[1.4.0]: https://gitlab.example.com/acme/acorn/-/tags/v1.4.0
+```
+
+## Before handoff
+
+- [ ] The file is the repository-root `CHANGELOG.md`.
+- [ ] The intro is the canonical one-line sentence, and `## [Unreleased]` is
+      present.
+- [ ] Every change bullet is one line, past tense, ends with a period, and
+      names a user-visible effect. Every `Migration` bullet states the required
+      action.
+- [ ] No bullet contains a commit hash, merge-request number, file path,
+      internal symbol, or implementation narration.
+- [ ] Groups follow the fixed order, empty groups are deleted, and `Migration`
+      appears only for a breaking change.
+- [ ] No version or date was invented. Released work came from the release
+      process; everything else stayed under `Unreleased`.
+- [ ] Every heading label has a link definition, and the URLs use the
+      repository&#x27;s real tags.
+- [ ] Any check you report, including a link check, was actually run.
+
+Return only the changelog file or the edited section unless the user asks for
+commentary.
+
+For the research behind these rules, read [SOURCES.md](SOURCES.md).
+</code></pre>
+
+      <h2 id="related">Related</h2>
+      <ul class="related-list">
+        <li><a href="/skills/write-tech-core/"><code>write-tech-core</code></a></li>
+        <li><a href="/skills/write-tech-spec/"><code>write-tech-spec</code></a></li>
+        <li><a href="/skills/write-tech-epic-plan/"><code>write-tech-epic-plan</code></a></li>
+        <li><a href="/skills/write-tech-task-plan/"><code>write-tech-task-plan</code></a></li>
+        <li><a href="/skills/write-tech-pr-description/"><code>write-tech-pr-description</code></a></li>
+        <li><a href="/skills/write-tech-pr-description-docs/"><code>write-tech-pr-description-docs</code></a></li>
+        <li><a href="/skills/write-tech-blog-post/"><code>write-tech-blog-post</code></a></li>
+        <li><a href="/skills/write-tech-getting-started/"><code>write-tech-getting-started</code></a></li>
+        <li><a href="/skills/write-tech-how-to/"><code>write-tech-how-to</code></a></li>
+        <li><a href="/skills/write-tech-reference/"><code>write-tech-reference</code></a></li>
+        <li><a href="/skills/write-tech-readme/"><code>write-tech-readme</code></a></li>
+        <li><a href="/skills/write-tech-pr-comment/"><code>write-tech-pr-comment</code></a></li>
+        <li><a href="/skills/write-tech-commit-message/"><code>write-tech-commit-message</code></a></li>
+        <li><a href="/skills/write-tech-landing/"><code>write-tech-landing</code></a></li>
+        <li><a href="/skills/refining-skills/"><code>refining-skills</code></a></li>
+        <li><a href="/skills/slopkit-push/"><code>slopkit-push</code></a></li>
+        <li><a href="/skills/analytics-page/"><code>analytics-page</code></a></li>
+        <li><a href="/skills/analytics-instrument/"><code>analytics-instrument</code></a></li>
+      </ul>
+    </article>
+  </main>
+
+  <div class="page">
+    <footer class="site-footer">
+      <span>SlopKit Skills</span>
+      <nav class="footer-links" aria-label="Related links">
+        <a href="https://slopkit.dev/">Hub</a>
+        <a href="https://clown.slopkit.dev/">Clown</a>
+        <a href="https://roast.slopkit.dev/">Roast</a>
+        <a href="https://hurl.slopkit.dev/">Hurl</a>
+        <a href="https://agency.slopkit.dev/">Agency</a>
+        <a href="https://rig.slopkit.dev/">Rig</a>
+        <a href="https://gitlab.techtailors.net/slopkit/skills" rel="noopener noreferrer" target="_blank">GitLab</a>
+      </nav>
+    </footer>
+  </div>
+  <script src="https://analytics.slopkit.dev/sdk.js"></script>
+  <script>slopkit.init("sk_6740c26539eaf391f80516df050c67942dfa337077a076b1");</script>
+</body>
+</html>
