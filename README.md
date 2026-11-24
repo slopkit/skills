@@ -23,6 +23,7 @@ Personal skills for technical writing and SlopKit Push deploys.
 - `slopkit-push`
 - `analytics-page`
 - `analytics-instrument`
+- `mem`
 
 Each write-tech skill is user-invoked. Name the skill when you want the agent
 to apply it. The focused skills load the shared evidence and style rules from
@@ -71,6 +72,11 @@ deploys. The agent applies it when that work starts.
 
 `analytics-page` and `analytics-instrument` are for SlopKit Analytics panel
 pages and new event or metric names.
+
+`mem` keeps the session log current: flush from the transcript, write durable
+facts with uppercase IDs, keep the plan in `mem now`, and hand notes to a later
+session with `mem export` and `mem import`. It applies from the first turn and
+after every decision or hurdle.
 
 ## Install
 
