@@ -11,6 +11,9 @@
       "start/index.html"
       "skills/index.html"
       "skills/write-tech-core/index.html"
+      "skills/write-tech-spec/index.html"
+      "skills/write-tech-epic-plan/index.html"
+      "skills/write-tech-task-plan/index.html"
       "skills/write-tech-blog-post/index.html"
       "skills/write-tech-getting-started/index.html"
       "skills/write-tech-how-to/index.html"
@@ -18,12 +21,15 @@
       "skills/write-tech-readme/index.html"
       "skills/write-tech-pr-comment/index.html"
       "skills/write-tech-pr-description/index.html"
+      "skills/write-tech-pr-description-docs/index.html"
       "skills/write-tech-commit-message/index.html"
+      "skills/write-tech-changelog/index.html"
       "skills/write-tech-landing/index.html"
       "skills/refining-skills/index.html"
       "skills/slopkit-push/index.html"
       "skills/analytics-page/index.html"
       "skills/analytics-instrument/index.html"
+      "skills/mem/index.html"
     ];
   };
 }

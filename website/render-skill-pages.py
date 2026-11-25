@@ -32,6 +32,7 @@ ORDER = [
     "slopkit-push",
     "analytics-page",
     "analytics-instrument",
+    "mem",
 ]
 
 
