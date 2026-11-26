@@ -33,6 +33,7 @@ ORDER = [
     "analytics-page",
     "analytics-instrument",
     "mem",
+    "quickpage",
 ]
 
 

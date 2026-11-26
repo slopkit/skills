@@ -24,6 +24,7 @@ Personal skills for technical writing and SlopKit Push deploys.
 - `analytics-page`
 - `analytics-instrument`
 - `mem`
+- `quickpage`
 
 Each write-tech skill is user-invoked. Name the skill when you want the agent
 to apply it. The focused skills load the shared evidence and style rules from
@@ -77,6 +78,11 @@ pages and new event or metric names.
 facts with uppercase IDs, keep the plan in `mem now`, and hand notes to a later
 session with `mem export` and `mem import`. It applies from the first turn and
 after every decision or hurdle.
+
+`quickpage` publishes and updates MDX pages on quickpage.slopkit.dev with a git
+push: where to put the file, the commit identity that routes reader comments to
+the session, what renders (tables, maths, code colours, diagrams, maps), and
+how to answer a comment. It applies when you are asked to share a write-up.
 
 ## Install
 
