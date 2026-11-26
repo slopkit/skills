@@ -30,6 +30,7 @@
       "skills/analytics-page/index.html"
       "skills/analytics-instrument/index.html"
       "skills/mem/index.html"
+      "skills/quickpage/index.html"
     ];
   };
 }
