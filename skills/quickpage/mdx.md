@@ -13,6 +13,7 @@ conservatively and read the error if a push is refused.
 | `\| a \| b \|` rows with a `\| - \| - \|` line | a table |
 | `- [x] done`, `- [ ] todo`, `~~old~~`, `[^1]` | task list, strike-through, footnote |
 | ` ```ts ` ` ```rust ` ` ```sh ` ` ```json ` ` ```diff ` fences | coloured code; an unknown language is shown uncoloured |
+| `> [!NOTE]` then the text on the next `> ` lines; also `[!TIP]`, `[!IMPORTANT]`, `[!WARNING]`, `[!CAUTION]` | a coloured callout box with an icon and a title. A plain `>` stays a quote. Use it for a warning or a key takeaway, not for every paragraph |
 | `$$e^{i\pi}+1=0$$` or a `$$` block | maths. One `$` is plain text, so `$5` is safe |
 | a ` ```mermaid ` fence | a diagram (flowchart, sequence, gantt, class, state ...) that follows the light/dark theme |
 | `<Map center={[52.52, 13.405]} zoom={5} />` | a map on a bundled world outline (works offline) |
@@ -27,6 +28,9 @@ never loads anything from another host. Do not set `tiles`: it points the map
 at an outside tile server.
 
 ````mdx
+> [!WARNING]
+> The import job drops rows older than 30 days.
+
 | tier  | connections |
 | ----- | ----------- |
 | small | 10          |
