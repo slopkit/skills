@@ -34,6 +34,10 @@ ORDER = [
     "analytics-instrument",
     "mem",
     "quickpage",
+    "slopkit-release",
+    "cram",
+    "forge-release",
+    "release-website",
 ]
 
 
