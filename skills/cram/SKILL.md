@@ -48,12 +48,20 @@ Wired means all three hold:
          website_project: slopkit/pot-website
          website_token: CRAM_WEBSITE_TOKEN   # the variable's name; no $
    ```
+
 2. The CI variable named by `website_token` exists on the product project or its group
    (names and scope only, never values):
 
    ```console
    $ glab api "projects/slopkit%2Fpot/variables?per_page=100" | jq -r '.[].key'
    $ glab api "groups/slopkit/variables?per_page=100" | jq -r '.[].key'
+   ```
+
+   The token behind it has not expired. An expired token fails the next release job
+   with a push error, long after anyone set it up:
+
+   ```console
+   $ glab api "projects/slopkit%2Fpot-website/access_tokens" | jq -c '.[]|{name,expires_at,active}'
    ```
 
 3. The website's `deploy.nix` serves every file under `.well-known/cram/channels` and
@@ -65,18 +73,20 @@ Wired means all three hold:
    ```
 
 Each missing piece is a fix in its own commit on the right repo, landed before the
-tag. A missing variable needs a token: create a project access token on the **website**
-project (`write_repository`, Maintainer, one year) and store it masked on the product
-project. Show the user these two commands and wait for a yes; they create a credential:
+tag. A missing or expired token is replaced by a project access token on the **website**
+project (`write_repository`, Maintainer, under a year) stored masked on the product
+project. It creates a credential, so a user who has not already asked for it confirms
+the command first:
 
 ```console
-$ jq -n '{name:"cram-pointer",scopes:["write_repository"],access_level:40,expires_at:"2027-11-28"}' \
+$ exp=$(date -d '+364 days' +%F)
+$ jq -n --arg e "$exp" '{name:"cram-pointer",scopes:["write_repository"],access_level:40,expires_at:$e}' \
   | glab api -X POST "projects/slopkit%2Fpot-website/access_tokens" --input - -H 'Content-Type: application/json' \
   | jq -r .token | glab variable set CRAM_WEBSITE_TOKEN --masked -R slopkit/pot
 ```
 
-The value goes from the API into the variable and nowhere else: do not print or store it.
-Set `expires_at` to a date under a year ahead.
+The value goes from the API into the variable and nowhere else: do not print or store
+it. Tell the user the expiry date, so the next renewal is on someone's calendar.
 
 An app with no update domain sets `website_optional: "true"` on the component.
 
