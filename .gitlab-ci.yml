@@ -3,6 +3,7 @@ include:
     inputs:
       deploy_nix: website/deploy.nix
       push_root_domain: slopkit.dev
+      environment_url: https://skills.slopkit.dev
   - project: "slopkit/agency"
     ref: "main"
     file: "/templates/gitlab-ci/agentic.yml"
@@ -32,16 +33,4 @@ skills:check:
   script:
     - nix run --inputs-from . nixpkgs#nodejs_26 -- scripts/render-skills.mjs --check
 
-deploy:
-  extends: .push:deploy
-  rules:
-    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
-  environment:
-    name: production
-    url: https://skills.slopkit.dev
-
-deploy_review:
-  extends: .push:review
-
-stop_review:
-  extends: .push:stop-review
+# deploy, wait, deploy_review and stop_review come from the Push component.
