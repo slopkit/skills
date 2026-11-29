@@ -3,6 +3,7 @@ include:
     inputs:
       deploy_nix: website/deploy.nix
       push_root_domain: slopkit.dev
+      environment_url: https://skills.slopkit.dev
   - project: "slopkit/agency"
     ref: "main"
     file: "/templates/gitlab-ci/agentic.yml"
@@ -11,10 +12,20 @@ include:
       agency_ref: "main"
       agency_project: "slopkit/agency"
 
+# Mirrors templates/gitlab-ci/agentic.yml in slopkit/agency. It stays only
+# because this file includes that template from `main`; delete it once the
+# template's list is on `main` and the pipeline proves the inheritance.
 stages:
-  - check
   - sync
+  - check
+  - test
+  - build
+  - package
+  - publish
+  - release
   - deploy
+  - integration
+  - maintenance
 
 skills:check:
   stage: check
@@ -22,16 +33,4 @@ skills:check:
   script:
     - nix run --inputs-from . nixpkgs#nodejs_26 -- scripts/render-skills.mjs --check
 
-deploy:
-  extends: .push:deploy
-  rules:
-    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
-  environment:
-    name: production
-    url: https://skills.slopkit.dev
-
-deploy_review:
-  extends: .push:review
-
-stop_review:
-  extends: .push:stop-review
+# deploy, wait, deploy_review and stop_review come from the Push component.
