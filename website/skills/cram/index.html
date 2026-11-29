@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en" class="no-js" data-vk-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Use when a project has a cram.toml or builds with `cram build`, when publishing, promoting or rolling back a cram app version, when an update channel or `.well-known/cram` pointer is missing or stale, or when an installed cram app resolves the wrong version.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="SlopKit Skills">
+  <meta property="og:title" content="cram. SlopKit Skills">
+  <meta property="og:description" content="Use when a project has a cram.toml or builds with `cram build`, when publishing, promoting or rolling back a cram app version, when an update channel or `.well-known/cram` pointer is missing or stale, or when an installed cram app resolves the wrong version.">
+  <meta property="og:url" content="https://skills.slopkit.dev/skills/cram/">
+  <title>cram. SlopKit Skills</title>
+  <link rel="stylesheet" href="https://ui.slopkit.dev/slopkit-ui.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/skills.css?v=2">
+  <script src="https://ui.slopkit.dev/core/vk-breakpoints-init.js"></script>
+  <script src="https://ui.slopkit.dev/core/vk-theme-boot.js"></script>
+  <script type="importmap">
+  { "imports": { "@slopkit/": "https://ui.slopkit.dev/" } }
+  </script>
+  <script type="module">
+    import "@slopkit/layout.js";
+    import "@slopkit/typography.js";
+    import "@slopkit/navigation.js";
+    import "@slopkit/forms.js";
+  </script>
+  <script type="module" src="/site.js"></script>
+  <noscript>
+    <style>
+      vk-navbar:not(:defined) {
+        visibility: visible !important;
+        display: block;
+      }
+    </style>
+  </noscript>
+</head>
+<body>
+  <vk-navbar sticky brand-href="/">
+    <span slot="brand" class="brand-slot">
+      <svg viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <rect width="80" height="80" rx="20" fill="url(#skills-nav)"/>
+        <rect x="20" y="18" width="28" height="40" rx="4" fill="#fff" fill-opacity="0.4"/>
+        <rect x="26" y="22" width="32" height="42" rx="4" fill="#fff" fill-opacity="0.96"/>
+        <path d="M34 34h16M34 42h16M34 50h10" stroke="#e11d48" stroke-width="2.2" stroke-linecap="round"/>
+        <defs>
+          <linearGradient id="skills-nav" x1="12" y1="10" x2="68" y2="70" gradientUnits="userSpaceOnUse">
+            <stop stop-color="#e11d48"/>
+            <stop offset="1" stop-color="#9f1239"/>
+          </linearGradient>
+        </defs>
+      </svg>
+      Skills
+    </span>
+    <a class="nav-link" href="/start/">Getting started</a>
+    <a class="nav-link" href="/skills/" aria-current="page">Skills</a>
+    <a class="nav-link" href="https://gitlab.techtailors.net/slopkit/skills" rel="noopener noreferrer" target="_blank">GitLab</a>
+    <a class="nav-link" href="https://slopkit.dev/">Hub</a>
+  </vk-navbar>
+  <main class="page start-layout">
+    <nav class="side-nav" aria-label="On this page">
+      <a href="#synopsis">Synopsis</a>
+      <a href="#front-matter">Front matter</a>
+      <a href="#full-contents">Full contents</a>
+      <a href="#related">Related</a>
+    </nav>
+
+    <article class="docs-body">
+      <h1><code>cram</code></h1>
+      <p class="prose-wide">Use when a project has a cram.toml or builds with `cram build`, when publishing, promoting or rolling back a cram app version, when an update channel or `.well-known/cram` pointer is missing or stale, or when an installed cram app resolves the wrong version.</p>
+
+      <h2 id="synopsis">Synopsis</h2>
+      <p>The YAML description states when to use this skill. <code>disable-model-invocation</code> is unset.</p>
+      <p>Source file: <code>skills/cram/SKILL.md</code>.</p>
+
+      <h2 id="front-matter">Front matter</h2>
+      <dl class="ref-fields">
+        <div>
+          <dt>name</dt>
+          <dd><code>cram</code></dd>
+        </div>
+        <div>
+          <dt>description</dt>
+          <dd>Use when a project has a cram.toml or builds with `cram build`, when publishing, promoting or rolling back a cram app version, when an update channel or `.well-known/cram` pointer is missing or stale, or when an installed cram app resolves the wrong version.</dd>
+        </div>
+        <div>
+          <dt>disable-model-invocation</dt>
+          <dd>unset</dd>
+        </div>
+      </dl>
+
+      <h2 id="full-contents">Full contents</h2>
+      <pre class="skill-source"><code>---
+name: cram
+description: Use when a project has a cram.toml or builds with `cram build`, when publishing, promoting or rolling back a cram app version, when an update channel or `.well-known/cram` pointer is missing or stale, or when an installed cram app resolves the wrong version.
+---
+
+# cram
+
+`cram` packs a Nix flake or devenv output into one self-extracting Linux file. The
+file updates itself from `https://&lt;domain&gt;/.well-known/cram`, where a **pointer** is a
+small file whose body is the artifact URL:
+
+```
+.well-known/cram/channels/stable    https://gitlab.example/api/v4/projects/slopkit%2Fpot/packages/generic/pot/0.5.0/pot-linux-amd64
+.well-known/cram/versions/0.5.0     same URL, one line, no trailing newline
+```
+
+CI writes both pointers. A release that needs a hand-written pointer is a release with
+broken wiring.
+
+## Manifest
+
+```toml
+[[app]]
+name = &quot;pot&quot;
+version = &quot;0.5.0&quot;          # also in the product&#x27;s own manifest (Cargo.toml, package.json)
+domain = &quot;pot.slopkit.dev&quot;
+channels = [&quot;stable&quot;]      # first entry is the one a release moves
+flake = &quot;.#cram&quot;
+bin = &quot;bin/pot&quot;
+```
+
+`cram bump --config cram.toml &lt;app&gt; &lt;major|minor|patch&gt;` rewrites only `cram.toml`. Bump
+the product&#x27;s own version files by hand. A tag `&lt;app&gt;-v&lt;version&gt;` must agree with all of
+them; the project&#x27;s CI usually enforces it.
+
+## Check the wiring before the tag
+
+Wired means all three hold:
+
+1. `.gitlab-ci.yml` includes `slopkit/cram/release@main` with the website inputs:
+
+   ```yaml
+   include:
+     - component: $CI_SERVER_FQDN/slopkit/cram/release@main
+       inputs:
+         app: pot
+         config: cram.toml
+         website_project: slopkit/pot-website
+         website_token: CRAM_WEBSITE_TOKEN   # the variable&#x27;s name; no $
+   ```
+2. The CI variable named by `website_token` exists on the product project or its group
+   (names and scope only, never values):
+
+   ```console
+   $ glab api &quot;projects/slopkit%2Fpot/variables?per_page=100&quot; | jq -r &#x27;.[].key&#x27;
+   $ glab api &quot;groups/slopkit/variables?per_page=100&quot; | jq -r &#x27;.[].key&#x27;
+   ```
+
+3. The website&#x27;s `deploy.nix` serves every file under `.well-known/cram/channels` and
+   `versions`. Push uploads files, not directories, so the list is read from disk:
+
+   ```nix
+   files = dir: map (n: &quot;${dir}/${n}&quot;) (builtins.attrNames (builtins.readDir (./. + &quot;/${dir}&quot;)));
+   # staticPaths = [ ... ] ++ files &quot;.well-known/cram/channels&quot; ++ files &quot;.well-known/cram/versions&quot;;
+   ```
+
+Each missing piece is a fix in its own commit on the right repo, landed before the
+tag. A missing variable needs a token: create a project access token on the **website**
+project (`write_repository`, Maintainer, one year) and store it masked on the product
+project. Show the user these two commands and wait for a yes; they create a credential:
+
+```console
+$ jq -n &#x27;{name:&quot;cram-pointer&quot;,scopes:[&quot;write_repository&quot;],access_level:40,expires_at:&quot;2027-11-28&quot;}&#x27; \
+  | glab api -X POST &quot;projects/slopkit%2Fpot-website/access_tokens&quot; --input - -H &#x27;Content-Type: application/json&#x27; \
+  | jq -r .token | glab variable set CRAM_WEBSITE_TOKEN --masked -R slopkit/pot
+```
+
+The value goes from the API into the variable and nowhere else: do not print or store it.
+Set `expires_at` to a date under a year ahead.
+
+An app with no update domain sets `website_optional: &quot;true&quot;` on the component.
+
+## Release
+
+Push the tag `&lt;app&gt;-v&lt;version&gt;`. Job `cram:release` builds, signs, uploads
+`packages/generic/&lt;app&gt;/&lt;version&gt;/&lt;app&gt;-linux-amd64`, and commits both pointers to
+`website_project`. Read the pipeline, not the local build:
+
+```console
+$ glab ci status --branch pot-v0.5.0 --live
+```
+
+Orange with exit code 42 means the artifact is published and no pointer moved: the
+wiring is broken. Fix it, then run `cram:promote` (below) for the same version.
+
+## Promote and roll back
+
+`cram:promote` is a manual job that moves one channel to a version already published,
+with no rebuild. Rolling back is promoting the previous version.
+
+```console
+$ glab ci run --branch main --variables CRAM_PROMOTE_VERSION:0.4.0 --variables CRAM_PROMOTE_CHANNEL:stable
+$ glab ci trigger cram:promote --branch main
+```
+
+## Verify a published version
+
+Resolve the pointer the way an installed app does, then run the file in a scratch store:
+
+```console
+$ curl -fsS https://pot.slopkit.dev/.well-known/cram/channels/stable
+$ url=$(curl -fsS https://pot.slopkit.dev/.well-known/cram/versions/0.5.0)
+$ curl -fsSL &quot;$url&quot; -o /tmp/pot-0.5.0 &amp;&amp; chmod +x /tmp/pot-0.5.0 &amp;&amp; sha256sum /tmp/pot-0.5.0
+$ CRAM_DATA_HOME=$(mktemp -d) /tmp/pot-0.5.0 --version
+$ CRAM_DATA_HOME=$(mktemp -d) /tmp/pot-0.5.0 info
+```
+
+Done when the channel and the version pointer both name `0.5.0`, the download succeeds,
+`--version` prints `0.5.0`, and the sha256 is written down for the install script.
+`cram verify &lt;file&gt; --pubkey &lt;key&gt;` checks the signature when the CLI is installed.
+
+An installed app reads its channel with `./app channel`, switches with
+`./app channel beta`, updates with `./app update`, and honours `CRAM_CHANNEL` and
+`CRAM_VERSION` over its saved choice.
+</code></pre>
+
+      <h2 id="related">Related</h2>
+      <ul class="related-list">
+        <li><a href="/skills/write-tech-core/"><code>write-tech-core</code></a></li>
+        <li><a href="/skills/write-tech-spec/"><code>write-tech-spec</code></a></li>
+        <li><a href="/skills/write-tech-epic-plan/"><code>write-tech-epic-plan</code></a></li>
+        <li><a href="/skills/write-tech-task-plan/"><code>write-tech-task-plan</code></a></li>
+        <li><a href="/skills/write-tech-pr-description/"><code>write-tech-pr-description</code></a></li>
+        <li><a href="/skills/write-tech-pr-description-docs/"><code>write-tech-pr-description-docs</code></a></li>
+        <li><a href="/skills/write-tech-blog-post/"><code>write-tech-blog-post</code></a></li>
+        <li><a href="/skills/write-tech-getting-started/"><code>write-tech-getting-started</code></a></li>
+        <li><a href="/skills/write-tech-how-to/"><code>write-tech-how-to</code></a></li>
+        <li><a href="/skills/write-tech-reference/"><code>write-tech-reference</code></a></li>
+        <li><a href="/skills/write-tech-readme/"><code>write-tech-readme</code></a></li>
+        <li><a href="/skills/write-tech-pr-comment/"><code>write-tech-pr-comment</code></a></li>
+        <li><a href="/skills/write-tech-commit-message/"><code>write-tech-commit-message</code></a></li>
+        <li><a href="/skills/write-tech-changelog/"><code>write-tech-changelog</code></a></li>
+        <li><a href="/skills/write-tech-landing/"><code>write-tech-landing</code></a></li>
+        <li><a href="/skills/refining-skills/"><code>refining-skills</code></a></li>
+        <li><a href="/skills/slopkit-push/"><code>slopkit-push</code></a></li>
+        <li><a href="/skills/analytics-page/"><code>analytics-page</code></a></li>
+        <li><a href="/skills/analytics-instrument/"><code>analytics-instrument</code></a></li>
+        <li><a href="/skills/mem/"><code>mem</code></a></li>
+        <li><a href="/skills/quickpage/"><code>quickpage</code></a></li>
+        <li><a href="/skills/slopkit-release/"><code>slopkit-release</code></a></li>
+        <li><a href="/skills/forge-release/"><code>forge-release</code></a></li>
+        <li><a href="/skills/release-website/"><code>release-website</code></a></li>
+      </ul>
+    </article>
+  </main>
+
+  <div class="page">
+    <footer class="site-footer">
+      <span>SlopKit Skills</span>
+      <nav class="footer-links" aria-label="Related links">
+        <a href="https://slopkit.dev/">Hub</a>
+        <a href="https://clown.slopkit.dev/">Clown</a>
+        <a href="https://roast.slopkit.dev/">Roast</a>
+        <a href="https://hurl.slopkit.dev/">Hurl</a>
+        <a href="https://agency.slopkit.dev/">Agency</a>
+        <a href="https://rig.slopkit.dev/">Rig</a>
+        <a href="https://gitlab.techtailors.net/slopkit/skills" rel="noopener noreferrer" target="_blank">GitLab</a>
+      </nav>
+    </footer>
+  </div>
+  <script src="https://analytics.slopkit.dev/sdk.js"></script>
+  <script>slopkit.init("sk_6740c26539eaf391f80516df050c67942dfa337077a076b1");</script>
+</body>
+</html>

@@ -25,6 +25,10 @@ Personal skills for technical writing and SlopKit Push deploys.
 - `analytics-instrument`
 - `mem`
 - `quickpage`
+- `slopkit-release`
+- `cram`
+- `forge-release`
+- `release-website`
 
 Each write-tech skill is user-invoked. Name the skill when you want the agent
 to apply it. The focused skills load the shared evidence and style rules from
@@ -83,6 +87,16 @@ after every decision or hurdle.
 push: where to put the file, the commit identity that routes reader comments to
 the session, what renders (tables, maths, code colours, diagrams, maps), and
 how to answer a comment. It applies when you are asked to share a write-up.
+
+`slopkit-release` releases a version of a project: it fills a release sheet,
+then runs the work as waves of subagent lanes (setup, prepare, site sweep, tag,
+forge release, artifact, website, verify), each with a gate that is checked on a
+public URL. It loads three supporting skills, and each also works on its own:
+`forge-release` (the annotated tag, the tag pipeline, release notes taken from
+the changelog), `cram` (`cram.toml`, the release job, `.well-known` update
+pointers, promote and rollback, verifying a published artifact), and
+`release-website` (finding the site and its hosting, sweeping it against the
+changelog, publishing and verifying it live).
 
 ## Install
 

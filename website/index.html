@@ -81,7 +81,7 @@
       <div class="sheet" aria-label="Skills in this pack">
         <div class="sheet-head">
           <p>Pack</p>
-          <p>21 skills</p>
+          <p>25 skills</p>
         </div>
         <ol>
           <li>
@@ -273,6 +273,42 @@
               </span>
             </a>
           </li>
+          <li>
+            <a href="/skills/slopkit-release/">
+              <span class="sheet-n">22</span>
+              <span>
+                <span class="sheet-name">slopkit-release</span>
+                <span class="sheet-desc">Release a version in waves of subagent lanes, each with a gate.</span>
+              </span>
+            </a>
+          </li>
+          <li>
+            <a href="/skills/cram/">
+              <span class="sheet-n">23</span>
+              <span>
+                <span class="sheet-name">cram</span>
+                <span class="sheet-desc">Publish, promote and verify cram apps and their update pointers.</span>
+              </span>
+            </a>
+          </li>
+          <li>
+            <a href="/skills/forge-release/">
+              <span class="sheet-n">24</span>
+              <span>
+                <span class="sheet-name">forge-release</span>
+                <span class="sheet-desc">Tag the release commit and write the forge release notes.</span>
+              </span>
+            </a>
+          </li>
+          <li>
+            <a href="/skills/release-website/">
+              <span class="sheet-n">25</span>
+              <span>
+                <span class="sheet-name">release-website</span>
+                <span class="sheet-desc">Find the site, sweep it against the changelog, verify it live.</span>
+              </span>
+            </a>
+          </li>
         </ol>
       </div>
     </section>
@@ -292,6 +328,10 @@
         <article class="panel">
           <h3>slopkit-push</h3>
           <p>Declare <code>deploy.nix</code>, include the catalog component, ship dockerfile or static apps. Set CPU, memory, or replicas only when you named a size or need more than one replica.</p>
+        </article>
+        <article class="panel">
+          <h3>release</h3>
+          <p><code>slopkit-release</code> runs a release as subagent lanes with gates and loads <code>forge-release</code>, <code>cram</code>, and <code>release-website</code>. Each supporting skill also works on its own.</p>
         </article>
         <article class="panel">
           <h3>analytics</h3>

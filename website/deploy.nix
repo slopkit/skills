@@ -31,6 +31,10 @@
       "skills/analytics-instrument/index.html"
       "skills/mem/index.html"
       "skills/quickpage/index.html"
+      "skills/slopkit-release/index.html"
+      "skills/cram/index.html"
+      "skills/forge-release/index.html"
+      "skills/release-website/index.html"
     ];
   };
 }
