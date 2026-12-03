@@ -29,6 +29,7 @@ Personal skills for technical writing and SlopKit Push deploys.
 - `cram`
 - `forge-release`
 - `release-website`
+- `hunt`
 
 Each write-tech skill is user-invoked. Name the skill when you want the agent
 to apply it. The focused skills load the shared evidence and style rules from
@@ -74,6 +75,12 @@ and commit the result; never edit a generated block by hand.
 
 `slopkit-push` is for `deploy.nix`, the GitLab catalog component, and k3s
 deploys. The agent applies it when that work starts.
+
+`hunt` is for end-to-end tests written with SlopKit Hunt: exploring with
+`hunt explore`, Features in product language, Step definitions, Screens and
+Snapshots, Stubs and Clock Shifts for Controlled Environments, and reading a
+failed run. `reference.md` has the Step API, `hunt.toml` and the flags;
+`pitfalls.md` has the mistakes that failed runs before.
 
 `analytics-page` and `analytics-instrument` are for SlopKit Analytics panel
 pages and new event or metric names.
