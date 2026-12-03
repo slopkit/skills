@@ -76,6 +76,8 @@ export default {
 | `hunt run [-t EXPR] [--workers N] [-u] [--ci] [--format text\|json\|message] [--messages FILE]` | run Scenarios |
 | `hunt db [name]` | check the Data Source role |
 | `hunt serve`, `hunt upload [RUN]` | the hosted service and sending a run to it |
+| `hunt run --map` | Mapping Run: one Worker, writes `map.json` with the functions each Step's requests ran (needs Stalker Sensors and rat, `[mapping]` in `hunt.toml`) |
+| `hunt select --diff BASE...HEAD [--out FILE]`, then `hunt run --scenarios-from FILE` | pick the Scenarios a change can affect from the latest Mapping Run index; `@smoke` always runs, unmapped or shared code falls back to the full suite |
 | `-C DIR`, `--runtime "bun"` | before the command: another project directory, or another Step Host runtime |
 
 | Run | New Snapshot | Mismatch |
@@ -94,3 +96,5 @@ export default {
 | `HTTPS_PROXY`, `NODE_USE_ENV_PROXY=1`, `NODE_EXTRA_CA_CERTS` | route `ctx.fetch` through Decoy; `decoy run -- hunt run` sets them |
 
 Sibling CLIs (`decoy`, `jetlag`) are not bundled with Hunt: the Environment runs them. The product's side of Stubs and Clock Shifts is in the Decoy and Jetlag READMEs.
+
+In GitLab CI, include the component `$CI_SERVER_FQDN/slopkit/hunt/hunt@<version>` instead of writing jobs: it selects and runs Scenarios on merge requests, posts the Run Overview as a note, uploads `main` runs and runs the full suite nightly (hunt `docs/ci.md`).
