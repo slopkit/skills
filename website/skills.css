@@ -975,7 +975,6 @@ pre code {
   margin: var(--space-4) 0 var(--space-5);
   padding: var(--space-5);
   border: 1px solid var(--border-hairline);
-  border-top: 2px solid var(--accent);
   border-radius: var(--radius-md);
   background: var(--bg-surface);
 }
