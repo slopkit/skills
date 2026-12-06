@@ -994,11 +994,14 @@ pre code {
 .checks-callout .vk-btn {
   flex: none;
   background: transparent;
-  color: var(--accent-ink);
-  border: 1px solid var(--accent-ink);
+  color: var(--accent);
+  border: 1px solid var(--accent);
+  transition:
+    background-color 200ms var(--ease),
+    color 200ms var(--ease);
 }
 
 .checks-callout .vk-btn:hover {
-  background: var(--bg-subtle);
-  color: var(--fg-primary);
+  background: var(--accent);
+  color: #000;
 }
