@@ -963,3 +963,35 @@ pre code {
     display: block;
   }
 }
+
+/* Checks callout on the skill index */
+
+.checks-callout {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4) var(--space-6);
+  margin: var(--space-5) 0 var(--space-6);
+  padding: var(--space-5);
+  border: 1px solid var(--border-hairline);
+  border-top: 2px solid var(--accent);
+  border-radius: var(--radius-md);
+  background: var(--bg-surface);
+}
+
+.checks-callout > div {
+  flex: 1 1 22rem;
+}
+
+.docs-body .checks-callout h2 {
+  margin: 0 0 var(--space-2);
+}
+
+.docs-body .checks-callout p {
+  margin: 0;
+}
+
+.checks-callout .vk-btn {
+  flex: none;
+}

@@ -14,7 +14,7 @@ HEAD = """<!DOCTYPE html>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/skills.css?v=4">
+  <link rel="stylesheet" href="/skills.css?v=5">
   <script src="https://ui.slopkit.dev/core/vk-breakpoints-init.js"></script>
   <script src="https://ui.slopkit.dev/core/vk-theme-boot.js"></script>
   <script type="importmap">

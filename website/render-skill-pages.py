@@ -265,6 +265,20 @@ def render_group_index(skills: dict, indent: str) -> str:
     return "\n".join(rows)
 
 
+def checks_callout(skills: dict) -> str:
+    if AUDIT not in skills:
+        return ""
+    cats = [c for c in AUDIT_CATEGORIES if f"{AUDIT}-{c}" in skills]
+    total = sum(len(audit_checks(f"{AUDIT}-{c}")) for c in cats)
+    return f"""      <section class="checks-callout" aria-labelledby="checks-callout-title">
+        <div>
+          <h2 id="checks-callout-title">All {total} product audit Checks</h2>
+          <p>Every Check the {len(cats)} <code>{AUDIT}</code> Categories run, from robots.txt to cancel flows, as one checklist you can tick off by hand.</p>
+        </div>
+        <a class="vk-btn" href="/skills/{AUDIT}/checks/">Open the checklist</a>
+      </section>"""
+
+
 def render_index(skills: dict, covers: dict[str, str]) -> str:
     sections = []
     for group in GROUPS:
@@ -282,17 +296,6 @@ def render_index(skills: dict, covers: dict[str, str]) -> str:
             </a>
           </li>"""
             )
-            if name == AUDIT:
-                total = sum(len(audit_checks(f"{AUDIT}-{c}")) for c in AUDIT_CATEGORIES if f"{AUDIT}-{c}" in skills)
-                rows.append(
-                    f"""          <li class="ref-row ref-row--sub">
-            <a href="/skills/{AUDIT}/checks/">
-              <code class="skill-name">All {total} Checks</code>
-              <span class="skill-line">Every Check of the {len(AUDIT_CATEGORIES)} Categories as one checklist you can tick off by hand.</span>
-              <span class="ref-mode">Checklist</span>
-            </a>
-          </li>"""
-                )
         missing = [n for n in group["skills"] if n not in skills]
         if missing:
             names = ", ".join(f"<code>{html.escape(n)}</code>" for n in missing)
@@ -321,6 +324,7 @@ def render_index(skills: dict, covers: dict[str, str]) -> str:
     <article class="docs-body">
       <h1>Skills</h1>
       <p class="prose-wide">{len(skills)} skills in six skill groups. Each page has the skill's synopsis, its front matter, and the full <code>SKILL.md</code>.</p>
+{checks_callout(skills)}
 {chr(10).join(sections)}
     </article>
   </main>
