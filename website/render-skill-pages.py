@@ -307,6 +307,7 @@ def render_index(skills: dict, covers: dict[str, str]) -> str:
           <span class="group-count">{count_label(visible_count(group, skills))}</span>
         </div>
         <p class="group-line">{html.escape(group["line"])}</p>
+{checks_callout(skills) if AUDIT in group["skills"] else ""}
         <ul class="ref-list" role="list">
 {chr(10).join(rows)}
         </ul>
@@ -324,7 +325,6 @@ def render_index(skills: dict, covers: dict[str, str]) -> str:
     <article class="docs-body">
       <h1>Skills</h1>
       <p class="prose-wide">{len(skills)} skills in six skill groups. Each page has the skill's synopsis, its front matter, and the full <code>SKILL.md</code>.</p>
-{checks_callout(skills)}
 {chr(10).join(sections)}
     </article>
   </main>

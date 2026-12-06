@@ -972,7 +972,7 @@ pre code {
   align-items: center;
   justify-content: space-between;
   gap: var(--space-4) var(--space-6);
-  margin: var(--space-5) 0 var(--space-6);
+  margin: var(--space-4) 0 var(--space-5);
   padding: var(--space-5);
   border: 1px solid var(--border-hairline);
   border-top: 2px solid var(--accent);
