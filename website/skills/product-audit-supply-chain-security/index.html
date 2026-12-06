@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="en" class="no-js" data-vk-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Use when auditing the integrity of what a product depends on and what it ships — CI token permissions, pull_request_target and script injection, actions and CI components pinned by SHA, protected secrets and environments, OIDC instead of cloud keys, frozen lockfile installs, dependency review on PRs, SBOMs in SPDX or CycloneDX, verifiable provenance and SLSA level, trusted publishing and 2FA on npm, PyPI, and crates.io, maintainer access review, security advisories and CVEs, OpenSSF Scorecard, container base images, and Cyber Resilience Act vulnerability handling. Part of product-audit; also runs on its own.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="SlopKit Skills">
+  <meta property="og:title" content="product-audit-supply-chain-security. SlopKit Skills">
+  <meta property="og:description" content="Use when auditing the integrity of what a product depends on and what it ships — CI token permissions, pull_request_target and script injection, actions and CI components pinned by SHA, protected secrets and environments, OIDC instead of cloud keys, frozen lockfile installs, dependency review on PRs, SBOMs in SPDX or CycloneDX, verifiable provenance and SLSA level, trusted publishing and 2FA on npm, PyPI, and crates.io, maintainer access review, security advisories and CVEs, OpenSSF Scorecard, container base images, and Cyber Resilience Act vulnerability handling. Part of product-audit; also runs on its own.">
+  <meta property="og:url" content="https://skills.slopkit.dev/skills/product-audit-supply-chain-security/">
+  <title>product-audit-supply-chain-security. SlopKit Skills</title>
+  <link rel="stylesheet" href="https://ui.slopkit.dev/slopkit-ui.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/skills.css?v=3">
+  <script src="https://ui.slopkit.dev/core/vk-breakpoints-init.js"></script>
+  <script src="https://ui.slopkit.dev/core/vk-theme-boot.js"></script>
+  <script type="importmap">
+  { "imports": { "@slopkit/": "https://ui.slopkit.dev/" } }
+  </script>
+  <script type="module">
+    import "@slopkit/layout.js";
+    import "@slopkit/typography.js";
+    import "@slopkit/navigation.js";
+    import "@slopkit/forms.js";
+  </script>
+  <script type="module" src="/site.js"></script>
+  <noscript>
+    <style>
+      vk-navbar:not(:defined) {
+        visibility: visible !important;
+        display: block;
+      }
+    </style>
+  </noscript>
+</head>
+<body>
+  <vk-navbar sticky brand-href="/">
+    <span slot="brand" class="brand-slot">
+      <svg viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <rect width="80" height="80" rx="20" fill="url(#skills-nav)"/>
+        <rect x="20" y="18" width="28" height="40" rx="4" fill="#fff" fill-opacity="0.4"/>
+        <rect x="26" y="22" width="32" height="42" rx="4" fill="#fff" fill-opacity="0.96"/>
+        <path d="M34 34h16M34 42h16M34 50h10" stroke="#e11d48" stroke-width="2.2" stroke-linecap="round"/>
+        <defs>
+          <linearGradient id="skills-nav" x1="12" y1="10" x2="68" y2="70" gradientUnits="userSpaceOnUse">
+            <stop stop-color="#e11d48"/>
+            <stop offset="1" stop-color="#9f1239"/>
+          </linearGradient>
+        </defs>
+      </svg>
+      Skills
+    </span>
+    <a class="nav-link" href="/start/">Getting started</a>
+    <a class="nav-link" href="/skills/" aria-current="page">Skills</a>
+    <a class="nav-link" href="https://gitlab.techtailors.net/slopkit/skills" rel="noopener noreferrer" target="_blank">GitLab</a>
+    <a class="nav-link" href="https://slopkit.dev/">Hub</a>
+  </vk-navbar>
+  <main class="page start-layout">
+    <nav class="side-nav" aria-label="On this page">
+      <a href="#synopsis">Synopsis</a>
+      <a href="#front-matter">Front matter</a>
+      <a href="#files">Files</a>
+      <a href="#full-contents">Full contents</a>
+      <a href="#related">Related</a>
+    </nav>
+
+    <article class="docs-body">
+      <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/skills/">Skills</a></li><li><a href="/skills/#product">Product</a></li><li><a href="/skills/product-audit/"><code>product-audit</code></a></li></ol></nav>
+      <h1><code>product-audit-supply-chain-security</code></h1>
+      <p class="prose-wide">Use when auditing the integrity of what a product depends on and what it ships — CI token permissions, pull_request_target and script injection, actions and CI components pinned by SHA, protected secrets and environments, OIDC instead of cloud keys, frozen lockfile installs, dependency review on PRs, SBOMs in SPDX or CycloneDX, verifiable provenance and SLSA level, trusted publishing and 2FA on npm, PyPI, and crates.io, maintainer access review, security advisories and CVEs, OpenSSF Scorecard, container base images, and Cyber Resilience Act vulnerability handling. Part of product-audit; also runs on its own.</p>
+
+      <h2 id="synopsis">Synopsis</h2>
+      <p>The agent applies this skill when the task matches its description. <code>disable-model-invocation</code> is unset.</p>
+      <p>Skill group: <a href="/skills/#product">Product</a>. Source file: <code>skills/product-audit-supply-chain-security/SKILL.md</code>.</p>
+
+      <h2 id="front-matter">Front matter</h2>
+      <dl class="ref-fields">
+        <div>
+          <dt>name</dt>
+          <dd><code>product-audit-supply-chain-security</code></dd>
+        </div>
+        <div>
+          <dt>description</dt>
+          <dd>Use when auditing the integrity of what a product depends on and what it ships — CI token permissions, pull_request_target and script injection, actions and CI components pinned by SHA, protected secrets and environments, OIDC instead of cloud keys, frozen lockfile installs, dependency review on PRs, SBOMs in SPDX or CycloneDX, verifiable provenance and SLSA level, trusted publishing and 2FA on npm, PyPI, and crates.io, maintainer access review, security advisories and CVEs, OpenSSF Scorecard, container base images, and Cyber Resilience Act vulnerability handling. Part of product-audit; also runs on its own.</dd>
+        </div>
+        <div>
+          <dt>disable-model-invocation</dt>
+          <dd>unset</dd>
+        </div>
+      </dl>
+
+      <h2 id="files">Files</h2>
+      <p>The skill folder also has these files. The agent reads them when <code>SKILL.md</code> points to them.</p>
+      <ul class="file-list">
+        <li><a href="https://gitlab.techtailors.net/slopkit/skills/-/blob/main/skills/product-audit-supply-chain-security/SOURCES.md" rel="noopener noreferrer"><code>SOURCES.md</code></a></li>
+      </ul>
+
+      <h2 id="full-contents">Full contents</h2>
+      <pre class="skill-source"><code>---
+name: product-audit-supply-chain-security
+description: Use when auditing the integrity of what a product depends on and what it ships — CI token permissions, pull_request_target and script injection, actions and CI components pinned by SHA, protected secrets and environments, OIDC instead of cloud keys, frozen lockfile installs, dependency review on PRs, SBOMs in SPDX or CycloneDX, verifiable provenance and SLSA level, trusted publishing and 2FA on npm, PyPI, and crates.io, maintainer access review, security advisories and CVEs, OpenSSF Scorecard, container base images, and Cyber Resilience Act vulnerability handling. Part of product-audit; also runs on its own.
+---
+
+# Product audit: supply chain security
+
+This Category asks whether an attacker could slip code into the product
+through its pipeline, its dependencies, or its publishing accounts, and
+whether users can check that what they install is what the project built. It
+covers CI/CD hardening, dependency pinning and review, SBOMs, provenance
+verification and SLSA level, registry and forge account security, access
+review, and the vulnerability response process after a report arrives.
+
+It leaves the rest to its neighbours. `release-reliability` checks that CI
+runs, that a lockfile is committed and pins exist (09), that dependency
+updates are automated (10), that artifacts carry signatures or provenance at
+all (08), branch protection (05), and a Scorecard cross-check of its own
+Checks (21). `trust-legal` checks the license, `SECURITY.md` and private
+reporting (12, 13), scanning of the default branch for known vulnerabilities
+(14), committed secrets (15), and whether the owner knows the Cyber
+Resilience Act applies (24). Here the same ground is checked one level
+deeper: pins must be immutable, installs must honor the lockfile, provenance
+must verify against an expected identity, and a report must turn into a
+published advisory. Words follow `product-audit/GLOSSARY.md`. Sources for
+every Check are in [SOURCES.md](SOURCES.md).
+
+## Inputs
+
+From the orchestrator:
+
+- the Product Profile: type, hosted or distributed, stage, audience,
+  repository path and forge, public URLs, and registry pages (npm, PyPI,
+  crates.io, container registry);
+- on a re-run, the previous Findings for `supply-chain-security`, to set
+  `previousStatus`;
+- the `trust-legal-24` Finding when it is in, to decide supply-chain-security-23.
+
+Run on its own, build that short Profile first (see &quot;On its own&quot;).
+
+Settle these facts before auditing; &quot;Applies to&quot; uses them:
+
+- **CI**: the repository has pipeline config (`.github/workflows/*.yml`,
+  `.gitlab-ci.yml`, other CI files).
+- **Distributed**: the product ships a package, binary, image, or app people
+  install. **Hosted**: it runs as a service others depend on.
+- **Image**: the product builds or publishes a container image.
+- **Public repo**: anyone can open a pull or merge request.
+
+Find the forge from `git remote -v`; use `gh` for GitHub and `glab` for
+GitLab. A 403 or 404 from a settings endpoint is `unknown` with an Open
+Question, never `fail`. `&lt;o&gt;/&lt;r&gt;` is the GitHub repository; `&lt;id&gt;` the GitLab
+project id or URL-encoded path.
+
+## Checklist
+
+| ID | Check | Applies to | How to verify |
+|---|---|---|---|
+| supply-chain-security-01 | The CI token is least privilege: the default `GITHUB_TOKEN` is read-only, every workflow sets a top-level `permissions:` block, and only the jobs that need it get `contents: write`, `packages: write`, or `id-token: write`. On GitLab the CI/CD job token allowlist holds only the projects that need access. | CI | `gh api repos/&lt;o&gt;/&lt;r&gt;/actions/permissions/workflow` (`default_workflow_permissions` is `read`, `can_approve_pull_request_reviews` false); `grep -L &#x27;^permissions:&#x27; .github/workflows/*.yml`; `grep -n &#x27;write-all\|: write&#x27; .github/workflows/*.yml`. GitLab: `glab api projects/&lt;id&gt;/job_token_scope` (`inbound_enabled` true) and `.../job_token_scope/allowlist` plus `.../groups_allowlist`. |
+| supply-chain-security-02 | No pwn request: workflows on `pull_request_target` or `workflow_run` never check out, build, or execute the pull request head or its artifacts with secrets or a write token in scope | CI on GitHub, public repo | `grep -ln &#x27;pull_request_target\|workflow_run&#x27; .github/workflows/*.yml`; in each, look for `actions/checkout` with `ref: ${{ github.event.pull_request.head.sha }}` (or `head.ref`, `refs/pull/`), `download-artifact` followed by a run step, or `npm install` and build scripts after such a checkout. Any hit with secrets or write permissions is high. |
+| supply-chain-security-03 | No script injection: untrusted event fields (PR or issue title and body, comment body, `head_ref`, commit messages, branch names) are never interpolated with `${{ }}` into `run:` or `github-script` code; they go through `env:` and are quoted | CI | `grep -nE &#x27;\$\{\{ *github\.(event\.(issue\|pull_request\|comment\|review\|head_commit\|commits\|pages)\|head_ref)&#x27; .github/workflows/*.yml` and read each hit inside `run:` or `script:`. GitLab: look for MR title, branch, or commit message variables passed to `eval`, `sh -c`, or unquoted. |
+| supply-chain-security-04 | Third-party actions, reusable workflows, and CI components are pinned to a full commit SHA from the upstream repository (a version comment is fine), and the update bot keeps those pins fresh. Stricter than release-reliability-09, which accepts a version tag. | CI | `grep -hnE &#x27;uses: *[^ ]+@&#x27; .github/workflows/*.yml .github/actions/*/action.y*ml \| grep -vE &#x27;@[0-9a-f]{40}( \|$)&#x27; \| grep -v &#x27;uses: *\./&#x27;`; `gh api repos/&lt;o&gt;/&lt;r&gt;/actions/permissions` (`sha_pinning_required`, `allowed_actions`). GitLab: `include:` entries use a full SHA or a protected tag; no `remote:` includes. Check that Renovate or Dependabot covers `github-actions` or the CI file. |
+| supply-chain-security-05 | Images used by CI jobs and every Dockerfile `FROM` are pinned by digest (`@sha256:`), and the update bot bumps the digests | CI or image | `grep -nE &#x27;^\s*FROM &#x27; $(git ls-files &#x27;*Dockerfile*&#x27; &#x27;*Containerfile*&#x27;)`; `grep -nE &#x27;image:\|container:&#x27; .github/workflows/*.yml .gitlab-ci.yml`; flag refs without `@sha256:`. Renovate `pinDigests` or Dependabot `docker` ecosystem covers them. |
+| supply-chain-security-06 | Publish and deploy credentials are reachable only from protected refs: GitHub environments with required reviewers or branch and tag rules hold them, or GitLab variables are protected, masked, and hidden; fork PRs never see them | CI, distributed or hosted | `gh api repos/&lt;o&gt;/&lt;r&gt;/environments` (protection rules, deployment branch policy); `grep -n &#x27;secrets\.&#x27; .github/workflows/*.yml` and check each publish or deploy job names an `environment:`. GitLab: `glab api projects/&lt;id&gt;/variables` (`protected`, `masked`, `hidden`; names only, never values). Secrets in a workflow-level `env:` fail. |
+| supply-chain-security-07 | CI reaches clouds through OIDC short-lived tokens, not stored access keys, and the trust policy is scoped to this repository and a protected ref or environment | CI that deploys to or publishes into a cloud account | `grep -rnE &#x27;AWS_ACCESS_KEY_ID\|AWS_SECRET_ACCESS_KEY\|GOOGLE_CREDENTIALS\|GCP_SA_KEY\|AZURE_CREDENTIALS\|ARM_CLIENT_SECRET&#x27; .github/ .gitlab-ci.yml`; look for `id-token: write` with a cloud login action, or GitLab `id_tokens:`. Find the trust policy in IaC (`token.actions.githubusercontent.com:sub`, `project_path`, `ref_protected`) or ask the owner. |
+| supply-chain-security-08 | Untrusted pull requests cannot reach self-hosted runners, and workflows from outside contributors wait for approval | public repo with CI | `grep -n &#x27;runs-on:.*self-hosted&#x27; .github/workflows/*.yml` and check which triggers reach those jobs; `gh api repos/&lt;o&gt;/&lt;r&gt;/actions/permissions/fork-pr-contributor-approval`. GitLab: fork MR pipelines run in the parent project, with its runners and variables, only when a maintainer starts them after reading the diff. |
+| supply-chain-security-09 | Pipeline and release config cannot change without review by an owner: CODEOWNERS covers `.github/workflows/`, `.gitlab-ci.yml`, release scripts, and lockfiles, and code owner review is required | CI, repos with more than one writer or with bots that open PRs | Read `CODEOWNERS` (root, `.github/`, `docs/`, `.gitlab/`); `gh api repos/&lt;o&gt;/&lt;r&gt;/branches/&lt;b&gt;/protection --jq .required_pull_request_reviews` or the ruleset; GitLab `glab api projects/&lt;id&gt;/approval_rules`. Solo projects: `na` with the Profile fact. |
+| supply-chain-security-10 | CI and release builds install exactly the lockfile (`npm ci`, `pnpm install --frozen-lockfile`, `yarn install --immutable`, `uv sync --locked`, `pip install --require-hashes`, `cargo build --locked`, `go mod verify`), no dependency comes from a git branch or bare URL, and install scripts are restricted where the ecosystem allows | all with dependencies | `grep -rnE &#x27;npm (i\|install)( \|$)\|pnpm install\|yarn install\|pip install\|uv (sync\|pip)\|cargo (build\|test\|install)&#x27; .github/ .gitlab-ci.yml Dockerfile*` and check the flags; grep manifests for `git+`, `github:`, `http` sources, `branch =`; `.npmrc` `ignore-scripts` or pnpm `onlyBuiltDependencies`. |
+| supply-chain-security-11 | Every PR that adds or changes a dependency is checked before merge: a dependency review gate (vulnerabilities, licenses, malware), and update bots wait a cooldown of a few days before proposing a new release | all with dependencies, more than one contributor or bots | `grep -rln &#x27;dependency-review-action\|osv-scanner\|socket&#x27; .github/workflows/`; GitLab dependency scanning with a merge request approval policy; Renovate `minimumReleaseAge` or Dependabot `cooldown`. Confirm the check is required. Default-branch scanning is trust-legal-14. |
+| supply-chain-security-12 | Each release publishes an SBOM in SPDX or CycloneDX, generated from the build output, listing components with version, purl or other identifier, hash, license, and supplier, plus the generating tool | distributed; commercial sold to businesses or in CRA scope; `na` for a hosted-only product unless buyers ask | Release assets (`gh release view &lt;tag&gt; --json assets`, `glab release view &lt;tag&gt;`) for `*.spdx.json`, `*.cdx.json`, `bom.*`; SBOM attestations (`gh attestation verify &lt;file&gt; -R &lt;o&gt;/&lt;r&gt; --predicate-type &lt;the SBOM predicate the workflow uses&gt;`); generator in CI (`syft`, `cdxgen`, `cyclonedx-*`, `anchore/sbom-action`). Open one and check the fields with `jq`. |
+| supply-chain-security-13 | Provenance verifies against the expected source repository and workflow, reaches at least SLSA Build L2 (hosted builder, signed provenance), and users are told how to verify. release-reliability-08 checks that provenance exists; this Check checks that it verifies and at what level. | distributed | Download the latest artifact and run `gh attestation verify &lt;file&gt; -R &lt;o&gt;/&lt;r&gt; --signer-workflow &lt;o&gt;/&lt;r&gt;/.github/workflows/&lt;release&gt;.yml --source-ref refs/tags/&lt;tag&gt;`, `cosign verify &lt;image&gt;@&lt;digest&gt; --certificate-identity-regexp &#x27;^https://github.com/&lt;o&gt;/&lt;r&gt;/&#x27; --certificate-oidc-issuer https://token.actions.githubusercontent.com`, or `slsa-verifier verify-artifact`. npm: `npm view &lt;pkg&gt;@&lt;v&gt; --json` (`dist.attestations`). PyPI: `curl -sS https://pypi.org/integrity/&lt;pkg&gt;/&lt;v&gt;/&lt;file&gt;/provenance` names the publisher. GitHub: `gh release verify &lt;tag&gt;` on immutable releases. L3 needs isolated builds where user steps cannot reach the signing key (reusable workflows, `slsa-github-generator`). |
+| supply-chain-security-14 | Packages are published through trusted publishing (OIDC), not long-lived registry tokens stored in CI, and the npm package disallows token publishing | distributed to npm, PyPI, crates.io, RubyGems | `grep -rnE &#x27;NPM_TOKEN\|NODE_AUTH_TOKEN\|PYPI_API_TOKEN\|TWINE_PASSWORD\|CARGO_REGISTRY_TOKEN\|GEM_HOST_API_KEY&#x27; .github/ .gitlab-ci.yml` (a token minted by `crates-io-auth-action` passes); `gh secret list -R &lt;o&gt;/&lt;r&gt;` or `glab variable list` for registry token names; PyPI integrity API `publisher` field; npm trusted publisher and &quot;Require two-factor authentication and disallow tokens&quot; setting: owner question or screenshot. |
+| supply-chain-security-15 | Every account that can change code, CI, or releases uses 2FA, enforced at the organization or group, and registry accounts require it to publish | all | `gh api orgs/&lt;org&gt; --jq .two_factor_requirement_enabled` (needs org owner) or `glab api groups/&lt;group&gt;` (`require_two_factor_authentication`); `npm profile get --json` shows `tfa` for the logged-in account only; npm package MFA setting, PyPI, crates.io: owner question. A personal-account repo is an owner question about each maintainer. |
+| supply-chain-security-16 | Who can push, release, or publish is a short, current list that someone reviewed in the last year: no departed people, no stale deploy keys or apps with write access, and more than one registry owner where the bus factor matters | all | `gh api &#x27;repos/&lt;o&gt;/&lt;r&gt;/collaborators?affiliation=all&#x27; --jq &#x27;.[] \| [.login, .role_name] \| @tsv&#x27;`; `gh api repos/&lt;o&gt;/&lt;r&gt;/keys`; `gh api repos/&lt;o&gt;/&lt;r&gt;/installation` and org app installations; `npm owner ls &lt;pkg&gt;`; PyPI and crates.io owners on the project page; GitLab `glab api projects/&lt;id&gt;/members/all` and `.../deploy_keys`. Ask when access was last reviewed. |
+| supply-chain-security-17 | A written vulnerability response process covers what happens after a report: who triages, how severity is scored, target times to fix, how the fix is built under embargo (private fork or confidential MR), and who publishes. The reporting channel itself is trust-legal-12 and 13. | distributed; open source; hosted commercial | `SECURITY.md`, `docs/security*`, a maintainer handbook, or an incident runbook; ask who did what for the last report. |
+| supply-chain-security-18 | Fixed vulnerabilities that reached users are published as advisories with a CVE or GHSA id, exact package names, affected and patched version ranges, so scanners alert users | distributed with past security fixes | `gh api repos/&lt;o&gt;/&lt;r&gt;/security-advisories --jq &#x27;.[] \| [.ghsa_id, .cve_id, .state] \| @tsv&#x27;`; `curl -sS https://api.osv.dev/v1/query -d &#x27;{&quot;package&quot;:{&quot;name&quot;:&quot;&lt;pkg&gt;&quot;,&quot;ecosystem&quot;:&quot;npm&quot;}}&#x27;` (or `PyPI`, `crates.io`, `Go`); compare with changelog entries that say &quot;security&quot;. trust-legal-13 only notes whether advisories exist. |
+| supply-chain-security-19 | The forge blocks secrets at push time: GitHub push protection or GitLab secret push protection is on. History is trust-legal-15. | all on GitHub or GitLab; `na` when the plan does not offer it | `gh api repos/&lt;o&gt;/&lt;r&gt; --jq .security_and_analysis` (`secret_scanning`, `secret_scanning_push_protection`); GitLab (Ultimate): `glab api projects/&lt;id&gt;/security_settings` (`secret_push_protection_enabled`; older versions `pre_receive_secret_detection_enabled`). |
+| supply-chain-security-20 | Published images are scanned in CI and on a schedule, rebuilt when the base image updates, and the latest tag has no fixable critical vulnerabilities | image | Scanner in CI (`trivy`, `grype`, `docker scout`, GitLab container scanning) and a `schedule:` trigger; run `trivy image --severity CRITICAL --ignore-unfixed &lt;image&gt;` or `grype &lt;image&gt;` if installed; image age from `docker buildx imagetools inspect &lt;image&gt;` or the registry page. |
+| supply-chain-security-21 | OpenSSF Scorecard&#x27;s security checks that release-reliability-21 does not read are clean (Binary-Artifacts, Code-Review, SAST, Vulnerabilities, Webhooks, Maintained, Fuzzing), and the Scorecard Action runs on a schedule so the score stays current | open source on GitHub | `curl -sS https://api.scorecard.dev/projects/github.com/&lt;o&gt;/&lt;r&gt; \| jq &#x27;.checks[] \| {name, score, reason}&#x27;`; `grep -rl &#x27;ossf/scorecard-action&#x27; .github/workflows/`. A 404 is `unknown`. Report a low score with the reason, then confirm it yourself before calling it a fail. |
+| supply-chain-security-22 | Releases and tags cannot be rewritten: release tags are protected, GitHub releases are immutable or registry versions cannot be overwritten, and published artifacts are never replaced in place | distributed | `gh api repos/&lt;o&gt;/&lt;r&gt;/rulesets --jq &#x27;.[] \| select(.target==&quot;tag&quot;)&#x27;`; `gh release view &lt;tag&gt; --json isImmutable`; GitLab `glab api projects/&lt;id&gt;/protected_tags`. Ask whether an asset was ever replaced after release. |
+| supply-chain-security-23 | Where trust-legal-24 finds the Cyber Resilience Act applies, the vulnerability handling duties of Annex I Part II have evidence: a machine-readable SBOM (12), a coordinated disclosure policy and contact, security fixes shipped free and apart from feature updates where feasible, a declared support period, and a runbook to send ENISA an early warning within 24 hours of an actively exploited vulnerability (reporting applies from 11 Sep 2026) | commercial or hybrid software placed on the EU market; `na` when trust-legal-24 is `na` | Link each duty to a file, page, or owner answer: `SECURITY.md`, a disclosure policy page, a support period statement, release notes that separate security fixes, a reporting runbook. `unknown` until trust-legal-24 is settled. Not legal advice; name the duty that lacks evidence. |
+
+## Beyond the checklist
+
+The checklist is the floor. Use your own knowledge of supply chain attacks to
+look further, and report extra Findings as `supply-chain-security-x1`,
+`supply-chain-security-x2`, and so on, with the same evidence rules. Places
+worth looking: `curl | sh` or unchecked downloads in CI and install scripts,
+caches shared between untrusted and release jobs (cache poisoning),
+artifacts passed from a PR workflow into a privileged one, `actions/checkout`
+leaving credentials in `.git/config` (`persist-credentials`), typosquatted or
+abandoned dependencies, vendored code with no upstream record, a Nix
+`flake.lock` with inputs pinned to a mutable branch, binaries or minified
+bundles committed to the repo, release jobs on self-hosted runners, webhooks
+without a secret, signed commits and tags where the project claims them, and
+packages whose tarball holds files not in the repository.
+
+## Open Questions
+
+Ask only what files, URLs, and CLIs cannot tell you.
+
+- Which people and bots can push, merge, tag, publish to each registry, and
+  deploy, and when was that list last reviewed?
+- Is 2FA required for every maintainer on the forge and on each registry, and
+  is token publishing disabled on npm?
+- Which long-lived tokens or cloud keys exist for CI, who issued them, and
+  when do they expire?
+- How is the cloud OIDC trust policy scoped, if it lives outside the repo?
+- Have users ever been exposed to a vulnerability, and was it disclosed?
+- Do customers or buyers ask for SBOMs, provenance, or a SLSA level?
+- Is the product sold or monetised in the EU (the trust-legal-24 answer)?
+
+## Fix Context
+
+Ask a question only when one of the Checks it names failed. Follow the
+answers deeper.
+
+- 01 to 09: Walk me through every pipeline that runs today, what each one can
+  write to (repo, registry, cloud, production), and which of them outside
+  contributors can trigger. Which workflows are shared from other repos or
+  templates, and who owns those?
+- 04, 05, 10, 11: How do dependency and pin updates reach the default branch
+  today, who merges them, and how much review noise will the team accept?
+  Which ecosystems or vendored code does the update bot not cover?
+- 06, 07, 14: For each publish or deploy credential, which system issued it,
+  who can rotate or revoke it, and what breaks while it changes? Which cloud
+  accounts and registries can an agent configure through a CLI or MCP
+  server, and which need the owner in a browser?
+- 12, 13, 22: Who consumes the artifacts (end users, package managers,
+  enterprise buyers, internal deploys), how would they verify a download
+  today, and what format or level have any of them asked for?
+- 15, 16: How are people given and removed from the org, the registries, and
+  the cloud accounts? What happened the last time someone left the project?
+- 17, 18, 23: Walk me through the last security report or fix from first
+  message to users updating. Who decided severity, where was the fix
+  prepared, and what would you change? Who would answer ENISA or a customer
+  within a day?
+- 19, 20, 21: Which security features does the current forge or registry
+  plan include, and which paid plans or tools are off limits?
+
+&lt;!-- fragment:audit_finding_format --&gt;
+## Return format
+
+Return one JSON object and nothing after it. The `product-audit` orchestrator
+merges it into `audit.json`; when you run on your own, you read it back to the
+owner. Words follow `product-audit/GLOSSARY.md`.
+
+```json
+{
+  &quot;category&quot;: &quot;seo&quot;,
+  &quot;skill&quot;: &quot;product-audit-seo&quot;,
+  &quot;summary&quot;: &quot;Two sentences: the state of this Category for this product.&quot;,
+  &quot;findings&quot;: [
+    {
+      &quot;id&quot;: &quot;seo-03&quot;,
+      &quot;check&quot;: &quot;robots.txt does not block pages that should rank&quot;,
+      &quot;status&quot;: &quot;fail&quot;,
+      &quot;evidence&quot;: [
+        { &quot;kind&quot;: &quot;url&quot;, &quot;ref&quot;: &quot;https://example.org/robots.txt&quot;, &quot;excerpt&quot;: &quot;Disallow: /&quot; }
+      ],
+      &quot;impact&quot;: &quot;high&quot;,
+      &quot;effort&quot;: &quot;S&quot;,
+      &quot;blocks&quot;: [&quot;seo-07&quot;],
+      &quot;fix&quot;: &quot;Allow crawling of public pages; keep /admin disallowed.&quot;
+    }
+  ],
+  &quot;openQuestions&quot;: [
+    {
+      &quot;id&quot;: &quot;seo-q1&quot;,
+      &quot;checks&quot;: [&quot;seo-07&quot;],
+      &quot;question&quot;: &quot;Is the domain verified in Google Search Console, and which pages does it report as not indexed?&quot;,
+      &quot;why&quot;: &quot;Coverage data is only in Search Console.&quot;
+    }
+  ],
+  &quot;fixContextQuestions&quot;: [
+    {
+      &quot;id&quot;: &quot;seo-fc1&quot;,
+      &quot;checks&quot;: [&quot;seo-03&quot;],
+      &quot;question&quot;: &quot;Walk me through how a change to robots.txt reaches production today, and who can approve it.&quot;
+    }
+  ],
+  &quot;followUps&quot;: [&quot;What another pass could settle with the answers above.&quot;]
+}
+```
+
+- `status` is `pass`, `fail`, `na`, or `unknown`. Every Check in your
+  checklist appears once. `na` names the Product Profile fact that rules the
+  Check out. `unknown` has an Open Question that would settle it.
+- `evidence` is required for `pass`, `fail`, and `na`. `kind` is `file`
+  (path and line), `url`, `command` (what you ran), or `owner` (an answer from
+  the grill). `excerpt` is the part that settles the Check, not a summary.
+- `impact` is `high`, `medium`, or `low` for this product and its Goals.
+  `effort` is `S` (under an hour), `M` (a day), or `L` (more). Set both only
+  on `fail` and `unknown`.
+- `blocks` lists Check ids that cannot pass until this one does.
+- `fix` is one sentence of what to change. Do not change anything: the audit
+  reads, it never writes to the product.
+- `openQuestions` ask for facts only the owner has: accounts, dashboards,
+  intent, people. Never ask for what a file, a URL, or a CLI can tell you.
+- `fixContextQuestions` are open-ended. Ask how things work, who owns them,
+  what has been tried, and what is off limits, so an agent can fix every
+  failed Check without coming back. Ask one only when a related Check failed.
+- Never put a secret in any field. Record that a credential exists and where
+  it lives, never its value.
+&lt;!-- /fragment:audit_finding_format --&gt;
+
+## On its own
+
+Without the orchestrator:
+
+1. Build a short Product Profile from the repository, its CI config, and the
+   registry pages: type, hosted or distributed, images, public repo, stage,
+   audience. Ask the owner for what is missing.
+2. Ask the Goals: releases, launches, customer reviews, or compliance dates
+   in the next one to three months, and what is out of scope.
+3. Run every Check and look beyond the checklist. Read only; change nothing,
+   and never print a secret value.
+4. Grill the Open Questions and then the Fix Context with the `grilling`
+   skill (see `product-audit` for how to load it) until no Finding is
+   `unknown` or the owner accepts it as unknown.
+5. Print the Findings in the Return format, then one Fix Prompt built from
+   `product-audit/fix-prompt-template.md`, items in priority order: pwn
+   requests, script injection, and exposed publish credentials first; then
+   token permissions, 2FA, and trusted publishing; then pinning and
+   dependency review; then SBOMs, provenance, and advisories.
+</code></pre>
+
+      <h2 id="related">Also in Product</h2>
+      <ul class="related-list">
+        <li><a href="/skills/product-audit/"><code>product-audit</code></a><span>Use when auditing what a product still lacks before or after launch.</span></li>
+        <li><a href="/skills/product-audit-seo/"><code>product-audit-seo</code></a><span>Use when auditing a product&#x27;s search engine readiness.</span></li>
+        <li><a href="/skills/product-audit-agent-readiness/"><code>product-audit-agent-readiness</code></a><span>Use when auditing how well AI agents and LLM answer engines can discover, read, and use a product.</span></li>
+        <li><a href="/skills/product-audit-positioning/"><code>product-audit-positioning</code></a><span>Use when auditing whether a product&#x27;s public face says clearly what it is, who it is for, and why it beats the alternatives.</span></li>
+        <li><a href="/skills/product-audit-onboarding-docs/"><code>product-audit-onboarding-docs</code></a><span>Use when auditing whether a new user can get from zero to first success and find answers afterwards.</span></li>
+        <li><a href="/skills/product-audit-community/"><code>product-audit-community</code></a><span>Use when auditing the people around a product and how they are welcomed and managed.</span></li>
+        <li><a href="/skills/product-audit-launch-distribution/"><code>product-audit-launch-distribution</code></a><span>Use when auditing how people hear about a product and keep hearing about it.</span></li>
+        <li><a href="/skills/product-audit-analytics-feedback/"><code>product-audit-analytics-feedback</code></a><span>Use when auditing whether a product&#x27;s owner knows what users do and what they think.</span></li>
+        <li><a href="/skills/product-audit-trust-legal/"><code>product-audit-trust-legal</code></a><span>Use when auditing whether users and companies can trust and legally use a product.</span></li>
+        <li><a href="/skills/product-audit-release-reliability/"><code>product-audit-release-reliability</code></a><span>Use when auditing whether a product can ship safely and stay up.</span></li>
+        <li><a href="/skills/product-audit-accessibility/"><code>product-audit-accessibility</code></a><span>Use when auditing whether people with disabilities can use a product&#x27;s landing page, docs, app, and CLI.</span></li>
+        <li><a href="/skills/product-audit-performance/"><code>product-audit-performance</code></a><span>Use when auditing how fast a product feels and stays.</span></li>
+        <li><a href="/skills/product-audit-conversion-activation/"><code>product-audit-conversion-activation</code></a><span>Use when auditing what happens after someone decides to try a product, until first value.</span></li>
+      </ul>
+    </article>
+  </main>
+
+  <div class="page">
+    <footer class="site-footer">
+      <span>SlopKit Skills</span>
+      <nav class="footer-links" aria-label="Related links">
+        <a href="https://slopkit.dev/">Hub</a>
+        <a href="https://clown.slopkit.dev/">Clown</a>
+        <a href="https://roast.slopkit.dev/">Roast</a>
+        <a href="https://hurl.slopkit.dev/">Hurl</a>
+        <a href="https://agency.slopkit.dev/">Agency</a>
+        <a href="https://rig.slopkit.dev/">Rig</a>
+        <a href="https://gitlab.techtailors.net/slopkit/skills" rel="noopener noreferrer" target="_blank">GitLab</a>
+      </nav>
+    </footer>
+  </div>
+  <script src="https://analytics.slopkit.dev/sdk.js"></script>
+  <script>slopkit.init("sk_6740c26539eaf391f80516df050c67942dfa337077a076b1");</script>
+</body>
+</html>

@@ -96,8 +96,8 @@
       <h2 id="categories">Categories</h2>
       <p>Each audit Category is its own skill. The orchestrator dispatches all nine.</p>
       <ol class="cat-list cat-list--page">
-        <li><a href="/skills/product-audit-seo/"><code class="cat-name">seo</code><span class="cat-covers">robots.txt, sitemaps, Search Console, meta and Open Graph, canonical URLs, structured data, performance signals</span></a></li>
-        <li><a href="/skills/product-audit-agent-readiness/"><code class="cat-name">agent-readiness</code><span class="cat-covers">llms.txt, Markdown docs, AGENTS.md, AI crawler rules, MCP and API discoverability</span></a></li>
+        <li><a href="/skills/product-audit-seo/"><code class="cat-name">seo</code><span class="cat-covers">robots.txt, sitemaps, Search Console, meta and Open Graph, canonical URLs, structured data</span></a></li>
+        <li><a href="/skills/product-audit-agent-readiness/"><code class="cat-name">agent-readiness</code><span class="cat-covers">llms.txt, Markdown docs, AGENTS.md, AI crawler rules, MCP and API discoverability, SDKs and API versioning</span></a></li>
         <li><a href="/skills/product-audit-positioning/"><code class="cat-name">positioning</code><span class="cat-covers">landing page, value proposition, audience, proof, pricing page</span></a></li>
         <li><a href="/skills/product-audit-onboarding-docs/"><code class="cat-name">onboarding-docs</code><span class="cat-covers">README, getting started, time to first success, reference docs</span></a></li>
         <li><a href="/skills/product-audit-community/"><code class="cat-name">community</code><span class="cat-covers">contributing guide, code of conduct, issue and PR templates, channels, response times</span></a></li>
@@ -105,17 +105,23 @@
         <li><a href="/skills/product-audit-analytics-feedback/"><code class="cat-name">analytics-feedback</code><span class="cat-covers">product analytics, funnels, feedback channels, error reporting from users</span></a></li>
         <li><a href="/skills/product-audit-trust-legal/"><code class="cat-name">trust-legal</code><span class="cat-covers">license, privacy policy, terms, security.txt and SECURITY.md, cookie consent, status page</span></a></li>
         <li><a href="/skills/product-audit-release-reliability/"><code class="cat-name">release-reliability</code><span class="cat-covers">CI, versioning, release process, monitoring, uptime, backups</span></a></li>
+        <li><a href="/skills/product-audit-supply-chain-security/"><code class="cat-name">supply-chain-security</code><span class="cat-covers">CI hardening, pinned dependencies and actions, SBOMs, verifiable provenance, registry account security, vulnerability response</span></a></li>
+        <li><a href="/skills/product-audit-accessibility/"><code class="cat-name">accessibility</code><span class="cat-covers">WCAG 2.2 AA on landing, docs and app, keyboard and focus, contrast, CLI output, accessibility feedback route</span></a></li>
+        <li><a href="/skills/product-audit-performance/"><code class="cat-name">performance</code><span class="cat-covers">Core Web Vitals from field data, page weight, caching and compression, API latency, CLI startup and install size</span></a></li>
+        <li><a href="/skills/product-audit-conversion-activation/"><code class="cat-name">conversion-activation</code><span class="cat-covers">every path from the call to action to first value: sign-up, waitlist, checkout, transactional email, cancel</span></a></li>
       </ol>
 
       <h2 id="files">Files</h2>
       <p>The skill folder also has these files. The agent reads them when <code>SKILL.md</code> points to them.</p>
       <ul class="file-list">
+        <li><a href="https://gitlab.techtailors.net/slopkit/skills/-/blob/main/skills/product-audit/DESIGN.md" rel="noopener noreferrer"><code>DESIGN.md</code></a></li>
         <li><a href="https://gitlab.techtailors.net/slopkit/skills/-/blob/main/skills/product-audit/GLOSSARY.md" rel="noopener noreferrer"><code>GLOSSARY.md</code></a></li>
         <li><a href="https://gitlab.techtailors.net/slopkit/skills/-/blob/main/skills/product-audit/audit.schema.json" rel="noopener noreferrer"><code>audit.schema.json</code></a></li>
         <li><a href="https://gitlab.techtailors.net/slopkit/skills/-/blob/main/skills/product-audit/category-contract.md" rel="noopener noreferrer"><code>category-contract.md</code></a></li>
         <li><a href="https://gitlab.techtailors.net/slopkit/skills/-/blob/main/skills/product-audit/checklist-template.md" rel="noopener noreferrer"><code>checklist-template.md</code></a></li>
         <li><a href="https://gitlab.techtailors.net/slopkit/skills/-/blob/main/skills/product-audit/fix-prompt-template.md" rel="noopener noreferrer"><code>fix-prompt-template.md</code></a></li>
         <li><a href="https://gitlab.techtailors.net/slopkit/skills/-/blob/main/skills/product-audit/meta-prompt-template.md" rel="noopener noreferrer"><code>meta-prompt-template.md</code></a></li>
+        <li><a href="https://gitlab.techtailors.net/slopkit/skills/-/blob/main/skills/product-audit/report-template.html" rel="noopener noreferrer"><code>report-template.html</code></a></li>
       </ul>
 
       <h2 id="full-contents">Full contents</h2>
@@ -138,8 +144,8 @@ and write the outputs. The audit never changes the product.
 
 | Category | Skill | Covers |
 |---|---|---|
-| seo | `product-audit-seo` | robots.txt, sitemaps, Search Console, meta and Open Graph, canonical URLs, structured data, performance signals |
-| agent-readiness | `product-audit-agent-readiness` | llms.txt, Markdown docs, AGENTS.md, AI crawler rules, MCP and API discoverability |
+| seo | `product-audit-seo` | robots.txt, sitemaps, Search Console, meta and Open Graph, canonical URLs, structured data |
+| agent-readiness | `product-audit-agent-readiness` | llms.txt, Markdown docs, AGENTS.md, AI crawler rules, MCP and API discoverability, SDKs and API versioning |
 | positioning | `product-audit-positioning` | landing page, value proposition, audience, proof, pricing page |
 | onboarding-docs | `product-audit-onboarding-docs` | README, getting started, time to first success, reference docs |
 | community | `product-audit-community` | contributing guide, code of conduct, issue and PR templates, channels, response times |
@@ -147,6 +153,10 @@ and write the outputs. The audit never changes the product.
 | analytics-feedback | `product-audit-analytics-feedback` | product analytics, funnels, feedback channels, error reporting from users |
 | trust-legal | `product-audit-trust-legal` | license, privacy policy, terms, security.txt and SECURITY.md, cookie consent, status page |
 | release-reliability | `product-audit-release-reliability` | CI, versioning, release process, monitoring, uptime, backups |
+| supply-chain-security | `product-audit-supply-chain-security` | CI hardening, pinned dependencies and actions, SBOMs, verifiable provenance, registry account security, vulnerability response |
+| accessibility | `product-audit-accessibility` | WCAG 2.2 AA on landing, docs and app, keyboard and focus, contrast, CLI output, accessibility feedback route |
+| performance | `product-audit-performance` | Core Web Vitals from field data, page weight, caching and compression, API latency, CLI startup and install size |
+| conversion-activation | `product-audit-conversion-activation` | every path from the call to action to first value: sign-up, waitlist, checkout, transactional email, cancel |
 
 Run every Category. One that does not fit the Product Profile returns its
 Checks as `na`; never skip a Category silently.
@@ -265,8 +275,16 @@ Into the Run folder:
 
 To write `report.html`, copy the template and replace the contents of
 `&lt;script id=&quot;audit-data&quot; type=&quot;application/json&quot;&gt;` with `audit.json`. Escape
-`&lt;/` as `&lt;\/` inside the JSON. The page renders from that block and works from
-`file://` with no network. Open it once to check that it renders.
+every `&lt;` as `&lt;` inside the JSON, so no `&lt;/script&gt;` or `&lt;!--` in an
+evidence excerpt can break the page:
+
+```console
+$ node -e &#x27;const fs=require(&quot;fs&quot;);const d=fs.readFileSync(&quot;audit.json&quot;,&quot;utf8&quot;).replace(/&lt;/g,&quot;\\u003c&quot;);const t=fs.readFileSync(process.argv[1],&quot;utf8&quot;);fs.writeFileSync(&quot;report.html&quot;,t.replace(/(&lt;script id=&quot;audit-data&quot; type=&quot;application\/json&quot;&gt;)[\s\S]*?(&lt;\/script&gt;)/,(m,a,b)=&gt;a+&quot;\n&quot;+d+&quot;\n&quot;+b))&#x27; &lt;path-to&gt;/report-template.html
+```
+
+The page renders from that block and works from `file://` with no network.
+Open it once to check that it renders; if the JSON cannot be read, the page
+says so instead of rendering.
 
 Finish by telling the owner the folder path, the count of items per priority,
 and the first three P0 or P1 items.
@@ -288,6 +306,10 @@ above and to `checklist-template.md`, and render the fragments.
         <li><a href="/skills/product-audit-analytics-feedback/"><code>product-audit-analytics-feedback</code></a><span>Use when auditing whether a product&#x27;s owner knows what users do and what they think.</span></li>
         <li><a href="/skills/product-audit-trust-legal/"><code>product-audit-trust-legal</code></a><span>Use when auditing whether users and companies can trust and legally use a product.</span></li>
         <li><a href="/skills/product-audit-release-reliability/"><code>product-audit-release-reliability</code></a><span>Use when auditing whether a product can ship safely and stay up.</span></li>
+        <li><a href="/skills/product-audit-supply-chain-security/"><code>product-audit-supply-chain-security</code></a><span>Use when auditing the integrity of what a product depends on and what it ships.</span></li>
+        <li><a href="/skills/product-audit-accessibility/"><code>product-audit-accessibility</code></a><span>Use when auditing whether people with disabilities can use a product&#x27;s landing page, docs, app, and CLI.</span></li>
+        <li><a href="/skills/product-audit-performance/"><code>product-audit-performance</code></a><span>Use when auditing how fast a product feels and stays.</span></li>
+        <li><a href="/skills/product-audit-conversion-activation/"><code>product-audit-conversion-activation</code></a><span>Use when auditing what happens after someone decides to try a product, until first value.</span></li>
       </ul>
     </article>
   </main>

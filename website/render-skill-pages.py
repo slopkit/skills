@@ -31,6 +31,10 @@ AUDIT_CATEGORIES = [
     "analytics-feedback",
     "trust-legal",
     "release-reliability",
+    "supply-chain-security",
+    "accessibility",
+    "performance",
+    "conversion-activation",
 ]
 
 # Skill groups drive the home page, the skill index, and each skill page's

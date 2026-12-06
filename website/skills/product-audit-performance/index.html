@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="en" class="no-js" data-vk-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Use when auditing how fast a product feels and stays — Core Web Vitals (LCP, INP, CLS) from CrUX field data and Lighthouse lab runs, TTFB, page weight and JavaScript budgets, images, fonts, compression, caching headers, HTTP/2 and HTTP/3, CDN, render-blocking and third-party scripts, a performance budget in CI, API p95 latency, CLI startup time, package install and bundle size, skeletons and optimistic UI; or when someone asks &quot;is our site slow&quot; or &quot;why does the app feel sluggish&quot;. Part of product-audit; also runs on its own.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="SlopKit Skills">
+  <meta property="og:title" content="product-audit-performance. SlopKit Skills">
+  <meta property="og:description" content="Use when auditing how fast a product feels and stays — Core Web Vitals (LCP, INP, CLS) from CrUX field data and Lighthouse lab runs, TTFB, page weight and JavaScript budgets, images, fonts, compression, caching headers, HTTP/2 and HTTP/3, CDN, render-blocking and third-party scripts, a performance budget in CI, API p95 latency, CLI startup time, package install and bundle size, skeletons and optimistic UI; or when someone asks &quot;is our site slow&quot; or &quot;why does the app feel sluggish&quot;. Part of product-audit; also runs on its own.">
+  <meta property="og:url" content="https://skills.slopkit.dev/skills/product-audit-performance/">
+  <title>product-audit-performance. SlopKit Skills</title>
+  <link rel="stylesheet" href="https://ui.slopkit.dev/slopkit-ui.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/skills.css?v=3">
+  <script src="https://ui.slopkit.dev/core/vk-breakpoints-init.js"></script>
+  <script src="https://ui.slopkit.dev/core/vk-theme-boot.js"></script>
+  <script type="importmap">
+  { "imports": { "@slopkit/": "https://ui.slopkit.dev/" } }
+  </script>
+  <script type="module">
+    import "@slopkit/layout.js";
+    import "@slopkit/typography.js";
+    import "@slopkit/navigation.js";
+    import "@slopkit/forms.js";
+  </script>
+  <script type="module" src="/site.js"></script>
+  <noscript>
+    <style>
+      vk-navbar:not(:defined) {
+        visibility: visible !important;
+        display: block;
+      }
+    </style>
+  </noscript>
+</head>
+<body>
+  <vk-navbar sticky brand-href="/">
+    <span slot="brand" class="brand-slot">
+      <svg viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <rect width="80" height="80" rx="20" fill="url(#skills-nav)"/>
+        <rect x="20" y="18" width="28" height="40" rx="4" fill="#fff" fill-opacity="0.4"/>
+        <rect x="26" y="22" width="32" height="42" rx="4" fill="#fff" fill-opacity="0.96"/>
+        <path d="M34 34h16M34 42h16M34 50h10" stroke="#e11d48" stroke-width="2.2" stroke-linecap="round"/>
+        <defs>
+          <linearGradient id="skills-nav" x1="12" y1="10" x2="68" y2="70" gradientUnits="userSpaceOnUse">
+            <stop stop-color="#e11d48"/>
+            <stop offset="1" stop-color="#9f1239"/>
+          </linearGradient>
+        </defs>
+      </svg>
+      Skills
+    </span>
+    <a class="nav-link" href="/start/">Getting started</a>
+    <a class="nav-link" href="/skills/" aria-current="page">Skills</a>
+    <a class="nav-link" href="https://gitlab.techtailors.net/slopkit/skills" rel="noopener noreferrer" target="_blank">GitLab</a>
+    <a class="nav-link" href="https://slopkit.dev/">Hub</a>
+  </vk-navbar>
+  <main class="page start-layout">
+    <nav class="side-nav" aria-label="On this page">
+      <a href="#synopsis">Synopsis</a>
+      <a href="#front-matter">Front matter</a>
+      <a href="#files">Files</a>
+      <a href="#full-contents">Full contents</a>
+      <a href="#related">Related</a>
+    </nav>
+
+    <article class="docs-body">
+      <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/skills/">Skills</a></li><li><a href="/skills/#product">Product</a></li><li><a href="/skills/product-audit/"><code>product-audit</code></a></li></ol></nav>
+      <h1><code>product-audit-performance</code></h1>
+      <p class="prose-wide">Use when auditing how fast a product feels and stays — Core Web Vitals (LCP, INP, CLS) from CrUX field data and Lighthouse lab runs, TTFB, page weight and JavaScript budgets, images, fonts, compression, caching headers, HTTP/2 and HTTP/3, CDN, render-blocking and third-party scripts, a performance budget in CI, API p95 latency, CLI startup time, package install and bundle size, skeletons and optimistic UI; or when someone asks &quot;is our site slow&quot; or &quot;why does the app feel sluggish&quot;. Part of product-audit; also runs on its own.</p>
+
+      <h2 id="synopsis">Synopsis</h2>
+      <p>The agent applies this skill when the task matches its description. <code>disable-model-invocation</code> is unset.</p>
+      <p>Skill group: <a href="/skills/#product">Product</a>. Source file: <code>skills/product-audit-performance/SKILL.md</code>.</p>
+
+      <h2 id="front-matter">Front matter</h2>
+      <dl class="ref-fields">
+        <div>
+          <dt>name</dt>
+          <dd><code>product-audit-performance</code></dd>
+        </div>
+        <div>
+          <dt>description</dt>
+          <dd>Use when auditing how fast a product feels and stays — Core Web Vitals (LCP, INP, CLS) from CrUX field data and Lighthouse lab runs, TTFB, page weight and JavaScript budgets, images, fonts, compression, caching headers, HTTP/2 and HTTP/3, CDN, render-blocking and third-party scripts, a performance budget in CI, API p95 latency, CLI startup time, package install and bundle size, skeletons and optimistic UI; or when someone asks &quot;is our site slow&quot; or &quot;why does the app feel sluggish&quot;. Part of product-audit; also runs on its own.</dd>
+        </div>
+        <div>
+          <dt>disable-model-invocation</dt>
+          <dd>unset</dd>
+        </div>
+      </dl>
+
+      <h2 id="files">Files</h2>
+      <p>The skill folder also has these files. The agent reads them when <code>SKILL.md</code> points to them.</p>
+      <ul class="file-list">
+        <li><a href="https://gitlab.techtailors.net/slopkit/skills/-/blob/main/skills/product-audit-performance/SOURCES.md" rel="noopener noreferrer"><code>SOURCES.md</code></a></li>
+      </ul>
+
+      <h2 id="full-contents">Full contents</h2>
+      <pre class="skill-source"><code>---
+name: product-audit-performance
+description: Use when auditing how fast a product feels and stays — Core Web Vitals (LCP, INP, CLS) from CrUX field data and Lighthouse lab runs, TTFB, page weight and JavaScript budgets, images, fonts, compression, caching headers, HTTP/2 and HTTP/3, CDN, render-blocking and third-party scripts, a performance budget in CI, API p95 latency, CLI startup time, package install and bundle size, skeletons and optimistic UI; or when someone asks &quot;is our site slow&quot; or &quot;why does the app feel sluggish&quot;. Part of product-audit; also runs on its own.
+---
+
+# Product audit: performance
+
+This Category checks how fast the product feels and whether it stays fast:
+real-user Core Web Vitals first, then lab runs, then the causes (bytes,
+images, fonts, headers, protocols, render-blocking and third-party code), the
+guard that keeps it fast (a budget in CI, a trend over time), and the
+equivalents for APIs, CLIs, and libraries. It owns every speed Check in the
+audit. Uptime, alerting, and incident response belong to
+`release-reliability`; how search engines rank or index pages belongs to
+`seo`; whether the landing page renders on a phone belongs to `positioning`.
+Words follow `product-audit/GLOSSARY.md`; sources are in
+[SOURCES.md](SOURCES.md).
+
+## Inputs
+
+- The Product Profile: type, hosted or distributed (or both), stage,
+  audience, repository path, and public URLs. Ask for the key routes: the
+  landing page, a docs page, and the two or three app routes users spend the
+  most time on.
+- On a re-run, the previous Findings for `performance`, to set
+  `previousStatus` and to compare numbers.
+
+Run on its own, build that short Profile first (see &quot;On its own&quot;).
+
+## Checklist
+
+**Field data first.** It is what users feel. Query the CrUX API when a key is
+in the environment (never print it):
+
+```console
+$ curl -sS -X POST &quot;https://chromeuxreport.googleapis.com/v1/records:queryRecord?key=$CRUX_API_KEY&quot; \
+    -H &#x27;Content-Type: application/json&#x27; -d &#x27;{&quot;origin&quot;:&quot;&lt;site&gt;&quot;,&quot;formFactor&quot;:&quot;PHONE&quot;}&#x27; \
+  | jq &#x27;.record.metrics | map_values(.percentiles.p75)&#x27;
+```
+
+Use `&quot;url&quot;` instead of `&quot;origin&quot;` for one page. A 404 means the page or
+origin is below the CrUX traffic threshold or not publicly indexable: record
+that, do not treat it as a pass. Without a key, the PageSpeed Insights API
+works keyless on a small shared quota and often answers 429; its
+`loadingExperience` holds the same CrUX data, `lighthouseResult` the lab run.
+If neither answers, ask the owner for a key or a Search Console Core Web
+Vitals export.
+
+**Lab data second**, when Chrome and `npx` are available: run
+`npx lighthouse &lt;url&gt; --only-categories=performance --output=json --output-path=lh-N.json --chrome-flags=--headless`
+three times per route (mobile is the default) and take the median. Lab
+numbers explain causes; they never turn a field fail into a pass. Lighthouse
+13 reports causes as insights (`render-blocking-insight`,
+`lcp-discovery-insight`, `image-delivery-insight`, `use-cache-insight`,
+`third-parties-insight` and others); read them from `audits` in the JSON.
+
+**Hosted** means the product serves web pages or an API; **public** means
+those pages are reachable without login; **web app** means users work in a
+browser UI after sign-in; **distributed** means users install a CLI, library,
+or app. `&lt;site&gt;` is the canonical origin.
+
+| ID | Check | Applies to | How to verify |
+|---|---|---|---|
+| performance-01 | Field Core Web Vitals pass for the origin on phones at the 75th percentile: LCP 2.5 s or less, INP 200 ms or less, CLS 0.1 or less | hosted, public, stage launched | CrUX API (`origin`, `PHONE`) or PSI `originLoadingExperience`; repeat with `DESKTOP`; quote the three p75 values and the collection period |
+| performance-02 | The same three thresholds pass per key route: landing, a docs page, and the key app routes, not just the origin average | hosted, public or web app | CrUX API with `url` per route; for routes below the CrUX threshold or behind login, use the owner&#x27;s real-user data (owner question) or record lab values as evidence, not a pass |
+| performance-03 | A mobile lab run of each key route has LCP under 2.5 s, TBT under 200 ms, and CLS under 0.1 (median of three) | hosted | Lighthouse as above on each route; quote `largest-contentful-paint`, `total-blocking-time`, `cumulative-layout-shift` numericValues; for routes behind login, ask how to get a test account or record `unknown` |
+| performance-04 | Server response is fast from more than one place: TTFB 0.8 s or less at p75 in the field, and HTML is not slower than that from a second region | hosted | CrUX `experimental_time_to_first_byte` p75; `curl -sS -o /dev/null -w &#x27;dns %{time_namelookup} tls %{time_appconnect} ttfb %{time_starttransfer}\n&#x27; &lt;url&gt;` five times from here; PSI `document-latency-insight` as a second vantage point; ask the owner for synthetic checks in other regions |
+| performance-05 | Page weight and JavaScript fit a budget on the landing and the heaviest app route: about 2 MiB transferred and 300 KiB of compressed JavaScript for a content page, about 1.2 MiB and 600 KiB for a JS-heavy app shell | hosted | Lighthouse `total-byte-weight` and `resource-summary` (script transfer size); check the bundler output for per-route code splitting; quote the numbers against the budget |
+| performance-06 | Text responses are compressed with `br` or `gzip`, with `Vary: Accept-Encoding`; images, video, and archives are not compressed again | hosted | `curl -sS -o /dev/null -D - -H &#x27;Accept-Encoding: br, gzip&#x27; &lt;url&gt;` on HTML, the main JS and CSS, and an API JSON response; check `content-encoding` and `vary` |
+| performance-07 | Caching headers are explicit and right: hashed static assets carry `Cache-Control: max-age=31536000, immutable`; HTML uses `no-cache` (or a short `max-age`) with an `ETag` or `Last-Modified`; no response relies on heuristic caching | hosted | `curl -sSI` on the HTML, a hashed JS file, a CSS file, an image, and a font; `curl -sSI -H &#x27;If-None-Match: &lt;etag&gt;&#x27; &lt;url&gt;` returns 304; Lighthouse `use-cache-insight` |
+| performance-08 | Pages and assets are served over HTTP/2 or HTTP/3 from a CDN or edge cache close to users | hosted | `curl -sS -o /dev/null -w &#x27;%{http_version}\n&#x27; &lt;url&gt;`; `curl -sSI &lt;url&gt; \| grep -iE &#x27;alt-svc\|server\|via\|x-cache\|cf-cache-status\|age&#x27;`; read the deploy config; Lighthouse `modern-http-insight` |
+| performance-09 | Images use modern formats (AVIF or WebP), responsive `srcset` and `sizes`, explicit `width` and `height` (or `aspect-ratio`), and `loading=&quot;lazy&quot;` only below the fold | hosted, public or web app | Grep `&lt;img` and `&lt;picture&gt;` in the HTML and templates; `curl -sSI` large images for `content-type` and `content-length`; Lighthouse `image-delivery-insight` and `cls-culprits-insight` |
+| performance-10 | The LCP element is discoverable in the initial HTML: an LCP image has its URL in the markup, is never lazy-loaded, and carries `fetchpriority=&quot;high&quot;` or a preload | hosted, public | Find the LCP element in `lcp-discovery-insight` and `lcp-phases-insight`; grep its tag in `curl -sSL &lt;url&gt;` output |
+| performance-11 | Fonts are WOFF2, subset to the scripts used, few in number, with `font-display` set and fallback metrics (`size-adjust` or similar) so the swap does not shift layout | hosted, public or web app | Grep `@font-face` in CSS for `format`, `font-display`, `unicode-range`, `size-adjust`; count font requests; Lighthouse `font-display-insight` |
+| performance-12 | No render-blocking resources beyond a small critical CSS: head scripts are `defer`, `async`, or modules; non-critical CSS is not blocking | hosted | Read `&lt;head&gt;` in `curl -sSL &lt;url&gt;`; Lighthouse `render-blocking-insight` and `network-dependency-tree-insight` |
+| performance-13 | Every third-party script is known, earns its cost, and loads late: async or deferred, embeds (video, chat, maps) behind a click or a facade, total third-party main-thread time under 250 ms | hosted, public or web app | List third-party origins from the HTML and Lighthouse `third-parties-insight`; quote transfer size and main-thread time per origin; ask the owner which are required |
+| performance-14 | Public pages are eligible for the back/forward cache: no `unload` handlers and no `Cache-Control: no-store` on non-sensitive HTML | hosted, public | `curl -sSI &lt;url&gt; \| grep -i cache-control`; `grep -rn &quot;unload&quot; &lt;src&gt;`; DevTools Application &gt; Back/forward cache test when a browser is available |
+| performance-15 | A performance budget runs in CI and fails the build on regression: Lighthouse CI assertions, `size-limit`, or bundler size limits, with the limits written down | hosted web, distributed library or CLI | Find `lighthouserc.*`, `.size-limit.*`, `performance.maxAssetSize`, `bundlesize`, or a size step in the CI config; check it is required, not `allow_failure` or `\|\| true` |
+| performance-16 | Speed is tracked over time: real-user metrics (the `web-vitals` library or an RUM vendor) or CrUX History, looked at after releases | hosted, stage launched | Grep for `web-vitals`, `onLCP`, `onINP`, or an RUM snippet; ask the owner where the trend lives and when it was last checked |
+| performance-17 | API latency is measured as a distribution: p95 (and p99) per key endpoint is known, has a target, and is split by success and error | hosted with an API | Ask the owner for the dashboard and the current p95; grep for histogram metrics (`_bucket`, `histogram`, `Summary`) in the service code; time a few public calls with `curl -w &#x27;%{time_total}&#x27;` |
+| performance-18 | The CLI starts fast: `--version` and `--help` return in well under 1 s on a warm machine, and the common command gives feedback within 1 s | distributed CLI | `hyperfine &#x27;&lt;cli&gt; --version&#x27;` or `for i in 1 2 3 4 5; do /usr/bin/time -f %e &lt;cli&gt; --version; done`; read the entry point for eager imports |
+| performance-19 | The install is lean: the published package ships only runtime files, has few dependencies, and its size is known | distributed | `npm pack --dry-run --json \| jq &#x27;.[0] \| {size, unpackedSize, entryCount}&#x27;`; read `files` or `.npmignore`; `npm ls --all --omit=dev \| wc -l`; for binaries, the release asset sizes |
+| performance-20 | A library&#x27;s cost in a user&#x27;s bundle is small and tree-shakeable: ESM build, `sideEffects` declared, no heavy dependency for a small feature | distributed library for the browser | `curl -sS &#x27;https://bundlephobia.com/api/size?package=&lt;pkg&gt;@&lt;version&gt;&#x27; \| jq &#x27;{size, gzip, dependencyCount, hasJSModule, hasSideEffects}&#x27;`; read `exports`, `module`, `sideEffects` in `package.json` |
+| performance-21 | The app feels fast while it waits: full-page loads of 1 to 10 s show a skeleton, module loads a spinner, waits over 10 s a progress indicator; frequent actions update optimistically; nothing jumps when data arrives | web app, desktop or mobile app | Open the key routes in a headless browser with network throttling and screenshot the first second; grep for skeleton, suspense, and optimistic update patterns; ask the owner which actions feel slow |
+
+Notes:
+
+- Pre-launch products have no field data: 01, 02, 04 (field part), and 16 are
+  `na` with the stage as evidence; the lab Checks still apply.
+- Internal products behind login are not in CrUX: 01 is `na`, 02 needs the
+  owner&#x27;s real-user data or becomes `unknown`.
+- A field fail on 01 or 02 for the landing page is `impact: high` for a
+  public product that depends on sign-ups.
+
+## Beyond the checklist
+
+The checklist is the floor. Use your own knowledge of web and systems
+performance to look further: redirect chains before the first byte, a cookie
+banner or A/B test script that delays the LCP, a hydration cost that dwarfs
+the HTML, client-side data waterfalls, oversized JSON payloads, missing
+pagination, N+1 queries behind a slow endpoint, cold starts on serverless
+routes, a service worker that slows first loads, a huge DOM, layout thrashing
+in long lists, desktop and mobile apps with slow cold launch. Report each as
+an extra Finding with ID `performance-x1`, `performance-x2`, and so on, with
+the same evidence rules.
+
+## Open Questions
+
+Typical facts only the owner has:
+
+- Is there a CrUX API or PageSpeed Insights key, or access to the Search
+  Console Core Web Vitals report? Where is it stored?
+- Which routes matter most to users and revenue, and how can an agent reach
+  the ones behind login?
+- Where do real-user performance numbers and API latency dashboards live, and
+  what targets were set?
+- Which regions and devices do most users come from?
+- Which third-party scripts are contractually or commercially required?
+
+## Fix Context
+
+Ask a question only when a Check it names failed. Ask open-ended:
+
+- Walk me through how a page reaches the user today: framework, rendering
+  mode, build, hosting, CDN, and who can change each. (01 to 05, 08, 12)
+- What do you already know about the slow parts, what has been tried, and
+  what happened to the numbers after? (01 to 05, 17, 18)
+- How are images, fonts, and other static assets produced and served, and
+  who owns the design that decides them? (07, 09 to 11)
+- Who added each third-party script, what does it pay for, and who must sign
+  off before one is removed, delayed, or replaced? (13)
+- How do headers and caching get set (framework, proxy, CDN rules), and what
+  must never be cached? (06, 07, 14)
+- What does CI look like, how long may it take, and how would the team want
+  to hear that a change made things slower? (15, 16)
+- How is the API deployed and observed, which endpoints carry the most
+  traffic, and what latency do clients or contracts expect? (17)
+- How is the CLI or package built and published, which dependencies are
+  load-bearing, and what would break for users if the entry point changed?
+  (18 to 20)
+- Which moments in the app do users complain about waiting for, and how does
+  the UI handle a slow or failed save today? (21)
+
+&lt;!-- fragment:audit_finding_format --&gt;
+## Return format
+
+Return one JSON object and nothing after it. The `product-audit` orchestrator
+merges it into `audit.json`; when you run on your own, you read it back to the
+owner. Words follow `product-audit/GLOSSARY.md`.
+
+```json
+{
+  &quot;category&quot;: &quot;seo&quot;,
+  &quot;skill&quot;: &quot;product-audit-seo&quot;,
+  &quot;summary&quot;: &quot;Two sentences: the state of this Category for this product.&quot;,
+  &quot;findings&quot;: [
+    {
+      &quot;id&quot;: &quot;seo-03&quot;,
+      &quot;check&quot;: &quot;robots.txt does not block pages that should rank&quot;,
+      &quot;status&quot;: &quot;fail&quot;,
+      &quot;evidence&quot;: [
+        { &quot;kind&quot;: &quot;url&quot;, &quot;ref&quot;: &quot;https://example.org/robots.txt&quot;, &quot;excerpt&quot;: &quot;Disallow: /&quot; }
+      ],
+      &quot;impact&quot;: &quot;high&quot;,
+      &quot;effort&quot;: &quot;S&quot;,
+      &quot;blocks&quot;: [&quot;seo-07&quot;],
+      &quot;fix&quot;: &quot;Allow crawling of public pages; keep /admin disallowed.&quot;
+    }
+  ],
+  &quot;openQuestions&quot;: [
+    {
+      &quot;id&quot;: &quot;seo-q1&quot;,
+      &quot;checks&quot;: [&quot;seo-07&quot;],
+      &quot;question&quot;: &quot;Is the domain verified in Google Search Console, and which pages does it report as not indexed?&quot;,
+      &quot;why&quot;: &quot;Coverage data is only in Search Console.&quot;
+    }
+  ],
+  &quot;fixContextQuestions&quot;: [
+    {
+      &quot;id&quot;: &quot;seo-fc1&quot;,
+      &quot;checks&quot;: [&quot;seo-03&quot;],
+      &quot;question&quot;: &quot;Walk me through how a change to robots.txt reaches production today, and who can approve it.&quot;
+    }
+  ],
+  &quot;followUps&quot;: [&quot;What another pass could settle with the answers above.&quot;]
+}
+```
+
+- `status` is `pass`, `fail`, `na`, or `unknown`. Every Check in your
+  checklist appears once. `na` names the Product Profile fact that rules the
+  Check out. `unknown` has an Open Question that would settle it.
+- `evidence` is required for `pass`, `fail`, and `na`. `kind` is `file`
+  (path and line), `url`, `command` (what you ran), or `owner` (an answer from
+  the grill). `excerpt` is the part that settles the Check, not a summary.
+- `impact` is `high`, `medium`, or `low` for this product and its Goals.
+  `effort` is `S` (under an hour), `M` (a day), or `L` (more). Set both only
+  on `fail` and `unknown`.
+- `blocks` lists Check ids that cannot pass until this one does.
+- `fix` is one sentence of what to change. Do not change anything: the audit
+  reads, it never writes to the product.
+- `openQuestions` ask for facts only the owner has: accounts, dashboards,
+  intent, people. Never ask for what a file, a URL, or a CLI can tell you.
+- `fixContextQuestions` are open-ended. Ask how things work, who owns them,
+  what has been tried, and what is off limits, so an agent can fix every
+  failed Check without coming back. Ask one only when a related Check failed.
+- Never put a secret in any field. Record that a credential exists and where
+  it lives, never its value.
+&lt;!-- /fragment:audit_finding_format --&gt;
+
+## On its own
+
+Without the orchestrator:
+
+1. Build a short Product Profile from the repository and the public URLs:
+   type, hosted or distributed, stage, audience, key routes. Ask the owner for
+   what is missing.
+2. Ask the Goals: what speed means for the product in the next one to three
+   months, hard dates, and what is out of scope.
+3. Run every Check and look beyond the checklist. Read only; change nothing.
+4. Grill the Open Questions and then the Fix Context with the `grilling`
+   skill (see `product-audit` for how to load it) until no Finding is
+   `unknown` or the owner accepts it as unknown.
+5. Print the Findings in the Return format, then one Fix Prompt built from
+   `product-audit/fix-prompt-template.md`, items in priority order: field
+   Core Web Vitals fails on the landing and key routes first, then the cause
+   each one points to (LCP discovery, render-blocking, third parties, bytes),
+   then headers and protocols, then the CI budget that keeps the fix.
+</code></pre>
+
+      <h2 id="related">Also in Product</h2>
+      <ul class="related-list">
+        <li><a href="/skills/product-audit/"><code>product-audit</code></a><span>Use when auditing what a product still lacks before or after launch.</span></li>
+        <li><a href="/skills/product-audit-seo/"><code>product-audit-seo</code></a><span>Use when auditing a product&#x27;s search engine readiness.</span></li>
+        <li><a href="/skills/product-audit-agent-readiness/"><code>product-audit-agent-readiness</code></a><span>Use when auditing how well AI agents and LLM answer engines can discover, read, and use a product.</span></li>
+        <li><a href="/skills/product-audit-positioning/"><code>product-audit-positioning</code></a><span>Use when auditing whether a product&#x27;s public face says clearly what it is, who it is for, and why it beats the alternatives.</span></li>
+        <li><a href="/skills/product-audit-onboarding-docs/"><code>product-audit-onboarding-docs</code></a><span>Use when auditing whether a new user can get from zero to first success and find answers afterwards.</span></li>
+        <li><a href="/skills/product-audit-community/"><code>product-audit-community</code></a><span>Use when auditing the people around a product and how they are welcomed and managed.</span></li>
+        <li><a href="/skills/product-audit-launch-distribution/"><code>product-audit-launch-distribution</code></a><span>Use when auditing how people hear about a product and keep hearing about it.</span></li>
+        <li><a href="/skills/product-audit-analytics-feedback/"><code>product-audit-analytics-feedback</code></a><span>Use when auditing whether a product&#x27;s owner knows what users do and what they think.</span></li>
+        <li><a href="/skills/product-audit-trust-legal/"><code>product-audit-trust-legal</code></a><span>Use when auditing whether users and companies can trust and legally use a product.</span></li>
+        <li><a href="/skills/product-audit-release-reliability/"><code>product-audit-release-reliability</code></a><span>Use when auditing whether a product can ship safely and stay up.</span></li>
+        <li><a href="/skills/product-audit-supply-chain-security/"><code>product-audit-supply-chain-security</code></a><span>Use when auditing the integrity of what a product depends on and what it ships.</span></li>
+        <li><a href="/skills/product-audit-accessibility/"><code>product-audit-accessibility</code></a><span>Use when auditing whether people with disabilities can use a product&#x27;s landing page, docs, app, and CLI.</span></li>
+        <li><a href="/skills/product-audit-conversion-activation/"><code>product-audit-conversion-activation</code></a><span>Use when auditing what happens after someone decides to try a product, until first value.</span></li>
+      </ul>
+    </article>
+  </main>
+
+  <div class="page">
+    <footer class="site-footer">
+      <span>SlopKit Skills</span>
+      <nav class="footer-links" aria-label="Related links">
+        <a href="https://slopkit.dev/">Hub</a>
+        <a href="https://clown.slopkit.dev/">Clown</a>
+        <a href="https://roast.slopkit.dev/">Roast</a>
+        <a href="https://hurl.slopkit.dev/">Hurl</a>
+        <a href="https://agency.slopkit.dev/">Agency</a>
+        <a href="https://rig.slopkit.dev/">Rig</a>
+        <a href="https://gitlab.techtailors.net/slopkit/skills" rel="noopener noreferrer" target="_blank">GitLab</a>
+      </nav>
+    </footer>
+  </div>
+  <script src="https://analytics.slopkit.dev/sdk.js"></script>
+  <script>slopkit.init("sk_6740c26539eaf391f80516df050c67942dfa337077a076b1");</script>
+</body>
+</html>

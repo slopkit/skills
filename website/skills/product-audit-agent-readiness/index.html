@@ -3,11 +3,11 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Use when auditing how well AI agents and LLM answer engines can discover, read, and use a product — llms.txt and llms-full.txt, Markdown versions of docs, AGENTS.md, robots.txt rules for GPTBot, ClaudeBot and other AI crawlers, CDN bot blocking, MCP servers and the MCP registry, OpenAPI specs, agent-friendly CLIs and errors, agent skills, Context7, and being cited in AI answers. Part of product-audit; also runs on its own.">
+  <meta name="description" content="Use when auditing how well AI agents and LLM answer engines can discover, read, and use a product — llms.txt and llms-full.txt, Markdown versions of docs, AGENTS.md, robots.txt rules for GPTBot, ClaudeBot and other AI crawlers, CDN bot blocking, MCP servers and the MCP registry, OpenAPI specs, agent-friendly CLIs and errors, agent skills, Context7, being cited in AI answers, API SDKs, versioning and deprecation, rate limit headers, an API changelog, and sandbox keys. Part of product-audit; also runs on its own.">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="SlopKit Skills">
   <meta property="og:title" content="product-audit-agent-readiness. SlopKit Skills">
-  <meta property="og:description" content="Use when auditing how well AI agents and LLM answer engines can discover, read, and use a product — llms.txt and llms-full.txt, Markdown versions of docs, AGENTS.md, robots.txt rules for GPTBot, ClaudeBot and other AI crawlers, CDN bot blocking, MCP servers and the MCP registry, OpenAPI specs, agent-friendly CLIs and errors, agent skills, Context7, and being cited in AI answers. Part of product-audit; also runs on its own.">
+  <meta property="og:description" content="Use when auditing how well AI agents and LLM answer engines can discover, read, and use a product — llms.txt and llms-full.txt, Markdown versions of docs, AGENTS.md, robots.txt rules for GPTBot, ClaudeBot and other AI crawlers, CDN bot blocking, MCP servers and the MCP registry, OpenAPI specs, agent-friendly CLIs and errors, agent skills, Context7, being cited in AI answers, API SDKs, versioning and deprecation, rate limit headers, an API changelog, and sandbox keys. Part of product-audit; also runs on its own.">
   <meta property="og:url" content="https://skills.slopkit.dev/skills/product-audit-agent-readiness/">
   <title>product-audit-agent-readiness. SlopKit Skills</title>
   <link rel="stylesheet" href="https://ui.slopkit.dev/slopkit-ui.css">
@@ -70,7 +70,7 @@
     <article class="docs-body">
       <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/skills/">Skills</a></li><li><a href="/skills/#product">Product</a></li><li><a href="/skills/product-audit/"><code>product-audit</code></a></li></ol></nav>
       <h1><code>product-audit-agent-readiness</code></h1>
-      <p class="prose-wide">Use when auditing how well AI agents and LLM answer engines can discover, read, and use a product — llms.txt and llms-full.txt, Markdown versions of docs, AGENTS.md, robots.txt rules for GPTBot, ClaudeBot and other AI crawlers, CDN bot blocking, MCP servers and the MCP registry, OpenAPI specs, agent-friendly CLIs and errors, agent skills, Context7, and being cited in AI answers. Part of product-audit; also runs on its own.</p>
+      <p class="prose-wide">Use when auditing how well AI agents and LLM answer engines can discover, read, and use a product — llms.txt and llms-full.txt, Markdown versions of docs, AGENTS.md, robots.txt rules for GPTBot, ClaudeBot and other AI crawlers, CDN bot blocking, MCP servers and the MCP registry, OpenAPI specs, agent-friendly CLIs and errors, agent skills, Context7, being cited in AI answers, API SDKs, versioning and deprecation, rate limit headers, an API changelog, and sandbox keys. Part of product-audit; also runs on its own.</p>
 
       <h2 id="synopsis">Synopsis</h2>
       <p>The agent applies this skill when the task matches its description. <code>disable-model-invocation</code> is unset.</p>
@@ -84,7 +84,7 @@
         </div>
         <div>
           <dt>description</dt>
-          <dd>Use when auditing how well AI agents and LLM answer engines can discover, read, and use a product — llms.txt and llms-full.txt, Markdown versions of docs, AGENTS.md, robots.txt rules for GPTBot, ClaudeBot and other AI crawlers, CDN bot blocking, MCP servers and the MCP registry, OpenAPI specs, agent-friendly CLIs and errors, agent skills, Context7, and being cited in AI answers. Part of product-audit; also runs on its own.</dd>
+          <dd>Use when auditing how well AI agents and LLM answer engines can discover, read, and use a product — llms.txt and llms-full.txt, Markdown versions of docs, AGENTS.md, robots.txt rules for GPTBot, ClaudeBot and other AI crawlers, CDN bot blocking, MCP servers and the MCP registry, OpenAPI specs, agent-friendly CLIs and errors, agent skills, Context7, being cited in AI answers, API SDKs, versioning and deprecation, rate limit headers, an API changelog, and sandbox keys. Part of product-audit; also runs on its own.</dd>
         </div>
         <div>
           <dt>disable-model-invocation</dt>
@@ -101,7 +101,7 @@
       <h2 id="full-contents">Full contents</h2>
       <pre class="skill-source"><code>---
 name: product-audit-agent-readiness
-description: Use when auditing how well AI agents and LLM answer engines can discover, read, and use a product — llms.txt and llms-full.txt, Markdown versions of docs, AGENTS.md, robots.txt rules for GPTBot, ClaudeBot and other AI crawlers, CDN bot blocking, MCP servers and the MCP registry, OpenAPI specs, agent-friendly CLIs and errors, agent skills, Context7, and being cited in AI answers. Part of product-audit; also runs on its own.
+description: Use when auditing how well AI agents and LLM answer engines can discover, read, and use a product — llms.txt and llms-full.txt, Markdown versions of docs, AGENTS.md, robots.txt rules for GPTBot, ClaudeBot and other AI crawlers, CDN bot blocking, MCP servers and the MCP registry, OpenAPI specs, agent-friendly CLIs and errors, agent skills, Context7, being cited in AI answers, API SDKs, versioning and deprecation, rate limit headers, an API changelog, and sandbox keys. Part of product-audit; also runs on its own.
 ---
 
 # Product audit: agent readiness
@@ -110,7 +110,9 @@ This Category checks whether AI agents and LLM-based answer engines can find
 the product, read its docs, and act on it: llms.txt, Markdown docs, AGENTS.md,
 a deliberate AI crawler policy, hosting that does not block agents by
 accident, MCP servers, machine-readable API and CLI surfaces, agent skills,
-docs indexes for agents, and pages that AI answers can cite. Classic search
+docs indexes for agents, and pages that AI answers can cite. It also covers
+the API surface agents and developers build on: official SDKs, versioning
+and deprecation, rate limits, an API changelog, and test keys. Classic search
 (robots.txt rules for Googlebot and Bingbot, sitemaps, Search Console,
 structured data) belongs to `seo`. README and getting-started quality belong
 to `onboarding-docs`. Words follow `product-audit/GLOSSARY.md`; sources are in
@@ -162,6 +164,11 @@ audience is developers or the product has an API, SDK, or CLI.
 | agent-readiness-21 | Libraries, SDKs, and frameworks are indexed in a docs index for agents such as Context7, at a current version | open source, developer | `curl -sS &#x27;https://context7.com/api/v1/search?query=&lt;name&gt;&#x27;` and find the product&#x27;s library id; look for `context7.json` in the repository |
 | agent-readiness-22 | The site has plain factual pages AI answers can quote: what the product is, who it is for, limits and pricing in text, comparisons with alternatives, and an FAQ | public | Read the landing, pricing, and docs index; facts that exist only in images, videos, or tabs that need JavaScript fail |
 | agent-readiness-23 | The owner knows how AI answer engines describe the product today and whether they cite its own pages | public | Owner question; the audit does not query answer engines |
+| agent-readiness-24 | Official SDKs exist for the languages most of the audience uses, are generated from or tested against the spec, and are released when the API changes | developer (has a public API) | Find the SDK page in the docs; `npm view &lt;sdk&gt; version time.modified`, `pip index versions &lt;sdk&gt;`, or the registry page for each; compare the last SDK release with the last spec change; look for generator config in the SDK repos |
+| agent-readiness-25 | The API has a stated versioning scheme and a deprecation policy with a minimum notice period, and deprecated endpoints say so in responses (`Deprecation`, `Sunset`, `Link: rel=&quot;deprecation&quot;`) | developer (has a public API) | Find the versioning and deprecation page; `curl -sSI` a deprecated endpoint or grep the server code for `Deprecation` and `Sunset`; a removal with no notice in the changelog fails |
+| agent-readiness-26 | Rate limits are documented per plan or endpoint, responses carry the current limit state in headers (`RateLimit` and `RateLimit-Policy`, or `X-RateLimit-*`), and a 429 carries `Retry-After` | developer (has a public API) | Read the limits page; `curl -sSI` a public endpoint and list the limit headers; read the limiter middleware for the 429 response |
+| agent-readiness-27 | A dated API changelog lists every change to the API surface, marks breaking ones, and links migration steps | developer (has a public API) | Find the API changelog or breaking-changes page; compare its newest entry with `git log -1 --format=%cs -- &lt;spec file&gt;`. The product changelog as a whole is `launch-distribution-16` |
+| agent-readiness-28 | Developers and agents can try the API without real data or payment: a sandbox or test mode with its own keys, key prefixes that tell test from live, and documented test fixtures | developer (has a public API); commercial especially | Find the testing page; check the key format in the auth code (for example `_test_` and `_live_` prefixes); ask the owner whether test keys are self-serve |
 
 AI crawler tokens to look for in robots.txt (agent-readiness-09 to 12):
 
@@ -188,7 +195,7 @@ Notes:
   well as in `seo`, with `impact: high`.
 - Internal products: 01 to 12, 21, 22, and 23 are usually `na` (cite the
   Profile type). 13, 14, and 16 to 20 still apply when internal teams use
-  agents.
+  agents, and 24 to 28 when other teams build on the API.
 
 ## Beyond the checklist
 
@@ -219,6 +226,8 @@ Typical facts only the owner has:
   product today? Which pages do they cite, and is anything wrong?
 - Which agents do the product&#x27;s own users run (coding agents, chat
   assistants), and what do they complain about?
+- Which languages do API users write in, what deprecation notice do contracts
+  promise, and what are the rate limits per plan?
 
 ## Fix Context
 
@@ -243,6 +252,9 @@ Ask a question only when a Check it names failed. Ask open-ended:
   who would maintain skills or prompts for them? (13, 20, 21)
 - What do the owner and their users believe AI answers get wrong about the
   product, and which pages should be the source of truth? (22, 23)
+- How do API changes get versioned, announced, and reflected in the SDKs
+  today, who owns each SDK, and what has broken integrators before? (24 to
+  28)
 
 &lt;!-- fragment:audit_finding_format --&gt;
 ## Return format
@@ -338,6 +350,10 @@ Never change the product during the audit.
         <li><a href="/skills/product-audit-analytics-feedback/"><code>product-audit-analytics-feedback</code></a><span>Use when auditing whether a product&#x27;s owner knows what users do and what they think.</span></li>
         <li><a href="/skills/product-audit-trust-legal/"><code>product-audit-trust-legal</code></a><span>Use when auditing whether users and companies can trust and legally use a product.</span></li>
         <li><a href="/skills/product-audit-release-reliability/"><code>product-audit-release-reliability</code></a><span>Use when auditing whether a product can ship safely and stay up.</span></li>
+        <li><a href="/skills/product-audit-supply-chain-security/"><code>product-audit-supply-chain-security</code></a><span>Use when auditing the integrity of what a product depends on and what it ships.</span></li>
+        <li><a href="/skills/product-audit-accessibility/"><code>product-audit-accessibility</code></a><span>Use when auditing whether people with disabilities can use a product&#x27;s landing page, docs, app, and CLI.</span></li>
+        <li><a href="/skills/product-audit-performance/"><code>product-audit-performance</code></a><span>Use when auditing how fast a product feels and stays.</span></li>
+        <li><a href="/skills/product-audit-conversion-activation/"><code>product-audit-conversion-activation</code></a><span>Use when auditing what happens after someone decides to try a product, until first value.</span></li>
       </ul>
     </article>
   </main>
