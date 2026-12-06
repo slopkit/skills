@@ -1,0 +1,2101 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="generator" content="product-audit report-template.html">
+<title>Product audit report</title>
+<style>
+:root {
+  --bg-canvas: #f4f6f5;
+  --bg-surface: #fbfcfb;
+  --bg-subtle: #e9eeeb;
+  --fg-primary: #14201b;
+  --fg-secondary: #3b4a43;
+  --fg-muted: #56645d;
+  --border-hairline: #d3dbd7;
+  --border-control: #6d7a73;
+  --accent: #1f4f8f;
+  --accent-fg: #fbfcfb;
+  --st-pass: #18755f;
+  --st-fail: #c4372b;
+  --st-unknown: #b8901a;
+  --st-na: #a3ada8;
+
+  --font-display: "Iowan Old Style", "Charter", "Bitstream Charter", "Sitka Text", Cambria, Georgia, serif;
+  --font-body: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", sans-serif;
+  --font-mono: ui-monospace, "SFMono-Regular", "Cascadia Mono", "JetBrains Mono", Menlo, Consolas, monospace;
+
+  --text-xs: 0.78rem;
+  --text-sm: 0.875rem;
+  --text-base: 1rem;
+  --text-lg: 1.2rem;
+  --text-xl: 1.6rem;
+  --text-display: clamp(2rem, 5vw, 2.75rem);
+
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 3rem;
+  --space-8: 4rem;
+
+  --radius-chip: 2px;
+  --radius-control: 4px;
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --dur: 140ms;
+  --gutter: clamp(1rem, 3vw, 2rem);
+  --ref-col: 5.5rem;
+  color-scheme: light;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg-canvas: #0e1412;
+    --bg-surface: #141b18;
+    --bg-subtle: #1b2420;
+    --fg-primary: #e3e9e6;
+    --fg-secondary: #b2beb8;
+    --fg-muted: #93a19a;
+    --border-hairline: #26312c;
+    --border-control: #6f7d76;
+    --accent: #8fb5ea;
+    --accent-fg: #0e1412;
+    --st-pass: #2a9a7c;
+    --st-fail: #e0564b;
+    --st-unknown: #c99b22;
+    --st-na: #4f5b55;
+    color-scheme: dark;
+  }
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; scroll-padding-top: var(--space-5); }
+
+body {
+  margin: 0;
+  background: var(--bg-canvas);
+  color: var(--fg-primary);
+  font-family: var(--font-body);
+  font-size: var(--text-base);
+  line-height: 1.55;
+  font-variant-numeric: tabular-nums lining-nums;
+}
+
+::selection { background: var(--accent); color: var(--accent-fg); }
+
+h1, h2, h3, h4 { margin: 0; font-weight: 600; text-wrap: balance; }
+h1, h2 { font-family: var(--font-display); letter-spacing: -0.02em; line-height: 1.1; }
+h1 { font-size: var(--text-display); }
+h2 { font-size: var(--text-xl); }
+h3 { font-size: var(--text-lg); line-height: 1.25; }
+h4 { font-size: var(--text-base); line-height: 1.35; }
+p { margin: 0; text-wrap: pretty; }
+ul, ol { margin: 0; padding: 0; }
+dl, dd { margin: 0; }
+
+a { color: var(--accent); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; overflow-wrap: anywhere; }
+a:hover { text-decoration-thickness: 2px; }
+
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: var(--radius-chip); }
+
+code, pre, .mono { font-family: var(--font-mono); font-size: var(--text-sm); }
+:not(pre) > code { padding: 0.05rem 0.3rem; background: var(--bg-subtle); border-radius: var(--radius-chip); overflow-wrap: anywhere; }
+
+.sr-only {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+}
+
+.skip {
+  position: absolute; left: var(--space-4); top: -4rem; z-index: 10;
+  background: var(--accent); color: var(--accent-fg); padding: var(--space-2) var(--space-4);
+  border-radius: var(--radius-control);
+}
+.skip:focus { top: var(--space-4); }
+
+.masthead {
+  max-width: 76rem; margin: 0 auto;
+  padding: var(--space-7) var(--gutter) 0;
+}
+.masthead .oneliner { margin-top: var(--space-3); max-width: 68ch; font-size: var(--text-lg); color: var(--fg-secondary); line-height: 1.45; }
+.masthead .runline { margin-top: var(--space-4); color: var(--fg-muted); font-size: var(--text-sm); }
+
+.facts {
+  display: grid; gap: var(--space-3) var(--space-6);
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+  margin-top: var(--space-6); padding: var(--space-5) 0 var(--space-6);
+  border-top: 1px solid var(--border-hairline); border-bottom: 1px solid var(--border-hairline);
+}
+.facts > div { min-width: 0; }
+.facts dt, .label {
+  font-size: var(--text-xs); letter-spacing: 0.06em; text-transform: uppercase;
+  color: var(--fg-muted); font-weight: 600;
+}
+.facts dd { margin-top: var(--space-1); color: var(--fg-primary); overflow-wrap: anywhere; }
+.facts dd ul { list-style: none; display: grid; gap: var(--space-1); }
+.facts .role { color: var(--fg-muted); font-size: var(--text-sm); margin-right: var(--space-2); }
+
+.shell {
+  max-width: 76rem; margin: 0 auto; padding: 0 var(--gutter) var(--space-8);
+  display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-6);
+}
+@media (min-width: 72rem) {
+  .shell { grid-template-columns: 12rem minmax(0, 1fr); }
+  .toc { position: sticky; top: var(--space-5); align-self: start; padding-top: var(--space-6); }
+}
+
+.toc ol { list-style: none; display: flex; flex-wrap: wrap; gap: 0 var(--space-4); }
+@media (min-width: 72rem) { .toc ol { display: grid; gap: 0; } }
+.toc a {
+  display: flex; align-items: center; min-height: 2.75rem; color: var(--fg-secondary);
+  text-decoration: none; font-size: var(--text-sm);
+}
+.toc a:hover { color: var(--fg-primary); text-decoration: underline; }
+.toc .count { margin-left: var(--space-2); color: var(--fg-muted); font-family: var(--font-mono); font-size: var(--text-xs); }
+.toc h2 { font-family: var(--font-body); font-size: var(--text-xs); letter-spacing: 0.06em; text-transform: uppercase; color: var(--fg-muted); }
+@media (max-width: 71.99rem) { .toc { padding-top: var(--space-4); border-bottom: 1px solid var(--border-hairline); padding-bottom: var(--space-2); } }
+
+main { min-width: 0; }
+main > section { padding-top: var(--space-7); }
+main > section + section { margin-top: var(--space-4); border-top: 1px solid var(--border-hairline); }
+.section-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: var(--space-2) var(--space-4); margin-bottom: var(--space-5); }
+.section-head .note { color: var(--fg-muted); font-size: var(--text-sm); }
+.prose { max-width: 68ch; color: var(--fg-secondary); }
+.prose + .prose { margin-top: var(--space-3); }
+.lead { font-size: var(--text-lg); color: var(--fg-primary); line-height: 1.45; max-width: 60ch; }
+
+.empty {
+  padding: var(--space-5); background: var(--bg-subtle); border-radius: var(--radius-control);
+  color: var(--fg-secondary); max-width: 68ch;
+}
+.empty strong { color: var(--fg-primary); }
+
+.sub { margin-top: var(--space-6); }
+.sub > h3 { margin-bottom: var(--space-3); }
+
+.dates { list-style: none; display: grid; gap: var(--space-2); }
+.dates li { display: grid; grid-template-columns: 7.5rem minmax(0, 1fr); gap: var(--space-3); }
+.plain-list { padding-left: 1.2rem; display: grid; gap: var(--space-1); color: var(--fg-secondary); max-width: 68ch; }
+
+.totals {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(7rem, 1fr));
+  border-top: 2px solid var(--fg-primary); border-bottom: 1px solid var(--border-hairline);
+}
+.totals > div { padding: var(--space-3) var(--space-4) var(--space-4) 0; }
+.totals dd { font-family: var(--font-mono); font-size: var(--text-xl); line-height: 1.2; margin-top: var(--space-1); }
+.totals .zero dd { color: var(--fg-muted); }
+.completeness { margin-top: var(--space-4); color: var(--fg-secondary); max-width: 68ch; }
+
+.legend { list-style: none; display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-5); margin: var(--space-6) 0 var(--space-3); font-size: var(--text-sm); color: var(--fg-secondary); }
+.legend li { display: inline-flex; align-items: center; gap: var(--space-2); }
+
+.swatch { display: inline-block; flex: none; width: 0.75rem; height: 0.75rem; border-radius: 2px; background: var(--st-na); }
+.swatch, .score span { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+[data-status="pass"] { --st: var(--st-pass); }
+[data-status="fail"] { --st: var(--st-fail); }
+[data-status="unknown"] { --st: var(--st-unknown); }
+[data-status="accepted-unknown"] { --st: var(--st-unknown); }
+[data-status="na"] { --st: var(--st-na); }
+.swatch[data-status], .score span[data-status] { background: var(--st); }
+.swatch[data-status="accepted-unknown"], .score span[data-status="accepted-unknown"] {
+  background: repeating-linear-gradient(45deg, var(--st-unknown) 0 2px, transparent 2px 4px);
+  box-shadow: inset 0 0 0 1px var(--st-unknown);
+}
+
+.table-scroll { overflow-x: auto; max-width: 100%; }
+table { border-collapse: collapse; width: 100%; font-size: var(--text-sm); }
+caption { text-align: start; font-weight: 600; padding-bottom: var(--space-3); font-size: var(--text-base); }
+th, td { padding: var(--space-2) var(--space-3); border-bottom: 1px solid var(--border-hairline); text-align: start; vertical-align: top; }
+thead th { font-size: var(--text-xs); letter-spacing: 0.04em; text-transform: uppercase; color: var(--fg-muted); border-bottom: 1px solid var(--fg-primary); white-space: nowrap; }
+td.num, th.num { text-align: end; font-family: var(--font-mono); }
+td.num.zero { color: var(--fg-muted); }
+tbody th { font-weight: 400; min-width: 9rem; }
+tfoot th, tfoot td { border-top: 1px solid var(--fg-primary); border-bottom: 0; font-weight: 600; }
+th:first-child, td:first-child { padding-left: 0; }
+th:last-child, td:last-child { padding-right: 0; }
+
+.cell-label { display: none; }
+@media (max-width: 40rem) {
+  .table-scroll table, .table-scroll tbody, .table-scroll tfoot, .table-scroll caption { display: block; }
+  .table-scroll thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  .table-scroll tr { display: flex; flex-wrap: wrap; gap: var(--space-1) var(--space-4); padding: var(--space-3) 0; border-bottom: 1px solid var(--border-hairline); }
+  .table-scroll tfoot tr { border-top: 1px solid var(--fg-primary); border-bottom: 0; }
+  .table-scroll th, .table-scroll td { border: 0; padding: 0; min-width: 0; }
+  .table-scroll tbody th, .table-scroll tfoot th { flex: 1 0 100%; }
+  .table-scroll td.zero:not(:last-child) { display: none; }
+  .table-scroll td.num { font-family: var(--font-body); }
+  .table-scroll .cell-label { display: inline; color: var(--fg-muted); font-weight: 400; }
+}
+.score { display: flex; gap: 2px; height: 8px; margin-top: var(--space-2); max-width: 14rem; }
+.score span { min-width: 4px; height: 100%; }
+.score span:first-child { border-top-left-radius: 4px; border-bottom-left-radius: 4px; }
+.score span:last-child { border-top-right-radius: 4px; border-bottom-right-radius: 4px; }
+.score.empty-score { background: var(--bg-subtle); border-radius: 4px; }
+
+.tools {
+  display: flex; flex-wrap: wrap; align-items: end; gap: var(--space-4) var(--space-5);
+  padding: var(--space-4) 0; border-top: 1px solid var(--border-hairline); border-bottom: 1px solid var(--border-hairline);
+}
+.tools fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
+.tools legend, .tools .field-label { display: block; margin-bottom: var(--space-2); padding: 0; }
+.chips { display: flex; flex-wrap: wrap; gap: var(--space-2); }
+.chip-input { position: relative; }
+.chip-input input { position: absolute; opacity: 0; inset: 0; margin: 0; width: 100%; height: 100%; cursor: pointer; }
+.chip-face {
+  display: inline-flex; align-items: center; gap: var(--space-2); min-height: 2.75rem; padding: 0 var(--space-3);
+  border: 1px solid var(--border-control); border-radius: var(--radius-control);
+  font-family: var(--font-mono); font-size: var(--text-sm); color: var(--fg-primary); background: var(--bg-surface);
+  transition: background-color var(--dur) var(--ease), color var(--dur) var(--ease), border-color var(--dur) var(--ease);
+}
+.chip-face .n { color: var(--fg-muted); }
+.chip-input input:checked + .chip-face { background: var(--accent); border-color: var(--accent); color: var(--accent-fg); }
+.chip-input input:checked + .chip-face .n { color: inherit; }
+.chip-input input:checked + .chip-face::before {
+  content: ""; width: 0.5rem; height: 0.25rem; border-left: 2px solid currentColor; border-bottom: 2px solid currentColor;
+  transform: translateY(-2px) rotate(-45deg);
+}
+.chip-input input:focus-visible + .chip-face { outline: 2px solid var(--accent); outline-offset: 2px; }
+.chip-input:hover input:not(:checked) + .chip-face { background: var(--bg-subtle); }
+
+select, button {
+  font: inherit; font-size: var(--text-sm); color: var(--fg-primary);
+  min-height: 2.75rem; border-radius: var(--radius-control);
+}
+select {
+  background: var(--bg-surface); border: 1px solid var(--border-control); padding: 0 var(--space-3);
+  max-width: 100%;
+}
+.btn {
+  display: inline-flex; align-items: center; gap: var(--space-2); padding: 0 var(--space-4);
+  background: var(--bg-surface); border: 1px solid var(--border-control); cursor: pointer;
+  transition: background-color var(--dur) var(--ease), border-color var(--dur) var(--ease);
+}
+.btn:hover { background: var(--bg-subtle); }
+.btn:active { transform: translateY(1px); }
+.btn[aria-pressed="true"] { background: var(--accent); color: var(--accent-fg); border-color: var(--accent); }
+.btn.quiet { border-color: transparent; background: transparent; color: var(--accent); text-decoration: underline; text-underline-offset: 3px; padding: 0 var(--space-2); }
+.btn.quiet:hover { background: var(--bg-subtle); }
+.segmented { display: inline-flex; }
+.segmented .btn { border-radius: 0; }
+.segmented .btn:first-child { border-radius: var(--radius-control) 0 0 var(--radius-control); }
+.segmented .btn:last-child { border-radius: 0 var(--radius-control) var(--radius-control) 0; margin-left: -1px; }
+
+.showing { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2) var(--space-4); margin: var(--space-4) 0 0; color: var(--fg-secondary); font-size: var(--text-sm); min-height: 2.75rem; }
+.showing .tools-right { margin-left: auto; display: flex; gap: var(--space-2); flex-wrap: wrap; }
+
+.ledger { list-style: none; }
+.group-head { margin-top: var(--space-6); padding-bottom: var(--space-2); border-bottom: 2px solid var(--fg-primary); display: flex; justify-content: space-between; align-items: baseline; gap: var(--space-3); }
+.group-head .note { color: var(--fg-muted); font-size: var(--text-sm); font-family: var(--font-mono); }
+
+.entry {
+  display: grid; grid-template-columns: var(--ref-col) minmax(0, 1fr); gap: var(--space-2) var(--space-4);
+  padding: var(--space-5) 0; border-bottom: 1px solid var(--border-hairline);
+}
+.ledger > li:first-child > .entry { border-top: 1px solid var(--border-hairline); }
+.entry:target, .entry.flash { background: var(--bg-subtle); box-shadow: 0 0 0 var(--space-3) var(--bg-subtle); }
+.ref { display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-2); font-family: var(--font-mono); font-size: var(--text-sm); }
+.ref .id { color: var(--fg-secondary); }
+.entry.wide-ref { grid-template-columns: minmax(0, 1fr); }
+.entry.wide-ref .ref { flex-direction: row; flex-wrap: wrap; align-items: center; gap: var(--space-2) var(--space-4); }
+.body { min-width: 0; display: grid; gap: var(--space-3); }
+.entry.is-closed h3, .entry.is-closed h4 { text-decoration: line-through; text-decoration-thickness: 1px; color: var(--fg-secondary); }
+
+.prio {
+  display: inline-flex; align-items: center; justify-content: center; min-width: 2.5rem; padding: 0.1rem var(--space-2);
+  font-family: var(--font-mono); font-size: var(--text-sm); font-weight: 600; border-radius: var(--radius-chip);
+  border: 1px solid var(--border-hairline); color: var(--fg-primary);
+}
+.prio[data-p="P0"] { background: var(--fg-primary); color: var(--bg-surface); border-color: var(--fg-primary); -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+.prio[data-p="P1"] { border: 2px solid var(--fg-primary); }
+.prio[data-p="P2"] { border-color: var(--border-control); }
+.prio[data-p="P3"] { color: var(--fg-muted); font-weight: 400; }
+
+.meta { display: flex; flex-wrap: wrap; gap: var(--space-1) var(--space-5); font-size: var(--text-sm); color: var(--fg-secondary); }
+.meta > div { display: flex; gap: var(--space-2); align-items: baseline; min-width: 0; }
+.meta dt { color: var(--fg-muted); }
+.meta dd { overflow-wrap: anywhere; }
+.badge { display: inline-flex; align-items: center; gap: var(--space-2); }
+.badge.strong { font-weight: 600; color: var(--fg-primary); }
+
+.fields { display: grid; gap: var(--space-3); max-width: 72ch; }
+.fields > div { display: grid; grid-template-columns: 7.5rem minmax(0, 1fr); gap: var(--space-3); }
+.fields dt { font-size: var(--text-sm); color: var(--fg-muted); padding-top: 0.1rem; }
+.fields dd { color: var(--fg-primary); overflow-wrap: anywhere; }
+.inline-list { display: inline; }
+.inline-list > * + *::before { content: ", "; color: var(--fg-muted); }
+.inline-list a { font-family: var(--font-mono); font-size: var(--text-sm); }
+
+.prompt { border: 1px solid var(--border-hairline); border-radius: var(--radius-control); background: var(--bg-surface); max-width: 80ch; }
+.prompt-bar { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); padding: var(--space-1); }
+.prompt-bar .lines { color: var(--fg-muted); font-size: var(--text-sm); font-family: var(--font-mono); margin-right: auto; padding: 0 var(--space-2); }
+.btn.disclose { border-color: transparent; background: transparent; font-weight: 600; }
+.btn.disclose:hover { background: var(--bg-subtle); }
+.btn.disclose::before {
+  content: ""; width: 0.45rem; height: 0.45rem; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor;
+  transform: rotate(-45deg); transition: transform var(--dur) var(--ease);
+}
+.btn.disclose[aria-expanded="true"]::before { transform: rotate(45deg); }
+[dir="rtl"] .btn.disclose::before { transform: rotate(135deg); }
+.prompt pre {
+  margin: 0; padding: var(--space-4); border-top: 1px solid var(--border-hairline);
+  white-space: pre-wrap; overflow-wrap: anywhere; line-height: 1.5; color: var(--fg-primary); background: var(--bg-canvas);
+  border-radius: 0 0 var(--radius-control) var(--radius-control);
+}
+
+.evidence { list-style: none; display: grid; gap: var(--space-3); }
+.evidence li { display: grid; gap: var(--space-1); }
+.evidence .kind { font-size: var(--text-xs); letter-spacing: 0.06em; text-transform: uppercase; color: var(--fg-muted); font-weight: 600; margin-right: var(--space-2); }
+.evidence .src { overflow-wrap: anywhere; font-family: var(--font-mono); font-size: var(--text-sm); }
+.excerpt {
+  margin: 0; padding: var(--space-2) var(--space-3); background: var(--bg-subtle); border-radius: var(--radius-control);
+  white-space: pre-wrap; overflow-wrap: anywhere; color: var(--fg-secondary);
+}
+
+.cat { margin-top: var(--space-6); }
+.cat-head { padding-bottom: var(--space-3); border-bottom: 2px solid var(--fg-primary); display: grid; gap: var(--space-2); }
+.cat-head .counts { font-family: var(--font-mono); font-size: var(--text-sm); color: var(--fg-muted); }
+.cat-head .skill { font-family: var(--font-mono); font-size: var(--text-sm); color: var(--fg-muted); }
+.cat-head p.summary { color: var(--fg-secondary); max-width: 68ch; }
+
+.qa { display: grid; gap: var(--space-4); max-width: 72ch; }
+.qa dt { font-weight: 600; }
+.qa dd { margin-top: var(--space-1); color: var(--fg-secondary); white-space: pre-wrap; }
+.missing { margin-top: var(--space-4); color: var(--fg-secondary); font-size: var(--text-sm); max-width: 68ch; }
+
+.files { list-style: none; display: grid; }
+.files li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--space-3); padding: var(--space-3) 0; border-bottom: 1px solid var(--border-hairline); align-items: baseline; }
+.files li:first-child { border-top: 1px solid var(--border-hairline); }
+.files a { font-family: var(--font-mono); font-size: var(--text-sm); }
+.files .what { color: var(--fg-secondary); font-size: var(--text-sm); }
+.files .n { color: var(--fg-muted); font-size: var(--text-sm); font-family: var(--font-mono); white-space: nowrap; }
+
+.error { margin: var(--space-7) auto; max-width: 68ch; padding: var(--space-5); border: 2px solid var(--st-fail); border-radius: var(--radius-control); background: var(--bg-surface); }
+.error h1 { font-size: var(--text-xl); margin-bottom: var(--space-3); }
+.error p + p { margin-top: var(--space-3); }
+
+.colophon { margin-top: var(--space-8); padding-top: var(--space-4); border-top: 1px solid var(--border-hairline); color: var(--fg-muted); font-size: var(--text-sm); }
+
+@media (max-width: 36rem) {
+  .entry { grid-template-columns: minmax(0, 1fr); }
+  .ref { flex-direction: row; align-items: center; }
+  .fields > div { grid-template-columns: minmax(0, 1fr); gap: var(--space-1); }
+  .dates li { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .showing .tools-right { margin-left: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important; scroll-behavior: auto !important; }
+}
+
+@media (forced-colors: active) {
+  .swatch, .score span { forced-color-adjust: none; border: 1px solid CanvasText; }
+}
+
+@page { size: A4; margin: 16mm 14mm; }
+
+@media print {
+  :root {
+    --bg-canvas: #ffffff;
+    --bg-surface: #ffffff;
+    --bg-subtle: #eef2f0;
+    --fg-primary: #14201b;
+    --fg-secondary: #3b4a43;
+    --fg-muted: #56645d;
+    --border-hairline: #c9d2cd;
+    --border-control: #6d7a73;
+    --accent: #1f4f8f;
+    --accent-fg: #ffffff;
+    --st-pass: #18755f;
+    --st-fail: #c4372b;
+    --st-unknown: #b8901a;
+    --st-na: #a3ada8;
+    color-scheme: light;
+  }
+  body { font-size: 10pt; }
+  .skip, .toc, .tools, .showing .tools-right, .prompt-bar .btn { display: none !important; }
+  .masthead { padding-top: 0; }
+  .shell { display: block; padding: 0; }
+  main > section { padding-top: 0; border-top: 0 !important; margin-top: 0 !important; break-before: page; }
+  #goals { break-before: auto; }
+  .body, .fields { display: block; }
+  .body > * + *, .fields > div + div { margin-top: var(--space-3); }
+  .prompt pre[hidden] { display: block !important; }
+  .prompt { break-inside: auto; }
+  .prompt pre { background: #ffffff; }
+  .entry, .cat .entry { break-inside: auto; }
+  .entry .ref, .entry h3, .entry h4, .entry .meta { break-after: avoid; }
+  h2, h3, .group-head, .cat-head { break-after: avoid; }
+  .fields > div, .evidence li, .files li, .qa > div { break-inside: avoid; }
+  .entry:target, .entry.flash { background: none; box-shadow: none; }
+  a { color: var(--fg-primary); }
+  .table-scroll { overflow: visible; }
+  .colophon { break-before: avoid; }
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the report</a>
+<header class="masthead" id="top"><h1 id="product-name">Product audit report</h1></header>
+<div class="shell">
+  <nav class="toc" aria-labelledby="toc-title">
+    <h2 id="toc-title">Contents</h2>
+    <ol id="toc-list"></ol>
+  </nav>
+  <main id="main" tabindex="-1"></main>
+</div>
+<div id="announcer" class="sr-only" aria-live="polite"></div>
+
+<script id="audit-data" type="application/json">
+{
+  "schemaVersion": 1,
+  "run": {
+    "date": "2026-12-06",
+    "mode": "multi-agent",
+    "previousRun": "docs/product-audit/2026-09-14",
+    "reverifiedPassing": false,
+    "auditor": "Claude Code, claude-opus-5-5"
+  },
+  "profile": {
+    "name": "tidewater",
+    "oneLiner": "A command-line tool that applies and rolls back SQLite schema migrations, with a dry-run diff before every change.",
+    "type": "open-source",
+    "stage": "pre-launch",
+    "audience": [
+      "developers"
+    ],
+    "hosted": false,
+    "distributed": true,
+    "repo": "https://github.com/tidewater-cli/tidewater",
+    "urls": {
+      "landing": "https://tidewater.dev",
+      "docs": "https://tidewater.dev/docs/",
+      "registry": "https://formulae.brew.sh/formula/tidewater",
+      "releases": "https://github.com/tidewater-cli/tidewater/releases",
+      "community": "https://github.com/tidewater-cli/tidewater/discussions"
+    },
+    "accounts": [
+      {
+        "service": "GitHub",
+        "handle": "tidewater-cli",
+        "note": "Organization; two maintainers with admin."
+      },
+      {
+        "service": "Mastodon",
+        "handle": "@tidewater@fosstodon.org",
+        "note": "Created in August, four posts so far."
+      },
+      {
+        "service": "Google Search Console",
+        "note": "Domain property for tidewater.dev, verified by DNS TXT record."
+      }
+    ]
+  },
+  "goals": {
+    "primary": "Ship 1.0 and get the first 200 GitHub stars from people who actually run migrations with it.",
+    "horizon": "Next 3 months",
+    "dates": [
+      {
+        "date": "2027-01-20",
+        "what": "Tag 1.0.0 and publish the Homebrew formula update"
+      },
+      {
+        "date": "2027-01-27",
+        "what": "Show HN post and a write-up on the maintainer's blog"
+      }
+    ],
+    "outOfScope": [
+      "A hosted dashboard or any paid tier",
+      "Usage telemetry of any kind, opt-in included",
+      "Windows installers before 1.1"
+    ]
+  },
+  "categories": [
+    {
+      "id": "seo",
+      "title": "SEO",
+      "skill": "product-audit-seo",
+      "summary": "The docs site tells every crawler to stay away: robots.txt still carries the staging Disallow rule. Pages have titles but no Open Graph or canonical tags.",
+      "findings": [
+        {
+          "id": "seo-01",
+          "check": "robots.txt allows crawling of public pages",
+          "status": "fail",
+          "evidence": [
+            {
+              "kind": "url",
+              "ref": "https://tidewater.dev/robots.txt",
+              "excerpt": "User-agent: *\nDisallow: /"
+            },
+            {
+              "kind": "file",
+              "ref": "docs/public/robots.txt:1-2",
+              "excerpt": "User-agent: *\nDisallow: /"
+            }
+          ],
+          "impact": "high",
+          "effort": "S",
+          "blocks": [
+            "agent-readiness-02"
+          ],
+          "fix": "Replace the file with an allow-all robots.txt that points at the sitemap, and stop the staging build from copying its own robots.txt into the production output.",
+          "previousStatus": "pass"
+        },
+        {
+          "id": "seo-02",
+          "check": "A sitemap exists and lists every public page",
+          "status": "pass",
+          "evidence": [
+            {
+              "kind": "url",
+              "ref": "https://tidewater.dev/sitemap.xml",
+              "excerpt": "\u003curlset> with 31 \u003curl> entries"
+            }
+          ],
+          "previousStatus": "pass"
+        },
+        {
+          "id": "seo-03",
+          "check": "Pages carry Open Graph and Twitter card meta tags",
+          "status": "fail",
+          "evidence": [
+            {
+              "kind": "command",
+              "ref": "curl -sSL https://tidewater.dev/docs/ | grep -c 'og:'",
+              "excerpt": "0"
+            }
+          ],
+          "impact": "medium",
+          "effort": "M",
+          "fix": "Add og:title, og:description, og:image and twitter:card to the docs layout; generate one 1200x630 image per section.",
+          "previousStatus": "fail"
+        },
+        {
+          "id": "seo-04",
+          "check": "Every page declares a canonical URL",
+          "status": "fail",
+          "evidence": [
+            {
+              "kind": "file",
+              "ref": "docs/layouts/base.html",
+              "excerpt": "no \u003clink rel=\"canonical\"> in \u003chead>"
+            }
+          ],
+          "impact": "low",
+          "effort": "S",
+          "fix": "Emit \u003clink rel=\"canonical\"> from the base layout using the page's own URL with a trailing slash.",
+          "previousStatus": "fail"
+        },
+        {
+          "id": "seo-05",
+          "check": "The domain is verified in Google Search Console",
+          "status": "pass",
+          "evidence": [
+            {
+              "kind": "owner",
+              "ref": "Grill, round 1",
+              "excerpt": "Domain property verified in March with a TXT record."
+            }
+          ],
+          "previousStatus": "unknown"
+        }
+      ],
+      "fixContext": [
+        {
+          "id": "seo-fc-1",
+          "question": "How does the docs site get built and deployed today?",
+          "answer": "VitePress, built by the docs.yml GitHub Actions workflow and pushed to Cloudflare Pages. Staging and production share the same public/ folder, which is how the staging robots.txt leaked."
+        },
+        {
+          "id": "seo-fc-2",
+          "question": "Who can change the docs layout, and is anything off limits?",
+          "answer": "Either maintainer. Keep the current theme; no new npm dependencies for meta tags."
+        }
+      ]
+    },
+    {
+      "id": "agent-readiness",
+      "title": "Agent readiness",
+      "skill": "product-audit-agent-readiness",
+      "summary": "The repository has an AGENTS.md, but the docs site offers nothing machine-readable, and the crawler block from seo-01 hides it from AI crawlers as well.",
+      "findings": [
+        {
+          "id": "agent-readiness-01",
+          "check": "The repository has an AGENTS.md or equivalent",
+          "status": "pass",
+          "evidence": [
+            {
+              "kind": "file",
+              "ref": "AGENTS.md",
+              "excerpt": "Run `make test` before every commit."
+            }
+          ],
+          "previousStatus": "new"
+        },
+        {
+          "id": "agent-readiness-02",
+          "check": "The docs publish /llms.txt and Markdown versions of each page",
+          "status": "fail",
+          "evidence": [
+            {
+              "kind": "command",
+              "ref": "curl -sS -o /dev/null -w '%{http_code}' https://tidewater.dev/llms.txt",
+              "excerpt": "404"
+            }
+          ],
+          "impact": "medium",
+          "effort": "M",
+          "fix": "Generate llms.txt and a .md twin for each docs page at build time.",
+          "previousStatus": "new"
+        },
+        {
+          "id": "agent-readiness-03",
+          "check": "An MCP server or documented API exists",
+          "status": "na",
+          "evidence": [
+            {
+              "kind": "owner",
+              "ref": "Grill, round 2",
+              "excerpt": "It is a local CLI; there is no service to expose."
+            }
+          ],
+          "previousStatus": "new"
+        }
+      ],
+      "fixContext": [
+        {
+          "id": "agent-readiness-fc-1",
+          "question": "How should agents be pointed at the docs, and is anything off limits?",
+          "answer": "Generate the files in the existing docs build. No new hosting, no third-party docs platform."
+        }
+      ]
+    },
+    {
+      "id": "positioning",
+      "title": "Positioning",
+      "skill": "product-audit-positioning",
+      "summary": "The landing page says what tidewater is only below the fold. Proof of real-world use is an Accepted Unknown: the owner does not know who runs it in production.",
+      "findings": [
+        {
+          "id": "positioning-01",
+          "check": "The first screen says what the product does and for whom",
+          "status": "fail",
+          "evidence": [
+            {
+              "kind": "url",
+              "ref": "https://tidewater.dev",
+              "excerpt": "\u003ch1>Migrations, at the speed of thought\u003c/h1>"
+            }
+          ],
+          "impact": "medium",
+          "effort": "S",
+          "fix": "Rewrite the hero around the dry-run diff: what it does to a SQLite file, in one sentence, with the install command beside it.",
+          "previousStatus": "fail"
+        },
+        {
+          "id": "positioning-02",
+          "check": "The page shows proof: named users, adoption numbers, or case studies",
+          "status": "accepted-unknown",
+          "evidence": [
+            {
+              "kind": "owner",
+              "ref": "Grill, round 3",
+              "excerpt": "I think a couple of companies use it but I can't name them yet."
+            }
+          ],
+          "impact": "medium",
+          "effort": "M",
+          "fix": "Ask in GitHub Discussions who runs tidewater in production; add a 'Used by' line only with written permission.",
+          "previousStatus": "unknown"
+        },
+        {
+          "id": "positioning-03",
+          "check": "Pricing page exists for commercial products",
+          "status": "na",
+          "evidence": [
+            {
+              "kind": "owner",
+              "ref": "Product Profile",
+              "excerpt": "Open source, no paid tier planned."
+            }
+          ],
+          "previousStatus": "na"
+        }
+      ],
+      "fixContext": [
+        {
+          "id": "positioning-fc-1",
+          "question": "What do you want a developer to understand in the first five seconds on tidewater.dev?",
+          "answer": "That it migrates SQLite and always shows the diff first. The 'speed of thought' line was a placeholder from the first commit."
+        },
+        {
+          "id": "positioning-fc-2",
+          "question": "Who may publish posts or claims in the project's name?",
+          "answer": "Only Mira, or an agent with her explicit yes on the exact text."
+        }
+      ]
+    },
+    {
+      "id": "onboarding-docs",
+      "title": "Onboarding and docs",
+      "skill": "product-audit-onboarding-docs",
+      "summary": "The README installs the tool, then jumps to the full command reference. There is no path from install to a first applied migration.",
+      "findings": [
+        {
+          "id": "onboarding-docs-01",
+          "check": "The README states what the project is, how to install it, and a first example",
+          "status": "pass",
+          "evidence": [
+            {
+              "kind": "file",
+              "ref": "README.md:1-24"
+            }
+          ],
+          "previousStatus": "pass"
+        },
+        {
+          "id": "onboarding-docs-02",
+          "check": "A getting-started guide reaches first success in under ten minutes",
+          "status": "fail",
+          "evidence": [
+            {
+              "kind": "url",
+              "ref": "https://tidewater.dev/docs/",
+              "excerpt": "The docs index links only to 'Commands' and 'Configuration'."
+            },
+            {
+              "kind": "command",
+              "ref": "Timed walkthrough from a clean container",
+              "excerpt": "Reached a first applied migration after 23 minutes; the --dry-run flag is not mentioned until the reference page."
+            }
+          ],
+          "impact": "high",
+          "effort": "M",
+          "fix": "Write docs/getting-started.md: install, create a database, write one migration, dry-run it, apply it, roll it back.",
+          "previousStatus": "fail"
+        },
+        {
+          "id": "onboarding-docs-x1",
+          "check": "Error messages point to the docs page that explains them",
+          "status": "fail",
+          "evidence": [
+            {
+              "kind": "file",
+              "ref": "internal/apply/errors.go:41",
+              "excerpt": "return fmt.Errorf(\"checksum mismatch in %s\", name)"
+            }
+          ],
+          "impact": "low",
+          "effort": "M",
+          "fix": "Give each user-facing error a stable code and print a docs link with it.",
+          "previousStatus": "new"
+        }
+      ],
+      "fixContext": [
+        {
+          "id": "onboarding-docs-fc-1",
+          "question": "What do new users get stuck on, from issues and Discussions?",
+          "answer": "Where migrations live on disk and what the checksum error means. Three issues this year were both."
+        },
+        {
+          "id": "onboarding-docs-fc-2",
+          "question": "How are docs checked before they merge?",
+          "answer": "`npm run docs:build` in CI. There is no link checker yet; do not add one in this round."
+        }
+      ]
+    },
+    {
+      "id": "community",
+      "title": "Community",
+      "skill": "product-audit-community",
+      "summary": "Contribution basics are in place and Discussions get an answer within two days.",
+      "findings": [
+        {
+          "id": "community-01",
+          "check": "CONTRIBUTING.md explains setup, tests, and the review process",
+          "status": "pass",
+          "evidence": [
+            {
+              "kind": "file",
+              "ref": "CONTRIBUTING.md"
+            }
+          ],
+          "previousStatus": "pass"
+        },
+        {
+          "id": "community-02",
+          "check": "A code of conduct is published and names a contact",
+          "status": "pass",
+          "evidence": [
+            {
+              "kind": "file",
+              "ref": "CODE_OF_CONDUCT.md:58",
+              "excerpt": "report to conduct@tidewater.dev"
+            }
+          ],
+          "previousStatus": "fail"
+        },
+        {
+          "id": "community-03",
+          "check": "Issue and pull request templates exist",
+          "status": "pass",
+          "evidence": [
+            {
+              "kind": "file",
+              "ref": ".github/ISSUE_TEMPLATE/bug.yml"
+            },
+            {
+              "kind": "file",
+              "ref": ".github/pull_request_template.md"
+            }
+          ],
+          "previousStatus": "pass"
+        }
+      ]
+    },
+    {
+      "id": "launch-distribution",
+      "title": "Launch and distribution",
+      "skill": "product-audit-launch-distribution",
+      "summary": "Releases ship with auto-generated notes only. There is no changelog file to link from the Show HN post.",
+      "findings": [
+        {
+          "id": "launch-distribution-01",
+          "check": "A human-readable changelog exists and is current",
+          "status": "fail",
+          "evidence": [
+            {
+              "kind": "command",
+              "ref": "ls CHANGELOG* docs/changelog*",
+              "excerpt": "No such file or directory"
+            }
+          ],
+          "impact": "high",
+          "effort": "S",
+          "fix": "Start CHANGELOG.md in Keep a Changelog format, backfilled from the 0.x tags.",
+          "previousStatus": "fail"
+        },
+        {
+          "id": "launch-distribution-02",
+          "check": "The product is listed in the directories its audience uses",
+          "status": "fail",
+          "evidence": [
+            {
+              "kind": "url",
+              "ref": "https://github.com/topics/sqlite-migrations",
+              "excerpt": "tidewater is not tagged with this topic."
+            }
+          ],
+          "impact": "low",
+          "effort": "S",
+          "fix": "Add GitHub topics and submit to awesome-sqlite after 1.0.",
+          "previousStatus": "fail"
+        }
+      ],
+      "fixContext": [
+        {
+          "id": "launch-distribution-fc-1",
+          "question": "How do releases get announced today?",
+          "answer": "A GitHub release and sometimes a Mastodon post. The Show HN post on 27 January will be the first real launch."
+        }
+      ]
+    },
+    {
+      "id": "analytics-feedback",
+      "title": "Analytics and feedback",
+      "skill": "product-audit-analytics-feedback",
+      "summary": "Not applicable: the owner ruled out telemetry, and feedback runs through GitHub Discussions, which the community Category covers.",
+      "findings": [
+        {
+          "id": "analytics-feedback-01",
+          "check": "Product analytics track activation",
+          "status": "na",
+          "evidence": [
+            {
+              "kind": "owner",
+              "ref": "Goals, out of scope",
+              "excerpt": "Usage telemetry of any kind, opt-in included."
+            }
+          ],
+          "previousStatus": "na"
+        },
+        {
+          "id": "analytics-feedback-02",
+          "check": "Users can report crashes without opening an issue",
+          "status": "na",
+          "evidence": [
+            {
+              "kind": "owner",
+              "ref": "Grill, round 2",
+              "excerpt": "Crashes go to GitHub issues; that is the channel."
+            }
+          ],
+          "previousStatus": "na"
+        }
+      ]
+    },
+    {
+      "id": "trust-legal",
+      "title": "Trust and legal",
+      "skill": "product-audit-trust-legal",
+      "summary": "The README says MIT, but the repository has no LICENSE file, so the code is not licensed in practice. There is also no private way to report a vulnerability.",
+      "findings": [
+        {
+          "id": "trust-legal-01",
+          "check": "Open source code has a LICENSE file at the root",
+          "status": "fail",
+          "evidence": [
+            {
+              "kind": "file",
+              "ref": "README.md:96",
+              "excerpt": "Released under the MIT license."
+            },
+            {
+              "kind": "command",
+              "ref": "ls LICENSE* COPYING*",
+              "excerpt": "No such file or directory"
+            }
+          ],
+          "impact": "high",
+          "effort": "S",
+          "fix": "Add the MIT license text as LICENSE with the copyright holders the owner named.",
+          "previousStatus": "fail"
+        },
+        {
+          "id": "trust-legal-02",
+          "check": "SECURITY.md or security.txt gives a private reporting channel",
+          "status": "fail",
+          "evidence": [
+            {
+              "kind": "url",
+              "ref": "https://tidewater.dev/.well-known/security.txt",
+              "excerpt": "404"
+            }
+          ],
+          "impact": "medium",
+          "effort": "S",
+          "fix": "Add SECURITY.md pointing at GitHub private vulnerability reporting, and enable it in the repository settings.",
+          "previousStatus": "new"
+        },
+        {
+          "id": "trust-legal-03",
+          "check": "A privacy policy exists when the product collects personal data",
+          "status": "na",
+          "evidence": [
+            {
+              "kind": "owner",
+              "ref": "Grill, round 2",
+              "excerpt": "The CLI sends nothing anywhere; the docs site has no analytics."
+            }
+          ],
+          "previousStatus": "na"
+        }
+      ],
+      "fixContext": [
+        {
+          "id": "trust-legal-fc-1",
+          "question": "Who holds the copyright, and has anyone contributed under different terms?",
+          "answer": "Copyright 2024-2026 Mira Okonkwo and the tidewater contributors. All 14 outside contributors signed off under DCO; nobody asked for other terms."
+        },
+        {
+          "id": "trust-legal-fc-2",
+          "question": "Who should receive vulnerability reports, and how fast can they respond?",
+          "answer": "Both maintainers. GitHub private reporting is fine; we can promise a first reply within five working days."
+        }
+      ]
+    },
+    {
+      "id": "release-reliability",
+      "title": "Release reliability",
+      "skill": "product-audit-release-reliability",
+      "summary": "CI runs tests on every push. Release binaries are unsigned and ship without checksums, which Homebrew and careful users both expect.",
+      "findings": [
+        {
+          "id": "release-reliability-01",
+          "check": "CI runs the test suite on every push and pull request",
+          "status": "pass",
+          "evidence": [
+            {
+              "kind": "file",
+              "ref": ".github/workflows/test.yml",
+              "excerpt": "on: [push, pull_request]"
+            }
+          ],
+          "previousStatus": "pass"
+        },
+        {
+          "id": "release-reliability-02",
+          "check": "Releases publish checksums and signatures for every artifact",
+          "status": "fail",
+          "evidence": [
+            {
+              "kind": "url",
+              "ref": "https://github.com/tidewater-cli/tidewater/releases/tag/v0.9.2",
+              "excerpt": "6 assets: tidewater_0.9.2_{darwin,linux}_{amd64,arm64}.tar.gz, source code (zip, tar.gz). No checksums file."
+            }
+          ],
+          "impact": "high",
+          "effort": "M",
+          "fix": "Add checksums and keyless cosign signatures to the GoReleaser config.",
+          "previousStatus": "fail"
+        },
+        {
+          "id": "release-reliability-03",
+          "check": "Versions follow a documented scheme",
+          "status": "pass",
+          "evidence": [
+            {
+              "kind": "file",
+              "ref": "CONTRIBUTING.md:77",
+              "excerpt": "We use semantic versioning."
+            }
+          ],
+          "previousStatus": "pass"
+        }
+      ],
+      "fixContext": [
+        {
+          "id": "release-reliability-fc-1",
+          "question": "How is a release cut today, step by step?",
+          "answer": "Mira tags vX.Y.Z on main; the release.yml workflow runs GoReleaser and uploads the archives. The Homebrew formula is bumped by hand afterwards."
+        },
+        {
+          "id": "release-reliability-fc-2",
+          "question": "What signing setup exists, and what is off limits?",
+          "answer": "None yet. Keyless signing through GitHub OIDC is fine. No long-lived private keys in repository secrets."
+        }
+      ]
+    }
+  ],
+  "openQuestions": [
+    {
+      "id": "oq-01",
+      "category": "seo",
+      "checks": [
+        "seo-05"
+      ],
+      "question": "Is tidewater.dev verified in Google Search Console, and who has access?",
+      "why": "Without it nobody will see that the docs dropped out of the index.",
+      "answer": "Yes, as a domain property since March. Mira is the owner; the second maintainer has full access.",
+      "status": "answered"
+    },
+    {
+      "id": "oq-02",
+      "category": "positioning",
+      "checks": [
+        "positioning-02"
+      ],
+      "question": "Which companies or projects run tidewater in production, and may we name them?",
+      "why": "Proof of real use is the strongest argument on a pre-launch landing page.",
+      "answer": "Not known. The owner chose to leave this open and ask the community after 1.0.",
+      "status": "accepted-unknown"
+    },
+    {
+      "id": "oq-03",
+      "category": "release-reliability",
+      "checks": [
+        "release-reliability-02"
+      ],
+      "question": "Does anything downstream (Homebrew, Nix, distro packages) depend on the current asset names?",
+      "why": "Adding a checksums file is safe; renaming archives would break the formula.",
+      "answer": "Only the Homebrew formula, which reads the archive names. Keep them unchanged.",
+      "status": "answered"
+    },
+    {
+      "id": "oq-04",
+      "category": "analytics-feedback",
+      "question": "Is any usage data collected, even from the docs site?",
+      "answer": "No. That is a deliberate choice and stays out of scope.",
+      "status": "answered"
+    }
+  ],
+  "plan": [
+    {
+      "id": "A-01",
+      "priority": "P0",
+      "category": "trust-legal",
+      "title": "Add the MIT LICENSE file the README already promises",
+      "effort": "S",
+      "findingIds": [
+        "trust-legal-01"
+      ],
+      "why": "Without a LICENSE file nobody has permission to use, copy, or package the code, whatever the README says. Distributions and companies will refuse it.",
+      "acceptance": "`test -f LICENSE && head -1 LICENSE` prints `MIT License`, and GitHub shows MIT in the repository sidebar.",
+      "prompt": "Add a LICENSE file to the root of https://github.com/tidewater-cli/tidewater.\n\nGoal: the code is licensed under MIT, as README.md:96 already states.\n\nWhere: a new file LICENSE at the repository root. Do not change README.md.\n\nConstraints:\n- Use the standard MIT text from https://spdx.org/licenses/MIT.html.\n- Copyright line: \"Copyright (c) 2024-2026 Mira Okonkwo and the tidewater contributors\".\n- All outside contributions are DCO signed-off; no relicensing question is open.\n- One commit, message \"Add MIT LICENSE file\", on a branch, as a pull request.\n\nDone when: `test -f LICENSE && head -1 LICENSE` prints \"MIT License\" and the pull request is open.",
+      "status": "open",
+      "previousStatus": "still-open"
+    },
+    {
+      "id": "A-02",
+      "priority": "P0",
+      "category": "seo",
+      "title": "Stop the staging robots.txt from blocking the production docs",
+      "effort": "S",
+      "findingIds": [
+        "seo-01"
+      ],
+      "why": "tidewater.dev/robots.txt says `Disallow: /`, so search engines and AI crawlers are dropping the docs from their index right before launch. This passed in September.",
+      "acceptance": "`curl -sS https://tidewater.dev/robots.txt` returns `Allow: /` and a Sitemap line, and the staging build keeps its own Disallow file.",
+      "prompt": "Fix robots.txt for the tidewater docs site.\n\nGoal: production allows all crawlers; staging still blocks them.\n\nWhere: docs/public/robots.txt and .github/workflows/docs.yml in https://github.com/tidewater-cli/tidewater. The site is VitePress, deployed to Cloudflare Pages by docs.yml. Staging and production share docs/public/, which is how the staging file leaked.\n\nChange:\n1. Make docs/public/robots.txt:\n   User-agent: *\n   Allow: /\n   Sitemap: https://tidewater.dev/sitemap.xml\n2. In docs.yml, for the staging deploy only, overwrite dist/robots.txt with a Disallow: / file after the build.\n\nConstraints: keep the current VitePress theme; add no npm dependencies.\n\nDone when: after merge and deploy, `curl -sS https://tidewater.dev/robots.txt` shows `Allow: /` and the Sitemap line, and the staging URL still shows `Disallow: /`.",
+      "status": "open",
+      "previousStatus": "regressed"
+    },
+    {
+      "id": "A-03",
+      "priority": "P1",
+      "category": "launch-distribution",
+      "title": "Start CHANGELOG.md, backfilled from the 0.x tags",
+      "effort": "S",
+      "findingIds": [
+        "launch-distribution-01"
+      ],
+      "why": "The Show HN post on 2027-01-27 needs one page that says what changed on the way to 1.0. Generated release notes list commit titles only.",
+      "acceptance": "CHANGELOG.md exists in Keep a Changelog format with a section for every tag from v0.1.0 to v0.9.2 and an Unreleased section.",
+      "prompt": "Create CHANGELOG.md for https://github.com/tidewater-cli/tidewater.\n\nGoal: a human-readable history from v0.1.0 to now, ready to link from the 1.0 announcement.\n\nWhere: CHANGELOG.md at the repository root.\n\nChange: use the Keep a Changelog 1.1.0 format. Read `git tag --sort=v:refname` and the commits between tags; group them into Added, Changed, Fixed, Removed. Write for users of the CLI, not for contributors: skip CI and refactor commits. Add an empty Unreleased section on top.\n\nDone when: every tag from v0.1.0 to v0.9.2 has a section with its date, and `grep -c '^## \\[' CHANGELOG.md` equals the tag count plus one.",
+      "status": "open",
+      "previousStatus": "still-open"
+    },
+    {
+      "id": "A-04",
+      "priority": "P1",
+      "category": "onboarding-docs",
+      "title": "Write a getting-started guide from install to first rollback",
+      "effort": "M",
+      "findingIds": [
+        "onboarding-docs-02"
+      ],
+      "why": "A timed walkthrough took 23 minutes to apply a first migration, and the dry-run diff, the main reason to pick tidewater, appears only in the reference.",
+      "acceptance": "docs/getting-started.md exists, is the first link on the docs index, and a fresh container reaches an applied and rolled-back migration by following it in under ten minutes.",
+      "prompt": "Write the getting-started guide for tidewater.\n\nGoal: a new user goes from nothing to an applied and rolled-back SQLite migration in under ten minutes.\n\nWhere: docs/getting-started.md in https://github.com/tidewater-cli/tidewater, linked first from docs/index.md and the VitePress sidebar.\n\nSteps the guide covers, each with the exact command and its output:\n1. Install with Homebrew and with `go install`.\n2. `tidewater init` in an empty folder.\n3. Write one migration that creates a table.\n4. `tidewater apply --dry-run` and how to read the diff.\n5. `tidewater apply`.\n6. `tidewater rollback`.\n\nConstraints: run every command yourself in a clean container and paste real output. Keep the current docs theme.\n\nDone when: the page builds with `npm run docs:build`, it is first in the sidebar, and you record a timed run from a clean container under ten minutes.",
+      "status": "open",
+      "previousStatus": "still-open"
+    },
+    {
+      "id": "A-05",
+      "priority": "P1",
+      "category": "release-reliability",
+      "title": "Publish checksums and keyless signatures with every release",
+      "effort": "M",
+      "findingIds": [
+        "release-reliability-02"
+      ],
+      "why": "Release archives have no checksums or signatures. Package maintainers and security-minded users check these before installing a tool that rewrites their database.",
+      "acceptance": "A release candidate tag produces checksums.txt plus a cosign signature and certificate, and `cosign verify-blob` succeeds against it.",
+      "dependsOn": [
+        "A-01"
+      ],
+      "prompt": "Add checksums and signatures to tidewater releases.\n\nGoal: every release publishes checksums.txt and a keyless cosign signature for it.\n\nWhere: .goreleaser.yaml and .github/workflows/release.yml in https://github.com/tidewater-cli/tidewater.\n\nConstraints from the owner:\n- Keyless signing through GitHub OIDC only. No long-lived private keys in repository secrets.\n- Do not rename the archives; the Homebrew formula reads the current names.\n- The LICENSE file from A-01 must be in the archives, so wait for it.\n\nChange: enable the `checksum` section, add a `signs` entry for cosign with `--yes` keyless, give the workflow `id-token: write`, and include LICENSE in `archives.files`.\n\nDone when: pushing tag v0.9.3-rc.1 to a fork produces checksums.txt, checksums.txt.sig and checksums.txt.pem, and `cosign verify-blob --certificate checksums.txt.pem --signature checksums.txt.sig checksums.txt` with the workflow identity succeeds.",
+      "status": "open",
+      "previousStatus": "still-open"
+    },
+    {
+      "id": "A-06",
+      "priority": "P1",
+      "category": "agent-readiness",
+      "title": "Publish llms.txt and a Markdown twin of every docs page",
+      "effort": "M",
+      "findingIds": [
+        "agent-readiness-02"
+      ],
+      "why": "Developers increasingly ask an agent how to use a CLI. Plain Markdown docs make tidewater's answers accurate; today agents get rendered HTML or nothing.",
+      "acceptance": "https://tidewater.dev/llms.txt returns 200 and lists every docs page, and each page URL with .md appended returns its Markdown source.",
+      "dependsOn": [
+        "A-02"
+      ],
+      "prompt": "Make the tidewater docs readable by agents.\n\nGoal: /llms.txt indexes the docs, and every page has a Markdown version at the same path plus .md.\n\nWhere: the VitePress build in docs/ of https://github.com/tidewater-cli/tidewater.\n\nWaits for: A-02 (robots.txt). Crawlers cannot reach these files until it is merged.\n\nChange: after `vitepress build`, run a small Node script (no new npm dependencies) that copies each docs/**/*.md to dist/ with front matter stripped and writes dist/llms.txt in the llmstxt.org format: the project name, the one-line summary, then a list of links grouped by sidebar section.\n\nDone when: on the preview deploy, `curl -sS \u003cpreview>/llms.txt` lists every page and `curl -sS \u003cpreview>/docs/getting-started.md` returns Markdown.",
+      "status": "open",
+      "previousStatus": "new"
+    },
+    {
+      "id": "A-07",
+      "priority": "P2",
+      "category": "trust-legal",
+      "title": "Add SECURITY.md and turn on private vulnerability reporting",
+      "effort": "S",
+      "findingIds": [
+        "trust-legal-02"
+      ],
+      "why": "A tool that edits databases will get security reports. Today the only channel is a public issue.",
+      "acceptance": "SECURITY.md exists, GitHub shows the Security policy tab, and 'Report a vulnerability' is enabled.",
+      "prompt": "Add a security policy to https://github.com/tidewater-cli/tidewater.\n\nGoal: researchers can report a vulnerability privately and know when to expect a reply.\n\nWhere: SECURITY.md at the repository root, and the repository's Security settings.\n\nChange: SECURITY.md lists the supported versions (latest minor only), says to use GitHub private vulnerability reporting, and promises a first reply within five working days. Enable private vulnerability reporting with `gh api -X PUT repos/tidewater-cli/tidewater/private-vulnerability-reporting`. Ask the owner before running it if you lack admin rights.\n\nDone when: `gh api repos/tidewater-cli/tidewater/private-vulnerability-reporting` returns `{\"enabled\":true}` and the Security tab shows the policy.",
+      "status": "open",
+      "previousStatus": "new"
+    },
+    {
+      "id": "A-08",
+      "priority": "P2",
+      "category": "positioning",
+      "title": "Verify who runs tidewater in production before claiming users",
+      "effort": "S",
+      "findingIds": [
+        "positioning-02"
+      ],
+      "why": "Accepted Unknown: the owner believes some companies use it but cannot name them. A 'Used by' line needs written permission from each.",
+      "acceptance": "A pinned Discussions post asks production users to reply, and the owner has a list of names with permission, or a decision to skip the section.",
+      "prompt": "Find out who uses tidewater in production.\n\nGoal: a list of users who agreed to be named, or a clear 'nobody yet'.\n\nWhere: GitHub Discussions of https://github.com/tidewater-cli/tidewater, category Announcements.\n\nChange: draft a short post asking teams that run tidewater against real databases to reply with their name and whether it may appear on tidewater.dev. Show the draft to the owner; publish it only after they approve, since it speaks in their name.\n\nDone when: the owner approved the post and it is pinned, with its URL in your report. Do not edit the landing page in this item.",
+      "status": "open",
+      "previousStatus": "new"
+    },
+    {
+      "id": "A-09",
+      "priority": "P2",
+      "category": "seo",
+      "title": "Add Open Graph, Twitter card and canonical tags to the docs layout",
+      "effort": "M",
+      "findingIds": [
+        "seo-03",
+        "seo-04"
+      ],
+      "why": "Links to the docs shared on Mastodon, Hacker News and chat show a bare URL. Missing canonicals let trailing-slash duplicates compete.",
+      "acceptance": "Every built page has og:title, og:description, og:image, twitter:card and one canonical link, checked by a script over dist/.",
+      "dependsOn": [
+        "A-02"
+      ],
+      "prompt": "Add social and canonical meta tags to the tidewater docs.\n\nWhere: docs/.vitepress/config.ts (transformHead) and docs/public/og/ in https://github.com/tidewater-cli/tidewater.\n\nChange:\n- For each page emit og:title, og:description (from front matter, falling back to the first paragraph), og:image, twitter:card=summary_large_image, and \u003clink rel=\"canonical\"> with the trailing-slash URL.\n- Add one 1200x630 PNG per top-level section in docs/public/og/.\n\nConstraints: keep the theme; no new npm dependencies.\n\nDone when: a script over dist/**/*.html finds exactly one canonical and all five meta tags on every page, and you paste its output.",
+      "status": "open",
+      "previousStatus": "still-open"
+    },
+    {
+      "id": "A-10",
+      "priority": "P3",
+      "category": "positioning",
+      "title": "Rewrite the landing hero around the dry-run diff",
+      "effort": "S",
+      "findingIds": [
+        "positioning-01"
+      ],
+      "why": "'Migrations, at the speed of thought' does not say SQLite, CLI, or rollback. The differentiator is the dry-run diff, and it appears only halfway down the page.",
+      "acceptance": "The first screen at 1280x800 names SQLite, shows the install command, and shows a real `tidewater apply --dry-run` diff.",
+      "prompt": "Rewrite the hero of https://tidewater.dev.\n\nGoal: within the first screen a developer learns that tidewater applies and rolls back SQLite migrations and shows a diff before every change.\n\nWhere: docs/index.md (VitePress home layout) in https://github.com/tidewater-cli/tidewater.\n\nChange: headline in plain words naming SQLite migrations; one supporting sentence about the dry-run diff and rollback; the `brew install tidewater` command; a code block with real `tidewater apply --dry-run` output captured from the getting-started example. Keep the theme. Do not add user logos or adoption numbers.\n\nDone when: a screenshot at 1280x800 shows all three on the first screen, attached to the pull request.",
+      "status": "open",
+      "previousStatus": "still-open"
+    },
+    {
+      "id": "A-11",
+      "priority": "P3",
+      "category": "launch-distribution",
+      "title": "Tag the repository with GitHub topics and list it on awesome-sqlite",
+      "effort": "S",
+      "findingIds": [
+        "launch-distribution-02"
+      ],
+      "why": "People browsing sqlite and migration topics on GitHub never see tidewater.",
+      "acceptance": "The repository has the topics sqlite, migrations, cli, golang, and an awesome-sqlite pull request is open.",
+      "dependsOn": [
+        "A-03"
+      ],
+      "prompt": "Make tidewater findable where SQLite developers browse.\n\nChange:\n1. `gh repo edit tidewater-cli/tidewater --add-topic sqlite,migrations,sqlite-migrations,cli,golang`.\n2. After 1.0.0 is tagged, open a pull request on the awesome-sqlite list adding tidewater under tools, with the one-line description from README.md and a link to CHANGELOG.md (from A-03).\n\nConstraints: the pull request is public and in the owner's name; show the owner the text first.\n\nDone when: `gh repo view tidewater-cli/tidewater --json repositoryTopics` lists the topics, and the awesome-sqlite pull request URL is in your report.",
+      "status": "open",
+      "previousStatus": "still-open"
+    }
+  ],
+  "fixPrompts": [
+    {
+      "category": "trust-legal",
+      "file": "prompt-trust-legal-fixes.md"
+    },
+    {
+      "category": "seo",
+      "file": "prompt-seo-fixes.md"
+    },
+    {
+      "category": "launch-distribution",
+      "file": "prompt-launch-distribution-fixes.md"
+    },
+    {
+      "category": "onboarding-docs",
+      "file": "prompt-onboarding-docs-fixes.md"
+    },
+    {
+      "category": "release-reliability",
+      "file": "prompt-release-reliability-fixes.md"
+    },
+    {
+      "category": "agent-readiness",
+      "file": "prompt-agent-readiness-fixes.md"
+    },
+    {
+      "category": "positioning",
+      "file": "prompt-positioning-fixes.md"
+    }
+  ],
+  "metaPrompt": {
+    "file": "prompt-meta.md",
+    "context": [
+      {
+        "question": "Where is the code hosted, and how does a change land?",
+        "answer": "GitHub. One branch and one pull request per item; squash merge after CI is green."
+      },
+      {
+        "question": "Who reviews, and what needs your approval first?",
+        "answer": "Mira reviews everything. Anything public in our name (posts, directory submissions) and any repository setting change needs a yes from her first."
+      },
+      {
+        "question": "How much may run in parallel?",
+        "answer": "Three pull requests open at a time, at most."
+      },
+      {
+        "question": "Which CLIs and MCP servers can act?",
+        "answer": "gh is authenticated with repo scope. No DNS, Cloudflare or Search Console access for agents."
+      }
+    ]
+  }
+}
+</script>
+
+<script>
+"use strict";
+(function () {
+  var PRIORITIES = ["P0", "P1", "P2", "P3"];
+  var STATUSES = ["pass", "fail", "unknown", "accepted-unknown", "na"];
+  var STATUS_LABEL = {
+    pass: "Pass", fail: "Fail", unknown: "Unknown",
+    "accepted-unknown": "Accepted unknown", na: "N/A", "new": "New"
+  };
+  var STATUS_ORDER = { fail: 0, unknown: 1, "accepted-unknown": 2, pass: 3, na: 4 };
+  var PLAN_STATUS_LABEL = { open: "Open", "in-progress": "In progress", done: "Done", dropped: "Dropped" };
+  var PREVIOUS_LABEL = { "new": "New", "still-open": "Still open", regressed: "Regressed" };
+  var QUESTION_STATUS = {
+    open: { label: "Open", swatch: "unknown" },
+    answered: { label: "Answered", swatch: "pass" },
+    "accepted-unknown": { label: "Accepted unknown", swatch: "accepted-unknown" }
+  };
+  var TYPE_LABEL = { "open-source": "Open source", commercial: "Commercial", internal: "Internal", hybrid: "Hybrid", other: "Other" };
+  var STAGE_LABEL = { idea: "Idea", "pre-launch": "Pre-launch", launched: "Launched", mature: "Mature" };
+  var AUDIENCE_LABEL = { developers: "Developers", "end-users": "End users", businesses: "Businesses", internal: "Internal teams" };
+  var EFFORT_LABEL = { S: "S, small", M: "M, medium", L: "L, large" };
+
+  var main = document.getElementById("main");
+  var masthead = document.getElementById("top");
+  var tocList = document.getElementById("toc-list");
+  var announcer = document.getElementById("announcer");
+
+  function h(tag, props) {
+    var node = document.createElement(tag);
+    if (props) {
+      Object.keys(props).forEach(function (key) {
+        var value = props[key];
+        if (value === undefined || value === null || value === false) return;
+        if (key === "text") node.textContent = String(value);
+        else if (key === "class") node.className = value;
+        else if (key.slice(0, 2) === "on") node.addEventListener(key.slice(2), value);
+        else node.setAttribute(key, value === true ? "" : String(value));
+      });
+    }
+    for (var i = 2; i < arguments.length; i++) append(node, arguments[i]);
+    return node;
+  }
+
+  function append(node, child) {
+    if (child === undefined || child === null || child === false) return;
+    if (Array.isArray(child)) { child.forEach(function (c) { append(node, c); }); return; }
+    node.appendChild(typeof child === "object" ? child : document.createTextNode(String(child)));
+  }
+
+  function list(value) { return Array.isArray(value) ? value : []; }
+
+  function httpUrl(value) {
+    if (typeof value !== "string") return null;
+    var trimmed = value.trim();
+    return /^https?:\/\/[^\s]+$/i.test(trimmed) ? trimmed : null;
+  }
+
+  function relativeFile(value) {
+    if (typeof value !== "string" || !value) return null;
+    if (/^[a-z][a-z0-9+.-]*:/i.test(value) || value.indexOf("//") === 0 || value.charAt(0) === "/") return null;
+    return value;
+  }
+
+  function displayUrl(url) { return String(url).replace(/^https?:\/\//i, "").replace(/\/$/, ""); }
+
+  function rich(text) {
+    if (text === undefined || text === null || text === "") return null;
+    return String(text).split(/(`[^`\n]+`)/).map(function (part) {
+      return /^`[^`\n]+`$/.test(part) ? h("code", { text: part.slice(1, -1) }) : part;
+    });
+  }
+
+  function link(text, href, className) {
+    return href ? h("a", { href: href, "class": className }, text) : h("span", { "class": className }, text);
+  }
+
+  function pluralize(n, one, many) { return n + " " + (n === 1 ? one : many); }
+
+  function announce(message) {
+    announcer.textContent = "";
+    window.setTimeout(function () { announcer.textContent = message; }, 30);
+  }
+
+  function readData() {
+    var block = document.getElementById("audit-data");
+    var raw = block ? block.textContent.trim() : "";
+    if (!raw) throw new Error("The audit-data block is empty.");
+    return JSON.parse(raw);
+  }
+
+  function showError(error) {
+    masthead.hidden = true;
+    document.querySelector(".toc").hidden = true;
+    main.replaceChildren(h("div", { "class": "error", role: "alert" },
+      h("h1", { text: "This report has no readable audit data" }),
+      h("p", { text: "The page renders from the JSON inside the script element with id \"audit-data\", and that JSON could not be read: " + error.message }),
+      h("p", { text: "Copy audit.json from the Run folder into that element, escaping every \"<\" as \"\\u003c\", then reload the page." })
+    ));
+    document.title = "Product audit report: data missing";
+  }
+
+  var data;
+  try { data = readData(); } catch (error) { showError(error); return; }
+
+  var run = data.run || {};
+  var profile = data.profile || {};
+  var goals = data.goals || {};
+  var categories = list(data.categories);
+  var questions = list(data.openQuestions);
+  var plan = list(data.plan);
+  var fixPrompts = list(data.fixPrompts);
+  var productName = profile.name || "Unnamed product";
+
+  var categoryById = {};
+  categories.forEach(function (c) { categoryById[c.id] = c; });
+  function categoryTitle(id) { return categoryById[id] ? (categoryById[id].title || id) : id; }
+
+  var findingById = {};
+  var planByFinding = {};
+  categories.forEach(function (c) { list(c.findings).forEach(function (f) { findingById[f.id] = f; }); });
+  plan.forEach(function (item) {
+    list(item.findingIds).forEach(function (fid) { (planByFinding[fid] = planByFinding[fid] || []).push(item.id); });
+  });
+  var planById = {};
+  plan.forEach(function (item) { planById[item.id] = item; });
+
+  function findingHref(id) { return findingById[id] ? "#f-" + id : null; }
+  function itemHref(id) { return planById[id] ? "#item-" + id : null; }
+
+  function orderPlan(items) {
+    var rank = {};
+    PRIORITIES.forEach(function (p, i) { rank[p] = i; });
+    var byPriority = {};
+    items.forEach(function (item) { (byPriority[item.priority] = byPriority[item.priority] || []).push(item); });
+    var ordered = [];
+    Object.keys(byPriority).sort(function (a, b) {
+      return (a in rank ? rank[a] : 99) - (b in rank ? rank[b] : 99);
+    }).forEach(function (p) {
+      var group = byPriority[p];
+      var inGroup = {};
+      group.forEach(function (item) { inGroup[item.id] = item; });
+      var state = {};
+      function visit(item) {
+        if (state[item.id]) return;
+        state[item.id] = "visiting";
+        list(item.dependsOn).forEach(function (dep) { if (inGroup[dep] && !state[dep]) visit(inGroup[dep]); });
+        state[item.id] = "done";
+        ordered.push(item);
+      }
+      group.forEach(visit);
+    });
+    return ordered;
+  }
+
+  var orderedPlan = orderPlan(plan);
+
+  function statusBadge(status, labels) {
+    var label = (labels || STATUS_LABEL)[status] || status || "Not recorded";
+    return h("span", { "class": "badge" }, h("span", { "class": "swatch", "data-status": status, "aria-hidden": "true" }), label);
+  }
+
+  function countStatuses(findings) {
+    var counts = { pass: 0, fail: 0, unknown: 0, "accepted-unknown": 0, na: 0 };
+    findings.forEach(function (f) { if (f.status in counts) counts[f.status]++; });
+    return counts;
+  }
+
+  function scoreBar(counts, labelPrefix) {
+    var total = STATUSES.reduce(function (sum, s) { return sum + counts[s]; }, 0);
+    var description = labelPrefix + ": " + (total ? STATUSES.filter(function (s) { return counts[s]; })
+      .map(function (s) { return counts[s] + " " + STATUS_LABEL[s].toLowerCase(); }).join(", ") : "no Findings");
+    var bar = h("div", { "class": "score" + (total ? "" : " empty-score"), role: "img", "aria-label": description, title: description });
+    STATUSES.forEach(function (s) {
+      if (!counts[s]) return;
+      var seg = h("span", { "data-status": s });
+      seg.style.flexGrow = String(counts[s]);
+      bar.appendChild(seg);
+    });
+    return bar;
+  }
+
+  function fieldRow(term, value) {
+    if (value === undefined || value === null || value === "" || (Array.isArray(value) && !value.length)) return null;
+    return h("div", null, h("dt", { text: term }), h("dd", null, value));
+  }
+
+  function idLinks(ids, hrefFor) {
+    return h("span", { "class": "inline-list" }, ids.map(function (id) {
+      return link(id, hrefFor(id), "mono");
+    }));
+  }
+
+  function section(id, title, note) {
+    var headingId = id + "-title";
+    var head = h("div", { "class": "section-head" }, h("h2", { id: headingId, text: title }), note ? h("p", { "class": "note", text: note }) : null);
+    var el = h("section", { id: id, "aria-labelledby": headingId }, head);
+    tocList.appendChild(h("li", null, h("a", { href: "#" + id }, title)));
+    return el;
+  }
+
+  function renderMasthead() {
+    document.title = productName + " product audit, " + (run.date || "undated");
+    var urls = profile.urls && typeof profile.urls === "object" ? Object.keys(profile.urls) : [];
+    var delivery = profile.hosted && profile.distributed ? "Hosted and distributed"
+      : profile.hosted ? "Hosted" : profile.distributed ? "Distributed (users install it)"
+      : (profile.hosted === false && profile.distributed === false) ? "Neither hosted nor distributed" : null;
+
+    var previous;
+    if (run.previousRun) {
+      previous = "Read " + run.previousRun + "." + (run.reverifiedPassing === true ? " Passing Checks were verified again."
+        : run.reverifiedPassing === false ? " Passing Checks were carried over, not verified again." : "");
+    } else {
+      previous = "None read. Every Finding stands on this Run alone.";
+    }
+
+    var heading = document.getElementById("product-name");
+    heading.textContent = productName;
+    masthead.replaceChildren(
+      heading,
+      profile.oneLiner ? h("p", { "class": "oneliner", text: profile.oneLiner }) : null,
+      h("p", { "class": "runline" }, "Product audit, ", h("time", { datetime: run.date || null, "class": "mono", text: run.date || "undated" }),
+        ", ", run.mode === "single-agent" ? "single-agent Run" : run.mode === "multi-agent" ? "multi-agent Run" : "Run",
+        run.auditor ? ", by " + run.auditor : ""),
+      h("dl", { "class": "facts" },
+        fieldRow("Type", TYPE_LABEL[profile.type] || profile.type),
+        fieldRow("Delivery", delivery),
+        fieldRow("Stage", STAGE_LABEL[profile.stage] || profile.stage),
+        fieldRow("Audience", list(profile.audience).map(function (a) { return AUDIENCE_LABEL[a] || a; }).join(", ")),
+        fieldRow("Repository", profile.repo ? link(httpUrl(profile.repo) ? displayUrl(profile.repo) : profile.repo, httpUrl(profile.repo)) : null),
+        fieldRow("Public URLs", urls.length ? h("ul", null, urls.map(function (role) {
+          var url = profile.urls[role];
+          return h("li", null, h("span", { "class": "role", text: role }), link(httpUrl(url) ? displayUrl(url) : url, httpUrl(url)));
+        })) : null),
+        fieldRow("Accounts", list(profile.accounts).length ? h("ul", null, list(profile.accounts).map(function (a) {
+          return h("li", null, a.service, a.handle ? h("span", { "class": "mono" }, " " + a.handle) : null,
+            a.note ? h("span", { "class": "role" }, " " + a.note) : null);
+        })) : null),
+        fieldRow("Previous Run", previous)
+      )
+    );
+  }
+
+  function renderGoals() {
+    var el = section("goals", "Goals", goals.horizon || null);
+    if (!goals.primary && !list(goals.dates).length && !list(goals.outOfScope).length) {
+      el.appendChild(h("p", { "class": "empty" }, h("strong", { text: "No Goals recorded. " }),
+        "Priorities in this plan were set without them. Ask the owner what they want in the next one to three months and re-rank."));
+      return el;
+    }
+    if (goals.primary) el.appendChild(h("p", { "class": "lead" }, rich(goals.primary)));
+    if (list(goals.dates).length) {
+      el.appendChild(h("div", { "class": "sub" }, h("h3", { text: "Hard dates" }),
+        h("ul", { "class": "dates" }, goals.dates.map(function (d) {
+          return h("li", null, h("span", { "class": "mono", text: d.date }), h("span", { text: d.what }));
+        }))));
+    }
+    if (list(goals.outOfScope).length) {
+      el.appendChild(h("div", { "class": "sub" }, h("h3", { text: "Out of scope" }),
+        h("ul", { "class": "plain-list" }, goals.outOfScope.map(function (s) { return h("li", { text: s }); }))));
+    }
+    return el;
+  }
+
+  function renderSummary() {
+    var el = section("summary", "Summary");
+    var perPriority = {};
+    PRIORITIES.forEach(function (p) { perPriority[p] = 0; });
+    plan.forEach(function (item) { if (item.priority in perPriority) perPriority[item.priority]++; });
+    var closed = plan.filter(function (i) { return i.status === "done" || i.status === "dropped"; }).length;
+
+    el.appendChild(h("h3", { "class": "sr-only", text: "Plan items per priority" }));
+    el.appendChild(h("dl", { "class": "totals" },
+      PRIORITIES.map(function (p) {
+        return h("div", { "class": perPriority[p] ? "" : "zero" }, h("dt", { "class": "label", text: p + " items" }), h("dd", { text: perPriority[p] }));
+      }),
+      h("div", null, h("dt", { "class": "label", text: "All items" }), h("dd", { text: plan.length }))
+    ));
+
+    var allFindings = [];
+    categories.forEach(function (c) { allFindings = allFindings.concat(list(c.findings)); });
+    var totals = countStatuses(allFindings);
+    var openQuestions = questions.filter(function (q) { return q.status === "open"; }).length;
+    var complete = totals.unknown === 0 && openQuestions === 0;
+    el.appendChild(h("p", { "class": "completeness" },
+      h("strong", { text: complete ? "The Run is Complete. " : "The Run is not Complete. " }),
+      complete
+        ? "Every applicable Check is pass, fail, not applicable, or an Accepted Unknown."
+        : [totals.unknown ? pluralize(totals.unknown, "Finding is", "Findings are") + " still unknown. " : "",
+           openQuestions ? pluralize(openQuestions, "Open Question is", "Open Questions are") + " unanswered. " : "",
+           "Plan items may be missing for those."].join(""),
+      closed ? " " + pluralize(closed, "plan item is", "plan items are") + " already done or dropped." : ""));
+
+    el.appendChild(h("ul", { "class": "legend", "aria-label": "Status key" }, STATUSES.map(function (s) {
+      return h("li", null, h("span", { "class": "swatch", "data-status": s, "aria-hidden": "true" }), STATUS_LABEL[s]);
+    })));
+
+    if (!categories.length) {
+      el.appendChild(h("p", { "class": "empty" }, h("strong", { text: "No Categories in this Run. " }),
+        "The audit returned nothing to score. Check that every Category skill was dispatched."));
+      return el;
+    }
+
+    var planPerCategory = {};
+    plan.forEach(function (item) { planPerCategory[item.category] = (planPerCategory[item.category] || 0) + 1; });
+
+    function numCell(n, label) {
+      return h("td", { "class": "num" + (n ? "" : " zero"), "data-label": label }, h("span", { "class": "cell-label", "aria-hidden": "true", text: label + " " }), String(n));
+    }
+
+    var table = h("table", null,
+      h("caption", { text: "Findings and plan items per Category" }),
+      h("thead", null, h("tr", null,
+        h("th", { scope: "col", text: "Category" }),
+        STATUSES.map(function (s) { return h("th", { scope: "col", "class": "num", text: STATUS_LABEL[s] }); }),
+        h("th", { scope: "col", "class": "num", text: "Plan items" }))),
+      h("tbody", null, categories.map(function (c) {
+        var counts = countStatuses(list(c.findings));
+        return h("tr", null,
+          h("th", { scope: "row" }, h("a", { href: "#cat-" + c.id, text: c.title || c.id }), scoreBar(counts, c.title || c.id)),
+          STATUSES.map(function (s) { return numCell(counts[s], STATUS_LABEL[s]); }),
+          numCell(planPerCategory[c.id] || 0, "Plan items"));
+      })),
+      h("tfoot", null, h("tr", null,
+        h("th", { scope: "row", text: "All Categories" }),
+        STATUSES.map(function (s) { return numCell(totals[s], STATUS_LABEL[s]); }),
+        numCell(plan.length, "Plan items")))
+    );
+    el.appendChild(h("div", { "class": "table-scroll", role: "region", "aria-label": "Findings per Category, scrollable", tabindex: "0" }, table));
+    return el;
+  }
+
+  var planState = { priorities: {}, category: "all", group: "priority", open: {} };
+  PRIORITIES.forEach(function (p) { planState.priorities[p] = true; });
+  var planListHost, planShowing, togglePromptsButton;
+
+  function lineCount(text) { return String(text || "").split("\n").length; }
+
+  function copyText(text, button) {
+    function done(ok) {
+      var original = "Copy prompt";
+      button.textContent = ok ? "Copied" : "Press Ctrl+C to copy";
+      announce(ok ? "Prompt copied to the clipboard." : "Copying failed. The prompt is selected; press Control C or Command C to copy it.");
+      window.setTimeout(function () { button.textContent = original; }, 2000);
+    }
+    function fallback() {
+      var area = h("textarea", { readonly: true, "aria-hidden": "true" });
+      area.value = text;
+      area.style.position = "fixed";
+      area.style.top = "0";
+      area.style.left = "0";
+      area.style.opacity = "0";
+      document.body.appendChild(area);
+      area.select();
+      var ok = false;
+      try { ok = document.execCommand("copy"); } catch (e) { ok = false; }
+      document.body.removeChild(area);
+      button.focus();
+      if (!ok) selectPrompt(button);
+      done(ok);
+    }
+    if (navigator.clipboard && window.isSecureContext) {
+      navigator.clipboard.writeText(text).then(function () { done(true); }, fallback);
+    } else {
+      fallback();
+    }
+  }
+
+  function selectPrompt(button) {
+    var pre = document.getElementById(button.getAttribute("data-for"));
+    if (!pre) return;
+    pre.hidden = false;
+    var range = document.createRange();
+    range.selectNodeContents(pre);
+    var selection = window.getSelection();
+    selection.removeAllRanges();
+    selection.addRange(range);
+  }
+
+  function promptBlock(item) {
+    var preId = "prompt-" + item.id;
+    var isOpen = !!planState.open[item.id];
+    var pre = h("pre", { id: preId, tabindex: "0", "aria-label": "Prompt for " + item.id }, h("code", { text: item.prompt || "" }));
+    pre.hidden = !isOpen;
+    var disclose = h("button", {
+      type: "button", "class": "btn disclose", "aria-expanded": String(isOpen), "aria-controls": preId,
+      onclick: function () {
+        var next = disclose.getAttribute("aria-expanded") !== "true";
+        disclose.setAttribute("aria-expanded", String(next));
+        pre.hidden = !next;
+        planState.open[item.id] = next;
+        syncToggleAll();
+      }
+    }, "Prompt", h("span", { "class": "sr-only", text: " for " + item.id }));
+    var copy = h("button", { type: "button", "class": "btn", "data-for": preId, "aria-label": "Copy prompt " + item.id,
+      onclick: function () { copyText(item.prompt || "", copy); } }, "Copy prompt");
+    return h("div", { "class": "prompt" },
+      h("div", { "class": "prompt-bar" }, disclose, h("span", { "class": "lines", text: pluralize(lineCount(item.prompt), "line", "lines") }), copy),
+      pre);
+  }
+
+  function planEntry(item, headingLevel) {
+    var headingId = "item-" + item.id + "-title";
+    var closed = item.status === "done" || item.status === "dropped";
+    var previous = item.previousStatus ? h("span", { "class": "badge" + (item.previousStatus === "regressed" ? " strong" : "") },
+      item.previousStatus === "regressed" ? h("span", { "class": "swatch", "data-status": "fail", "aria-hidden": "true" }) : null,
+      PREVIOUS_LABEL[item.previousStatus] || item.previousStatus) : null;
+
+    return h("article", { "class": "entry" + (closed ? " is-closed" : ""), id: "item-" + item.id, "aria-labelledby": headingId },
+      h("div", { "class": "ref" },
+        h("span", { "class": "id", text: item.id }),
+        h("span", { "class": "prio", "data-p": item.priority }, h("span", { "class": "sr-only", text: "Priority " }), item.priority)),
+      h("div", { "class": "body" },
+        h(headingLevel, { id: headingId, text: item.title || item.id }),
+        h("dl", { "class": "meta" },
+          fieldRow("Category", link(categoryTitle(item.category), categoryById[item.category] ? "#cat-" + item.category : null)),
+          fieldRow("Effort", EFFORT_LABEL[item.effort] || item.effort),
+          fieldRow("Status", PLAN_STATUS_LABEL[item.status] || item.status),
+          fieldRow("Since last Run", previous)),
+        h("dl", { "class": "fields" },
+          fieldRow("Why", rich(item.why)),
+          fieldRow("Done when", rich(item.acceptance)),
+          fieldRow("Waits for", list(item.dependsOn).length ? idLinks(item.dependsOn, itemHref) : null),
+          fieldRow("Findings", list(item.findingIds).length ? idLinks(item.findingIds, findingHref) : null)),
+        promptBlock(item)));
+  }
+
+  function visiblePlan() {
+    return orderedPlan.filter(function (item) {
+      var priorityOk = item.priority in planState.priorities ? planState.priorities[item.priority] : true;
+      var categoryOk = planState.category === "all" || item.category === planState.category;
+      return priorityOk && categoryOk;
+    });
+  }
+
+  function isFiltered() {
+    return planState.category !== "all" || PRIORITIES.some(function (p) { return !planState.priorities[p]; });
+  }
+
+  function clearFilters() {
+    PRIORITIES.forEach(function (p) { planState.priorities[p] = true; });
+    planState.category = "all";
+    document.querySelectorAll("[data-filter-priority]").forEach(function (input) { input.checked = true; });
+    var select = document.getElementById("filter-category");
+    if (select) select.value = "all";
+    renderPlanList();
+  }
+
+  function syncToggleAll() {
+    if (!togglePromptsButton) return;
+    var shown = visiblePlan();
+    var allOpen = shown.length > 0 && shown.every(function (item) { return planState.open[item.id]; });
+    togglePromptsButton.textContent = allOpen ? "Collapse all prompts" : "Expand all prompts";
+    togglePromptsButton.setAttribute("data-all-open", String(allOpen));
+    togglePromptsButton.disabled = shown.length === 0;
+  }
+
+  function renderPlanList() {
+    var shown = visiblePlan();
+    planShowing.replaceChildren(
+      h("span", { text: "Showing " + shown.length + " of " + pluralize(plan.length, "item", "items") + "." }),
+      isFiltered() ? h("button", { type: "button", "class": "btn quiet", onclick: clearFilters, text: "Clear filters" }) : "");
+
+    if (!shown.length) {
+      planListHost.replaceChildren(h("p", { "class": "empty" }, h("strong", { text: "No items match these filters. " }),
+        "Turn a priority back on, pick another Category, or clear the filters."));
+      syncToggleAll();
+      return;
+    }
+
+    if (planState.group === "category") {
+      var groups = [];
+      var seen = {};
+      categories.forEach(function (c) { seen[c.id] = { id: c.id, items: [] }; groups.push(seen[c.id]); });
+      shown.forEach(function (item) {
+        if (!seen[item.category]) { seen[item.category] = { id: item.category, items: [] }; groups.push(seen[item.category]); }
+        seen[item.category].items.push(item);
+      });
+      planListHost.replaceChildren.apply(planListHost, groups.filter(function (g) { return g.items.length; }).map(function (g) {
+        return h("div", { "class": "group" },
+          h("div", { "class": "group-head" }, h("h3", { text: categoryTitle(g.id) }), h("span", { "class": "note", text: pluralize(g.items.length, "item", "items") })),
+          h("ol", { "class": "ledger" }, g.items.map(function (item) { return h("li", null, planEntry(item, "h4")); })));
+      }));
+    } else {
+      planListHost.replaceChildren(h("ol", { "class": "ledger" }, shown.map(function (item) { return h("li", null, planEntry(item, "h3")); })));
+    }
+    syncToggleAll();
+  }
+
+  function renderPlan() {
+    var el = section("plan", "Action Plan", "Sorted by priority, then by what each item waits for.");
+    if (!plan.length) {
+      el.appendChild(h("p", { "class": "empty" }, h("strong", { text: "No plan items. " }),
+        "This Run found no failed Checks and no Accepted Unknowns, so there is nothing to fix. Keep this Report as the baseline for the next Run."));
+      return el;
+    }
+
+    var counts = {};
+    plan.forEach(function (item) { counts[item.priority] = (counts[item.priority] || 0) + 1; });
+    var planCategories = [];
+    orderedPlan.forEach(function (item) { if (planCategories.indexOf(item.category) < 0) planCategories.push(item.category); });
+    planCategories.sort(function (a, b) {
+      var ia = categories.indexOf(categoryById[a]), ib = categories.indexOf(categoryById[b]);
+      return (ia < 0 ? 999 : ia) - (ib < 0 ? 999 : ib);
+    });
+
+    var priorityFilter = h("fieldset", null, h("legend", { "class": "label", text: "Priority" }),
+      h("div", { "class": "chips" }, PRIORITIES.map(function (p) {
+        return h("label", { "class": "chip-input" },
+          h("input", { type: "checkbox", checked: true, "data-filter-priority": p,
+            onchange: function (event) { planState.priorities[p] = event.target.checked; renderPlanList(); } }),
+          h("span", { "class": "chip-face" }, p, h("span", { "class": "n" }, h("span", { "class": "sr-only", text: ", " }), String(counts[p] || 0)),
+            h("span", { "class": "sr-only", text: " items" })));
+      })));
+
+    var categorySelect = h("select", { id: "filter-category", onchange: function (event) { planState.category = event.target.value; renderPlanList(); } },
+      h("option", { value: "all", text: "All Categories" }),
+      planCategories.map(function (id) {
+        var n = plan.filter(function (i) { return i.category === id; }).length;
+        return h("option", { value: id, text: categoryTitle(id) + " (" + n + ")" });
+      }));
+
+    var byPriority, byCategory;
+    function setGroup(mode) {
+      planState.group = mode;
+      byPriority.setAttribute("aria-pressed", String(mode === "priority"));
+      byCategory.setAttribute("aria-pressed", String(mode === "category"));
+      renderPlanList();
+    }
+    byPriority = h("button", { type: "button", "class": "btn", "aria-pressed": "true", onclick: function () { setGroup("priority"); }, text: "One list" });
+    byCategory = h("button", { type: "button", "class": "btn", "aria-pressed": "false", onclick: function () { setGroup("category"); }, text: "By Category" });
+
+    togglePromptsButton = h("button", { type: "button", "class": "btn", onclick: function () {
+      var openAll = togglePromptsButton.getAttribute("data-all-open") !== "true";
+      visiblePlan().forEach(function (item) { planState.open[item.id] = openAll; });
+      renderPlanList();
+      announce(openAll ? "All visible prompts expanded." : "All prompts collapsed.");
+    } }, "Expand all prompts");
+
+    el.appendChild(h("div", { "class": "tools" },
+      priorityFilter,
+      h("div", null, h("label", { "class": "label field-label", "for": "filter-category", text: "Category" }), categorySelect),
+      h("div", { role: "group", "aria-labelledby": "group-label" },
+        h("span", { "class": "label field-label", id: "group-label", text: "Layout" }),
+        h("div", { "class": "segmented" }, byPriority, byCategory))));
+
+    planShowing = h("p", { "aria-live": "polite" });
+    el.appendChild(h("div", { "class": "showing" }, planShowing, h("div", { "class": "tools-right" }, togglePromptsButton)));
+    planListHost = h("div");
+    el.appendChild(planListHost);
+    renderPlanList();
+    return el;
+  }
+
+  function qaList(pairs) {
+    return h("dl", { "class": "qa" }, pairs.map(function (pair) {
+      return h("div", null, h("dt", null, rich(pair.question)), h("dd", null, rich(pair.answer)));
+    }));
+  }
+
+  function renderPrompts() {
+    var el = section("prompts", "Fix Prompts and Meta-Prompt", "Files next to this Report in the Run folder.");
+    var fixBlock = h("div", { "class": "sub" }, h("h3", { text: "Fix Prompts" }));
+    if (!fixPrompts.length) {
+      fixBlock.appendChild(h("p", { "class": "empty" }, h("strong", { text: "No Fix Prompts were written. " }),
+        plan.length ? "Each Category with plan items should have one; write them from fix-prompt-template.md." : "There are no plan items to fix."));
+    } else {
+      fixBlock.appendChild(h("p", { "class": "prose", text: "One Prompt per Category, holding its items in order with the owner's Fix Context. Hand a file to a fresh agent as it is." }));
+      fixBlock.appendChild(h("ul", { "class": "files" }, fixPrompts.map(function (fp) {
+        var n = plan.filter(function (i) { return i.category === fp.category; }).length;
+        return h("li", null,
+          h("div", null, link(fp.file, relativeFile(fp.file)), h("div", { "class": "what", text: categoryTitle(fp.category) })),
+          h("span", { "class": "n", text: pluralize(n, "item", "items") }));
+      })));
+    }
+    el.appendChild(fixBlock);
+
+    var metaBlock = h("div", { "class": "sub" }, h("h3", { text: "Meta-Prompt" }));
+    var meta = data.metaPrompt;
+    if (!meta || !meta.file) {
+      metaBlock.appendChild(h("p", { "class": "empty" }, h("strong", { text: "No Meta-Prompt. " }),
+        "The owner did not ask for one. Run the Fix Prompts one at a time, P0 items first."));
+    } else {
+      metaBlock.appendChild(h("ul", { "class": "files" }, h("li", null,
+        h("div", null, link(meta.file, relativeFile(meta.file)), h("div", { "class": "what", text: "Orchestrates every item in the Action Plan, in waves by priority." })),
+        h("span", { "class": "n", text: pluralize(plan.length, "item", "items") }))));
+      if (list(meta.context).length) {
+        metaBlock.appendChild(h("h4", { "class": "label", style: "margin: 1.5rem 0 0.75rem", text: "How this owner works" }));
+        metaBlock.appendChild(qaList(meta.context));
+      }
+    }
+    el.appendChild(metaBlock);
+    return el;
+  }
+
+  function renderQuestions() {
+    var el = section("questions", "Open Questions", questions.length ? pluralize(questions.length, "question", "questions") : null);
+    if (!questions.length) {
+      el.appendChild(h("p", { "class": "empty" }, h("strong", { text: "No Open Questions. " }),
+        "Every Check could be settled from the repository and the public URLs."));
+      return el;
+    }
+    var order = { open: 0, "accepted-unknown": 1, answered: 2 };
+    var sorted = questions.slice().sort(function (a, b) { return (order[a.status] || 0) - (order[b.status] || 0); });
+    el.appendChild(h("ol", { "class": "ledger" }, sorted.map(function (q) {
+      var st = QUESTION_STATUS[q.status] || { label: q.status, swatch: "na" };
+      var headingId = "q-" + q.id + "-title";
+      return h("li", null, h("article", { "class": "entry", id: "q-" + q.id, "aria-labelledby": headingId },
+        h("div", { "class": "ref" }, h("span", { "class": "id", text: q.id })),
+        h("div", { "class": "body" },
+          h("h3", { id: headingId, text: q.question }),
+          h("dl", { "class": "meta" },
+            fieldRow("Status", h("span", { "class": "badge" + (q.status === "open" ? " strong" : "") },
+              h("span", { "class": "swatch", "data-status": st.swatch, "aria-hidden": "true" }), st.label)),
+            fieldRow("Category", link(categoryTitle(q.category), categoryById[q.category] ? "#cat-" + q.category : null)),
+            fieldRow("Checks", list(q.checks).length ? idLinks(q.checks, findingHref) : null)),
+          h("dl", { "class": "fields" },
+            fieldRow("Why it matters", rich(q.why)),
+            fieldRow("Answer", q.answer ? rich(q.answer) : (q.status === "open" ? "Not answered yet." : null))))));
+    })));
+    return el;
+  }
+
+  function renderFixContext() {
+    var el = section("fix-context", "Fix Context", "What the owner said about how each Category can be fixed.");
+    var withContext = categories.filter(function (c) { return list(c.fixContext).length; });
+    if (!withContext.length) {
+      el.appendChild(h("p", { "class": "empty" }, h("strong", { text: "No Fix Context recorded. " }),
+        plan.length ? "Agents running these Prompts will have to ask the owner about access, tools, and limits." : "Nothing failed, so nothing needed it."));
+    }
+    withContext.forEach(function (c) {
+      el.appendChild(h("div", { "class": "sub" }, h("h3", { text: c.title || c.id }), qaList(c.fixContext)));
+    });
+    var missing = categories.filter(function (c) {
+      return !list(c.fixContext).length && list(c.findings).some(function (f) { return f.status === "fail"; });
+    });
+    if (missing.length && withContext.length) {
+      el.appendChild(h("p", { "class": "missing" }, h("strong", { text: "No Fix Context for: " }),
+        missing.map(function (c) { return c.title || c.id; }).join(", "),
+        ". These Categories have failed Checks; their Prompts rely on the evidence alone."));
+    }
+    return el;
+  }
+
+  function evidenceItem(ev) {
+    var url = httpUrl(ev.ref);
+    return h("li", null,
+      h("div", null, h("span", { "class": "kind", text: ev.kind }), url ? h("a", { href: url, "class": "src", text: ev.ref }) : h("span", { "class": "src", text: ev.ref })),
+      ev.excerpt ? h("pre", { "class": "excerpt mono", text: ev.excerpt }) : null);
+  }
+
+  function findingEntry(f) {
+    var headingId = "f-" + f.id + "-title";
+    var changed = f.previousStatus && f.previousStatus !== f.status && f.previousStatus !== "new";
+    return h("article", { "class": "entry wide-ref", id: "f-" + f.id, "aria-labelledby": headingId },
+      h("div", { "class": "ref" }, h("span", { "class": "id", text: f.id }), statusBadge(f.status)),
+      h("div", { "class": "body" },
+        h("h4", { id: headingId, text: f.check || f.id }),
+        h("dl", { "class": "meta" },
+          fieldRow("Impact", f.impact),
+          fieldRow("Effort", EFFORT_LABEL[f.effort] || f.effort),
+          fieldRow("Last Run", f.previousStatus ? h("span", { "class": changed ? "badge strong" : "badge" },
+            STATUS_LABEL[f.previousStatus] || f.previousStatus, changed ? " (changed)" : "") : null),
+          fieldRow("In plan", planByFinding[f.id] ? idLinks(planByFinding[f.id], itemHref) : null),
+          fieldRow("Blocks", list(f.blocks).length ? idLinks(f.blocks, findingHref) : null)),
+        h("dl", { "class": "fields" },
+          fieldRow("Evidence", list(f.evidence).length ? h("ul", { "class": "evidence" }, f.evidence.map(evidenceItem)) : "None recorded."),
+          fieldRow("Fix", rich(f.fix)))));
+  }
+
+  function renderFindings() {
+    var el = section("findings", "Findings by Category", "Appendix: every Check, with its evidence.");
+    if (!categories.length) {
+      el.appendChild(h("p", { "class": "empty" }, h("strong", { text: "No Findings. " }), "No Category returned results in this Run."));
+      return el;
+    }
+    categories.forEach(function (c) {
+      var findings = list(c.findings).slice().sort(function (a, b) {
+        return (STATUS_ORDER[a.status] || 0) - (STATUS_ORDER[b.status] || 0);
+      });
+      var counts = countStatuses(findings);
+      var headingId = "cat-" + c.id + "-title";
+      var block = h("section", { "class": "cat", id: "cat-" + c.id, "aria-labelledby": headingId },
+        h("div", { "class": "cat-head" },
+          h("h3", { id: headingId, text: c.title || c.id }),
+          h("p", { "class": "counts", text: findings.length ? STATUSES.filter(function (s) { return counts[s]; })
+            .map(function (s) { return counts[s] + " " + STATUS_LABEL[s].toLowerCase(); }).join(" · ") : "0 Findings" }),
+          c.summary ? h("p", { "class": "summary" }, rich(c.summary)) : null,
+          c.skill ? h("p", { "class": "skill" }, "Audited by ", h("code", { text: c.skill })) : null));
+      if (!findings.length) {
+        block.appendChild(h("p", { "class": "empty", style: "margin-top: 1rem" }, h("strong", { text: "This Category returned no Findings. " }),
+          "Run " + (c.skill || "its skill") + " again, or record why it was skipped; a Category that does not fit returns its Checks as N/A."));
+      } else {
+        block.appendChild(h("ol", { "class": "ledger" }, findings.map(function (f) { return h("li", null, findingEntry(f)); })));
+      }
+      el.appendChild(block);
+    });
+    return el;
+  }
+
+  function revealTarget(hash) {
+    if (!hash || hash.length < 2) return;
+    var id = decodeURIComponent(hash.slice(1));
+    if (id.indexOf("item-") === 0 && !document.getElementById(id) && planById[id.slice(5)]) {
+      clearFilters();
+    }
+    var target = document.getElementById(id);
+    if (!target) return;
+    target.scrollIntoView();
+    if (target.classList.contains("entry")) {
+      target.setAttribute("tabindex", "-1");
+      target.focus({ preventScroll: true });
+    }
+  }
+
+  document.addEventListener("click", function (event) {
+    var a = event.target.closest && event.target.closest("a[href^='#']");
+    if (!a) return;
+    var id = a.getAttribute("href").slice(1);
+    if (id.indexOf("item-") === 0 && !document.getElementById(id) && planById[id.slice(5)]) {
+      event.preventDefault();
+      clearFilters();
+      history.pushState(null, "", "#" + id);
+      revealTarget("#" + id);
+    }
+  });
+
+  renderMasthead();
+  main.replaceChildren(
+    renderGoals(),
+    renderSummary(),
+    renderPlan(),
+    renderPrompts(),
+    renderQuestions(),
+    renderFixContext(),
+    renderFindings(),
+    h("p", { "class": "colophon" }, "Rendered from audit.json (schema version " + (data.schemaVersion || "unknown") + ") by the product-audit Report template. Edit audit.json, not this page.")
+  );
+  if (data.schemaVersion !== 1) {
+    main.insertBefore(h("p", { "class": "empty", role: "note", style: "margin-top: 2rem" },
+      h("strong", { text: "Unexpected schema version. " }),
+      "This template reads schema version 1; the data says " + String(data.schemaVersion) + ". Some fields may be missing."), main.firstChild);
+  }
+  tocList.querySelectorAll("li").forEach(function (li) {
+    var target = li.querySelector("a").getAttribute("href");
+    var counts = { "#plan": plan.length, "#questions": questions.length, "#findings": categories.length };
+    if (target in counts) li.querySelector("a").appendChild(h("span", { "class": "count", "aria-hidden": "true", text: counts[target] }));
+  });
+  if (location.hash) revealTarget(location.hash);
+})();
+</script>
+</body>
+</html>

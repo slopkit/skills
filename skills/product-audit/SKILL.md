@@ -144,8 +144,16 @@ Into the Run folder:
 
 To write `report.html`, copy the template and replace the contents of
 `<script id="audit-data" type="application/json">` with `audit.json`. Escape
-`</` as `<\/` inside the JSON. The page renders from that block and works from
-`file://` with no network. Open it once to check that it renders.
+every `<` as `<` inside the JSON, so no `</script>` or `<!--` in an
+evidence excerpt can break the page:
+
+```console
+$ node -e 'const fs=require("fs");const d=fs.readFileSync("audit.json","utf8").replace(/</g,"\\u003c");const t=fs.readFileSync(process.argv[1],"utf8");fs.writeFileSync("report.html",t.replace(/(<script id="audit-data" type="application\/json">)[\s\S]*?(<\/script>)/,(m,a,b)=>a+"\n"+d+"\n"+b))' <path-to>/report-template.html
+```
+
+The page renders from that block and works from `file://` with no network.
+Open it once to check that it renders; if the JSON cannot be read, the page
+says so instead of rendering.
 
 Finish by telling the owner the folder path, the count of items per priority,
 and the first three P0 or P1 items.
