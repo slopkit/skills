@@ -1,6 +1,7 @@
 ---
 name: write-tech-pr-description-docs
 description: Writes a documentation merge request description that records what was documented, what was deliberately not documented, and why. Use when opening or updating a docs merge request after a feature merge.
+license: EUPL-1.2
 disable-model-invocation: true
 ---
 
@@ -92,3 +93,7 @@ Documentation follow-up for !125 (webhook sweep group lookup).
 `f2e9277`: the resolve-then-page order, the exclusion list, `allow_failure:
 false`, and the summary format strings.
 ```
+
+<!-- fragment:license -->
+Copyright 2026 Witold Sosnowski (copyright@wsosnowski.pl). SPDX-License-Identifier: EUPL-1.2
+<!-- /fragment:license -->

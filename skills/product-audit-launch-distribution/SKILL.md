@@ -1,6 +1,7 @@
 ---
 name: product-audit-launch-distribution
 description: Use when auditing how people hear about a product and keep hearing about it — launch plan by stage, waitlist and email capture, Show HN, Product Hunt, subreddits, Lobsters, dev.to, niche newsletters, awesome-lists, directories and marketplaces, package registry metadata, repository topics and description, CHANGELOG and release notes, launch post, demo video, social accounts, press kit, launch timing, the ongoing distribution loop, content plan, comparison and review-site presence, integration listings, and repurposing launch content. Part of product-audit; also runs on its own.
+license: EUPL-1.2
 ---
 
 # Product audit: launch and distribution
@@ -218,3 +219,7 @@ When run without the `product-audit` orchestrator:
    owner must approve the text and post it from their own accounts.
 
 Sources behind each Check are in [SOURCES.md](SOURCES.md).
+
+<!-- fragment:license -->
+Copyright 2026 Witold Sosnowski (copyright@wsosnowski.pl). SPDX-License-Identifier: EUPL-1.2
+<!-- /fragment:license -->

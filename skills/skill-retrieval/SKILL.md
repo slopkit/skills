@@ -1,6 +1,7 @@
 ---
 name: skill-retrieval
 description: Use when a skill or the user names a companion skill that is not loaded (product-audit needs `grilling`, design work wants `frontend-design` or `impeccable`), when `npx skills add` fails or there is no Node, when a skill must be pinned to a tag or commit, or when restoring skills from `skills-lock.json`.
+license: EUPL-1.2
 ---
 
 # Retrieve a missing skill
@@ -131,3 +132,7 @@ One line per retrieved skill:
 ```text
 grilling  mattpocock/skills@main (commit 5e1f…)  MIT  installed to .agents/skills/grilling
 ```
+
+<!-- fragment:license -->
+Copyright 2026 Witold Sosnowski (copyright@wsosnowski.pl). SPDX-License-Identifier: EUPL-1.2
+<!-- /fragment:license -->

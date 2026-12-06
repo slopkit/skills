@@ -1,6 +1,7 @@
 ---
 name: refining-skills
 description: Use when a skill produced a bad result and there is an example plus a comment about what was wrong; when someone reports a skill failure or regression; when you are about to add a sentence to a skill and ship without reproducing the failure. Fork this conversation into a subagent that owns the loop. Replay the failing example from this session. Do not wait for it.
+license: EUPL-1.2
 ---
 
 # Refining skills
@@ -75,3 +76,7 @@ A patch is not the user's prompt pasted in, a WRONG/RIGHT essay, or a list of ev
 - Sending baseline subagents to research or reconstruct the product
 
 Any of these: put the skill back. Start at Diagnose.
+
+<!-- fragment:license -->
+Copyright 2026 Witold Sosnowski (copyright@wsosnowski.pl). SPDX-License-Identifier: EUPL-1.2
+<!-- /fragment:license -->

@@ -1,6 +1,7 @@
 ---
 name: write-tech-changelog
 description: Writes or revises a repository changelog entry for a user-visible change, following the repository's existing changelog style or creating a new CHANGELOG.md with the Keep a Changelog structure.
+license: EUPL-1.2
 disable-model-invocation: true
 ---
 
@@ -299,3 +300,7 @@ Return only the changelog file or the edited section unless the user asks for
 commentary.
 
 For the research behind these rules, read [SOURCES.md](SOURCES.md).
+
+<!-- fragment:license -->
+Copyright 2026 Witold Sosnowski (copyright@wsosnowski.pl). SPDX-License-Identifier: EUPL-1.2
+<!-- /fragment:license -->

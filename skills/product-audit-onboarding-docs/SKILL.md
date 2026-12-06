@@ -1,6 +1,7 @@
 ---
 name: product-audit-onboarding-docs
 description: Use when auditing whether a new user can get from zero to first success and find answers afterwards — README essentials, install paths, getting started and time to first success, tutorial/how-to/reference/explanation coverage, API and CLI reference, examples, troubleshooting, docs search, versioned docs, broken links, upgrade guides, translated docs and the locale switch, and for SaaS the sign-up to first value path and empty states. Part of product-audit; also runs on its own.
+license: EUPL-1.2
 ---
 
 # Product audit: onboarding and docs
@@ -231,3 +232,7 @@ When run without the orchestrator:
 5. Print the Findings in the Return format, then one Fix Prompt built from
    `product-audit/fix-prompt-template.md`, with items ordered by impact on
    the first success.
+
+<!-- fragment:license -->
+Copyright 2026 Witold Sosnowski (copyright@wsosnowski.pl). SPDX-License-Identifier: EUPL-1.2
+<!-- /fragment:license -->

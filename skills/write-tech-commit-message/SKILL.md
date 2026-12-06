@@ -1,6 +1,7 @@
 ---
 name: write-tech-commit-message
 description: Writes or revises a Git commit subject and body that record one coherent change, its reason, and verified consequences.
+license: EUPL-1.2
 disable-model-invocation: true
 ---
 
@@ -86,3 +87,7 @@ Valid TTL behavior is unchanged.
 ```
 
 Return the commit message only.
+
+<!-- fragment:license -->
+Copyright 2026 Witold Sosnowski (copyright@wsosnowski.pl). SPDX-License-Identifier: EUPL-1.2
+<!-- /fragment:license -->

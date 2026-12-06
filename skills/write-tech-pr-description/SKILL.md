@@ -1,6 +1,7 @@
 ---
 name: write-tech-pr-description
 description: Writes or revises a pull request (or merge request) description that explains the change, its reason, review boundaries, and verified evidence. Use when opening a draft, after planning, or after implementation.
+license: EUPL-1.2
 disable-model-invocation: true
 ---
 
@@ -204,3 +205,7 @@ reader learns only which files changed — which is what the diff already says.
 Before writing, compare every claim to the plan, the diff, or the check you
 ran. Check commands, counts, links, and test status. A description that says
 "verified" must name what was verified and where the result can be seen.
+
+<!-- fragment:license -->
+Copyright 2026 Witold Sosnowski (copyright@wsosnowski.pl). SPDX-License-Identifier: EUPL-1.2
+<!-- /fragment:license -->

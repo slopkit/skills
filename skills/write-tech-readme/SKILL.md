@@ -1,6 +1,7 @@
 ---
 name: write-tech-readme
 description: Writes or revises a repository README that helps the intended reader understand, try, use, and navigate a technical project.
+license: EUPL-1.2
 disable-model-invocation: true
 ---
 
@@ -102,3 +103,7 @@ MIT
 ```
 
 Return the README only.
+
+<!-- fragment:license -->
+Copyright 2026 Witold Sosnowski (copyright@wsosnowski.pl). SPDX-License-Identifier: EUPL-1.2
+<!-- /fragment:license -->

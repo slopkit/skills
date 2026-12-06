@@ -1,6 +1,7 @@
 ---
 name: product-audit-positioning
 description: Use when auditing whether a product's public face says clearly what it is, who it is for, and why it beats the alternatives — landing page hero, value proposition, primary call to action, product visuals, honest proof and testimonials, comparison and alternatives pages, FAQ and objections, pricing page clarity, one-liner and naming consistency across site, repository, package registry, and socials, logo, favicon, brand kit, landing mobile rendering, domain and email, localized landing and prices for non-English markets. Part of product-audit; also runs on its own.
+license: EUPL-1.2
 ---
 
 # Product audit: positioning
@@ -235,3 +236,7 @@ When run without the orchestrator:
    installed, and run its grill on the value tree before any copy changes.
 
 Never change the product during the audit.
+
+<!-- fragment:license -->
+Copyright 2026 Witold Sosnowski (copyright@wsosnowski.pl). SPDX-License-Identifier: EUPL-1.2
+<!-- /fragment:license -->

@@ -1,6 +1,7 @@
 ---
 name: write-tech-landing
 description: Use when writing or redesigning a public product landing page; when a first draft is only a hook and a few facts; when product process names appear without definition; when the lede or heading names an engine, store file, or query language; when getting started is a repo clone or a language runner; when values are copied from a brief without grilling; or when the site also needs a first-success path and an interface lookup.
+license: EUPL-1.2
 disable-model-invocation: true
 ---
 
@@ -94,3 +95,7 @@ Not for a README, a how-to, or a blog post. Not to fold start or docs into the l
 - Start path is clone, `bun run`, or a language-package install
 - ALL-CAPS eyebrow, middle-dot chrome, fake numbered cards
 - Hostname change before a local click-through
+
+<!-- fragment:license -->
+Copyright 2026 Witold Sosnowski (copyright@wsosnowski.pl). SPDX-License-Identifier: EUPL-1.2
+<!-- /fragment:license -->

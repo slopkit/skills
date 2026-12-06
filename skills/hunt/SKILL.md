@@ -1,6 +1,7 @@
 ---
 name: hunt
 description: Use when writing, changing, running or debugging end-to-end tests for a product that uses SlopKit Hunt — `.feature` files, `@slopkit/hunt` Step definitions, `hunt.toml`, `hunt run`, `hunt explore`, Snapshots and Screens, Stubs for third parties (Decoy), Clock Shifts (Jetlag), read-only database checks, or a Hunt run that fails in CI.
+license: EUPL-1.2
 ---
 
 # SlopKit Hunt
@@ -64,3 +65,7 @@ $ hunt upload                     # send the newest run to the hosted service
 ## Done when
 
 The new Scenario passes with `--workers 4` and then `--ci`, the `.snap` files and `features/` are committed, the Step names read as the product's words, and any Stub or Clock Shift is cleaned up by Hunt (no `After` hook of your own).
+
+<!-- fragment:license -->
+Copyright 2026 Witold Sosnowski (copyright@wsosnowski.pl). SPDX-License-Identifier: EUPL-1.2
+<!-- /fragment:license -->

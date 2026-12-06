@@ -1,6 +1,7 @@
 ---
 name: write-tech-getting-started
 description: Writes or revises a getting-started tutorial that takes a new user through one verified path to an early, visible success.
+license: EUPL-1.2
 disable-model-invocation: true
 ---
 
@@ -127,3 +128,7 @@ at the URL, how to stop it, what `flint.toml` means, or how to deploy it.
 
 If first use is in scope and unverified, ask one question. Otherwise return
 the guide only.
+
+<!-- fragment:license -->
+Copyright 2026 Witold Sosnowski (copyright@wsosnowski.pl). SPDX-License-Identifier: EUPL-1.2
+<!-- /fragment:license -->

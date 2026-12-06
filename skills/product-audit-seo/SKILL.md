@@ -1,6 +1,7 @@
 ---
 name: product-audit-seo
 description: Use when auditing a product's search engine readiness — robots.txt, XML sitemaps, Google Search Console and Bing Webmaster Tools, IndexNow, canonical URLs and redirects, titles and meta descriptions, Open Graph and X cards, structured data, hreflang, 404 handling, JS-only rendering, internal links, and favicons in results; or when someone asks "why are we not on Google" or "is our SEO set up". Part of product-audit; also runs on its own.
+license: EUPL-1.2
 ---
 
 # Product audit: SEO
@@ -190,3 +191,7 @@ Without the orchestrator:
    `product-audit/fix-prompt-template.md`, items in priority order:
    `Disallow: /` or `noindex` on production first, then verification and
    sitemaps, then canonical URLs and redirects, then metadata and polish.
+
+<!-- fragment:license -->
+Copyright 2026 Witold Sosnowski (copyright@wsosnowski.pl). SPDX-License-Identifier: EUPL-1.2
+<!-- /fragment:license -->

@@ -1,6 +1,7 @@
 ---
 name: product-audit
 description: Use when auditing what a product still lacks before or after launch — open source, commercial, or internal — across SEO, agent readiness, positioning, docs, community, launch, analytics, trust and legal, and release reliability; when someone asks "what is missing", "are we ready to launch", or for a product checklist; or when they want a prioritized list of prompts agents can run to fix a project's setup.
+license: EUPL-1.2
 ---
 
 # Product audit
@@ -169,3 +170,7 @@ and the first three P0 or P1 items.
 
 Follow [category-contract.md](category-contract.md), add a row to the table
 above and to `checklist-template.md`, and render the fragments.
+
+<!-- fragment:license -->
+Copyright 2026 Witold Sosnowski (copyright@wsosnowski.pl). SPDX-License-Identifier: EUPL-1.2
+<!-- /fragment:license -->

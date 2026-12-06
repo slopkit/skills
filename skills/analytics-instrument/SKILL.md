@@ -1,6 +1,7 @@
 ---
 name: analytics-instrument
 description: Use when adding a new SlopKit Analytics event or metric to a product — pick a name and schema, implement the track or metric call, write the catalog file, then add a dedicated panel page. After the name exists, use analytics-page for the page. Do not invent generic views that already exist on /events and /metrics.
+license: EUPL-1.2
 ---
 
 # Analytics instrument
@@ -32,3 +33,7 @@ Do **not** add generic views that `/events` and `/metrics` already serve (all na
 ## Page
 
 Read [analytics-page](../analytics-page/SKILL.md) and follow it for the dedicated `/p` page. The name now exists, so that skill may use it. One page, one question, named SQL, no clone of the system lists.
+
+<!-- fragment:license -->
+Copyright 2026 Witold Sosnowski (copyright@wsosnowski.pl). SPDX-License-Identifier: EUPL-1.2
+<!-- /fragment:license -->

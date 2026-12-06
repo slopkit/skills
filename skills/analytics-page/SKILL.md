@@ -1,6 +1,7 @@
 ---
 name: analytics-page
 description: Use when adding or changing a SlopKit Analytics panel page — MDX under pages/, named SQL in queries/, charts from existing events, metrics, catalog, or queries. Do not invent event or metric names. Explore infer, catalog, and existing queries first.
+license: EUPL-1.2
 ---
 
 # Analytics page
@@ -41,3 +42,7 @@ A product page slices **one** existing name (or a join you can prove from existi
 ## Check
 
 The new MDX and SQL are in the panel repo. Query names in the page exist as files. Every event or metric name on the page exists in catalog or infer.
+
+<!-- fragment:license -->
+Copyright 2026 Witold Sosnowski (copyright@wsosnowski.pl). SPDX-License-Identifier: EUPL-1.2
+<!-- /fragment:license -->

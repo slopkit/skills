@@ -1,6 +1,7 @@
 ---
 name: product-audit-analytics-feedback
 description: Use when auditing whether a product's owner knows what users do and what they think — web analytics on the landing and docs, a defined activation event and north-star metric, the funnel from visit to activation, a product event catalog, CLI and library telemetry with opt-out and DO_NOT_TRACK, package download stats, feedback channels, interviews and surveys, research cadence and recruiting, closing the loop with users, an insights repository, field error reporting, docs feedback, dashboards, and UTM conventions. Part of product-audit; also runs on its own.
+license: EUPL-1.2
 ---
 
 # Product audit: analytics and feedback
@@ -240,3 +241,7 @@ When run without the orchestrator:
 5. Print the Findings in the Return format, then one Fix Prompt built from
    `product-audit/fix-prompt-template.md`. Order items so the activation
    definition and its tracking come before dashboards, which need them.
+
+<!-- fragment:license -->
+Copyright 2026 Witold Sosnowski (copyright@wsosnowski.pl). SPDX-License-Identifier: EUPL-1.2
+<!-- /fragment:license -->

@@ -1,6 +1,7 @@
 ---
 name: product-audit-accessibility
 description: Use when auditing whether people with disabilities can use a product's landing page, docs, app, and CLI — WCAG 2.2 AA, axe-core, pa11y, or Lighthouse scans, color contrast, keyboard and focus, landmarks and headings, alt text, form labels and errors, accessible names, reduced motion, zoom and reflow, captions, docs code blocks, NO_COLOR and screen-reader-friendly CLI output, accessible emails and PDFs, an accessibility feedback route, a11y checks in CI, European Accessibility Act scope; or when someone asks "is our site accessible". Part of product-audit; also runs on its own.
+license: EUPL-1.2
 ---
 
 # Product audit: accessibility
@@ -204,3 +205,7 @@ owner. Words follow `product-audit/GLOSSARY.md`.
    that block sign-up, sign-in, or the main task first (keyboard, labels,
    names), then contrast and focus, then CI checks that keep fixes from
    regressing, then media, CLI, documents, and polish.
+
+<!-- fragment:license -->
+Copyright 2026 Witold Sosnowski (copyright@wsosnowski.pl). SPDX-License-Identifier: EUPL-1.2
+<!-- /fragment:license -->

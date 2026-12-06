@@ -1,6 +1,7 @@
 ---
 name: write-tech-reference
 description: Writes or revises a precise, scannable reference page for a command, API, configuration surface, schema, or other technical interface.
+license: EUPL-1.2
 disable-model-invocation: true
 ---
 
@@ -89,3 +90,7 @@ scope.
 ```
 
 Return the reference page only.
+
+<!-- fragment:license -->
+Copyright 2026 Witold Sosnowski (copyright@wsosnowski.pl). SPDX-License-Identifier: EUPL-1.2
+<!-- /fragment:license -->

@@ -1,6 +1,7 @@
 ---
 name: slopkit-push
 description: Use when working on SlopKit Push deploys — deploy.nix, the GitLab catalog component slopkit/push/deploy, flake.nix push input, dockerfile vs static apps, app.components, extraDomains, k3s/kubenix/Traefik/cert-manager, local e2e VM, or Roast/Hurl/Clown/site production deploys.
+license: EUPL-1.2
 ---
 
 # SlopKit Push
@@ -113,3 +114,7 @@ devenv + `./test/e2e.sh` (zellij: e2e / VM logs / k9s). `--no-zellij` for one te
 - `resources` / `replicas` copied from another app with no size or replica requirement
 
 Read `modules/app.nix`, `templates/deploy/template.yml`, `ci/deploy.sh`, `apps/example*/deploy.nix`.
+
+<!-- fragment:license -->
+Copyright 2026 Witold Sosnowski (copyright@wsosnowski.pl). SPDX-License-Identifier: EUPL-1.2
+<!-- /fragment:license -->

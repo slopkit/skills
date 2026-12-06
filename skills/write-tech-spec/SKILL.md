@@ -1,6 +1,7 @@
 ---
 name: write-tech-spec
 description: Writes or revises a spec for a work item — the problem, the intended outcome, user-visible stories, decisions already made, and what is out of scope. Use when a kit::spec MR needs its SPEC.md written or corrected, before any plan exists.
+license: EUPL-1.2
 disable-model-invocation: true
 ---
 
@@ -151,3 +152,7 @@ conversation, diff review, and agent control.
 3. Does any section name a file, a function, or a test case?
 4. Is Out of Scope non-empty?
 5. Does the Delivery shape follow from the work, not from ambition?
+
+<!-- fragment:license -->
+Copyright 2026 Witold Sosnowski (copyright@wsosnowski.pl). SPDX-License-Identifier: EUPL-1.2
+<!-- /fragment:license -->

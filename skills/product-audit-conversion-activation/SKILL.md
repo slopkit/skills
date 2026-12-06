@@ -1,6 +1,7 @@
 ---
 name: product-audit-conversion-activation
 description: Use when auditing what happens after someone decides to try a product, until first value — call to action targets, sign-up and waitlist forms, password, social login and captcha friction, email verification, checkout and test mode, tax and receipts, trial terms, transactional and welcome email deliverability, first run to the activation moment, install to first command, drop-off and re-engagement, cancel and account deletion paths, and the flow on a phone. Part of product-audit; also runs on its own.
+license: EUPL-1.2
 ---
 
 # Product audit: conversion and activation
@@ -198,3 +199,7 @@ When run without the orchestrator:
    07, 09) before friction and polish.
 
 Never change the product or submit real sign-ups during the audit.
+
+<!-- fragment:license -->
+Copyright 2026 Witold Sosnowski (copyright@wsosnowski.pl). SPDX-License-Identifier: EUPL-1.2
+<!-- /fragment:license -->

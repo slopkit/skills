@@ -1,6 +1,7 @@
 ---
 name: write-tech-how-to
 description: Writes or revises a goal-oriented how-to guide for a reader who needs to complete one specific technical task.
+license: EUPL-1.2
 disable-model-invocation: true
 ---
 
@@ -84,3 +85,7 @@ To undo the change, remove the added `[health]` block.
 ```
 
 Return the guide only.
+
+<!-- fragment:license -->
+Copyright 2026 Witold Sosnowski (copyright@wsosnowski.pl). SPDX-License-Identifier: EUPL-1.2
+<!-- /fragment:license -->

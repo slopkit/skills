@@ -1,6 +1,7 @@
 ---
 name: quickpage
 description: Use when asked to publish, share, update or look up a page on quickpage (quickpage.slopkit.dev), to give someone a link to a write-up, report, diagram or checklist, or when a reader's comment on a quickpage page mentions you.
+license: EUPL-1.2
 ---
 
 # quickpage
@@ -153,3 +154,7 @@ you reply and resolve through roast, not through the page.
 | Reuse a slug, edit someone's page unasked | New slug; ask first |
 | Force-push, delete pages, edit `build/` or `config.yaml` | Only `pages/` and `notes/` |
 | Say "published" without checking | `/api/pages` and an HTTP 200 on the page |
+
+<!-- fragment:license -->
+Copyright 2026 Witold Sosnowski (copyright@wsosnowski.pl). SPDX-License-Identifier: EUPL-1.2
+<!-- /fragment:license -->

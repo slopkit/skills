@@ -1,6 +1,7 @@
 ---
 name: write-tech-epic-plan
 description: Writes or revises an epic plan — its outcome, the real problems it solves, task boundaries, cross-task dependencies, epic acceptance, and proof. Use when an epic MR is drafted, or when a merged epic is split into task plans.
+license: EUPL-1.2
 disable-model-invocation: true
 ---
 
@@ -119,3 +120,7 @@ Only decisions that block the split. Name the person who decides.
 3. Is the order justified by a stated dependency, or by habit?
 4. Does any acceptance criterion name a check instead of a behaviour?
 5. If the tasks landed one by one, would each leave the system working?
+
+<!-- fragment:license -->
+Copyright 2026 Witold Sosnowski (copyright@wsosnowski.pl). SPDX-License-Identifier: EUPL-1.2
+<!-- /fragment:license -->

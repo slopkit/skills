@@ -1,6 +1,7 @@
 ---
 name: product-audit-community
 description: Use when auditing the people around a product and how they are welcomed and managed — CONTRIBUTING.md, code of conduct and its enforcement contact, issue and PR templates, good first issue labels, governance and maintainers, succession and emeritus process, maintainer time and funding, burnout signals, discussion channels, first-response times, stale backlog, contributor recognition, funding, bus factor, support channels and SLAs, forum or Discord moderation, onboarding, announcements, customer advisory boards, community health metrics. Part of product-audit; also runs on its own.
+license: EUPL-1.2
 ---
 
 # Product audit: community
@@ -230,3 +231,7 @@ When run without the `product-audit` orchestrator:
    that person's consent.
 
 Sources behind each Check are in [SOURCES.md](SOURCES.md).
+
+<!-- fragment:license -->
+Copyright 2026 Witold Sosnowski (copyright@wsosnowski.pl). SPDX-License-Identifier: EUPL-1.2
+<!-- /fragment:license -->

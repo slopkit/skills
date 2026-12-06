@@ -1,6 +1,7 @@
 ---
 name: product-audit-trust-legal
 description: Use when auditing whether users and companies can trust and legally use a product — license and SPDX ids, third-party notices, CLA or DCO, privacy policy, terms, cookie consent, records of processing, retention, deletion and export requests, imprint, security.txt and SECURITY.md, vulnerability reporting, secrets in the repo, HTTPS and security headers, DPA and subprocessors, accessibility statement, trademark conflicts, status page. Part of product-audit; also runs on its own.
+license: EUPL-1.2
 ---
 
 # Product audit: trust and legal
@@ -206,3 +207,7 @@ When run without the `product-audit` orchestrator:
    review before publishing.
 
 Sources behind each Check are in [SOURCES.md](SOURCES.md).
+
+<!-- fragment:license -->
+Copyright 2026 Witold Sosnowski (copyright@wsosnowski.pl). SPDX-License-Identifier: EUPL-1.2
+<!-- /fragment:license -->

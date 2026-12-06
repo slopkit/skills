@@ -1,6 +1,7 @@
 ---
 name: write-tech-blog-post
 description: Writes or revises a technical blog post or article for a defined reader, using a focused claim, verified examples, and an intentional authorial voice.
+license: EUPL-1.2
 disable-model-invocation: true
 ---
 
@@ -88,3 +89,7 @@ absence into stale state.
 
 Return the article only. Do not add SEO metadata, promotion copy, or a generic
 "key takeaways" section unless requested.
+
+<!-- fragment:license -->
+Copyright 2026 Witold Sosnowski (copyright@wsosnowski.pl). SPDX-License-Identifier: EUPL-1.2
+<!-- /fragment:license -->

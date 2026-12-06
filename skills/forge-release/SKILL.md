@@ -1,6 +1,7 @@
 ---
 name: forge-release
 description: Use when tagging a release commit, creating a GitLab or GitHub release with the changelog as its description, or checking that a tag's pipeline finished before announcing a version.
+license: EUPL-1.2
 ---
 
 # Tag and forge release
@@ -65,3 +66,7 @@ Done when the release page shows the notes:
 ```console
 $ glab release view pot-v0.5.0
 ```
+
+<!-- fragment:license -->
+Copyright 2026 Witold Sosnowski (copyright@wsosnowski.pl). SPDX-License-Identifier: EUPL-1.2
+<!-- /fragment:license -->

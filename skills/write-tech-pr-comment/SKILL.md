@@ -1,6 +1,7 @@
 ---
 name: write-tech-pr-comment
 description: Writes or revises evidenced, actionable pull request review comments and replies.
+license: EUPL-1.2
 disable-model-invocation: true
 ---
 
@@ -82,3 +83,7 @@ status.
 ```
 
 Return one PR comment only.
+
+<!-- fragment:license -->
+Copyright 2026 Witold Sosnowski (copyright@wsosnowski.pl). SPDX-License-Identifier: EUPL-1.2
+<!-- /fragment:license -->

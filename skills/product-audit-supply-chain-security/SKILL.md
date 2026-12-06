@@ -1,6 +1,7 @@
 ---
 name: product-audit-supply-chain-security
 description: Use when auditing the integrity of what a product depends on and what it ships — CI token permissions, pull_request_target and script injection, actions and CI components pinned by SHA, protected secrets and environments, OIDC instead of cloud keys, frozen lockfile installs, dependency review on PRs, SBOMs in SPDX or CycloneDX, verifiable provenance and SLSA level, trusted publishing and 2FA on npm, PyPI, and crates.io, maintainer access review, security advisories and CVEs, OpenSSF Scorecard, container base images, and Cyber Resilience Act vulnerability handling. Part of product-audit; also runs on its own.
+license: EUPL-1.2
 ---
 
 # Product audit: supply chain security
@@ -223,3 +224,7 @@ Without the orchestrator:
    requests, script injection, and exposed publish credentials first; then
    token permissions, 2FA, and trusted publishing; then pinning and
    dependency review; then SBOMs, provenance, and advisories.
+
+<!-- fragment:license -->
+Copyright 2026 Witold Sosnowski (copyright@wsosnowski.pl). SPDX-License-Identifier: EUPL-1.2
+<!-- /fragment:license -->

@@ -1,6 +1,7 @@
 ---
 name: product-audit-release-reliability
 description: Use when auditing whether a product can ship safely and stay up — CI on every change, tests and lint in CI, branch protection, semantic versioning and tags, the release and deploy process, signed artifacts and provenance, dependency updates, rollback, health checks, uptime and error monitoring, backups and restores, on-call and postmortems. Part of product-audit; also runs on its own.
+license: EUPL-1.2
 ---
 
 # Product audit: release reliability
@@ -201,3 +202,7 @@ Without the orchestrator:
    comes first.
 
 Sources behind each Check: [SOURCES.md](SOURCES.md).
+
+<!-- fragment:license -->
+Copyright 2026 Witold Sosnowski (copyright@wsosnowski.pl). SPDX-License-Identifier: EUPL-1.2
+<!-- /fragment:license -->

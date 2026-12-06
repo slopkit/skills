@@ -1,6 +1,7 @@
 ---
 name: product-audit-agent-readiness
 description: Use when auditing how well AI agents and LLM answer engines can discover, read, and use a product — llms.txt and llms-full.txt, Markdown versions of docs, AGENTS.md, robots.txt rules for GPTBot, ClaudeBot and other AI crawlers, CDN bot blocking, MCP servers and the MCP registry, OpenAPI specs, agent-friendly CLIs and errors, agent skills, Context7, being cited in AI answers, API SDKs, versioning and deprecation, rate limit headers, an API changelog, and sandbox keys. Part of product-audit; also runs on its own.
+license: EUPL-1.2
 ---
 
 # Product audit: agent readiness
@@ -236,3 +237,7 @@ When run without the orchestrator:
    `product-audit/fix-prompt-template.md`, items in priority order.
 
 Never change the product during the audit.
+
+<!-- fragment:license -->
+Copyright 2026 Witold Sosnowski (copyright@wsosnowski.pl). SPDX-License-Identifier: EUPL-1.2
+<!-- /fragment:license -->

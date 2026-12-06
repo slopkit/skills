@@ -1,6 +1,7 @@
 ---
 name: mem
 description: Use at the start of work, after every decision, hurdle or state change, and when continuing a previous session, to keep the session log current with mem.
+license: EUPL-1.2
 ---
 
 # Session memory
@@ -100,3 +101,7 @@ $ mem global add BUN "Bun is the app runtime for SlopKit projects"
 Write through `mem`. It owns the file format, the index and the log rewrite.
 Hand-edited log lines are lost on the next `mem flush` unless they are
 `decision` or `hurdle` lines inside a turn block.
+
+<!-- fragment:license -->
+Copyright 2026 Witold Sosnowski (copyright@wsosnowski.pl). SPDX-License-Identifier: EUPL-1.2
+<!-- /fragment:license -->

@@ -1,6 +1,7 @@
 ---
 name: product-audit-performance
 description: Use when auditing how fast a product feels and stays — Core Web Vitals (LCP, INP, CLS) from CrUX field data and Lighthouse lab runs, TTFB, page weight and JavaScript budgets, images, fonts, compression, caching headers, HTTP/2 and HTTP/3, CDN, render-blocking and third-party scripts, a performance budget in CI, API p95 latency, CLI startup time, package install and bundle size, skeletons and optimistic UI; or when someone asks "is our site slow" or "why does the app feel sluggish". Part of product-audit; also runs on its own.
+license: EUPL-1.2
 ---
 
 # Product audit: performance
@@ -225,3 +226,7 @@ Without the orchestrator:
    Core Web Vitals fails on the landing and key routes first, then the cause
    each one points to (LCP discovery, render-blocking, third parties, bytes),
    then headers and protocols, then the CI budget that keeps the fix.
+
+<!-- fragment:license -->
+Copyright 2026 Witold Sosnowski (copyright@wsosnowski.pl). SPDX-License-Identifier: EUPL-1.2
+<!-- /fragment:license -->

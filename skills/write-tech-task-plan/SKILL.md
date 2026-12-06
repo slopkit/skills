@@ -1,6 +1,7 @@
 ---
 name: write-tech-task-plan
 description: Writes or revises a task plan — the problem and its evidence, the behaviour in scope, the risks and dependencies that change the work, acceptance criteria, and proof. Use when a kit::task MR needs its plan.md written or deepened, before any code exists.
+license: EUPL-1.2
 disable-model-invocation: true
 ---
 
@@ -197,3 +198,7 @@ branches. Rejected: threading a clock through the loop, which the injected
 4. Does any section say what changes in a specific file?
 5. Could a developer who has never seen this conversation start work without
    asking a question that the plan should have answered?
+
+<!-- fragment:license -->
+Copyright 2026 Witold Sosnowski (copyright@wsosnowski.pl). SPDX-License-Identifier: EUPL-1.2
+<!-- /fragment:license -->
