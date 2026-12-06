@@ -225,7 +225,7 @@ def render_home_groups(skills: dict, covers: dict[str, str]) -> str:
               <code class="skill-name">{AUDIT}</code>
               <span class="skill-line">{inline(one_line(skill["description"]))}</span>
             </a>
-            <p class="cat-label" id="audit-categories">{len(AUDIT_CATEGORIES)} audit Categories. The orchestrator runs each one as its own skill.</p>
+            <p class="cat-label" id="audit-categories">{len(AUDIT_CATEGORIES)} audit Categories. The orchestrator runs each one as its own skill. <a href="/skills/{AUDIT}/checks/">See every Check</a>.</p>
             <ol class="cat-list" aria-labelledby="audit-categories">
 {category_items(skills, covers, "              ")}
             </ol>
@@ -368,10 +368,10 @@ def render_skill(skill: dict, skills: dict) -> str:
     extra_nav = ""
     extra = ""
     if name == AUDIT:
-        extra_nav += '\n      <a href="#categories">Categories</a>'
+        extra_nav += '\n      <a href="#categories">Categories</a>\n      <a href="/skills/product-audit/checks/">All Checks</a>'
         extra += f"""
       <h2 id="categories">Categories</h2>
-      <p>Each audit Category is its own skill. The orchestrator dispatches all {len(AUDIT_CATEGORIES)}.</p>
+      <p>Each audit Category is its own skill. The orchestrator dispatches all {len(AUDIT_CATEGORIES)}. <a href="/skills/{AUDIT}/checks/">See every Check as one checklist</a>.</p>
       <ol class="cat-list cat-list--page">
 {category_items(skills, audit_covers(), "        ")}
       </ol>
@@ -459,6 +459,132 @@ def render_skill(skill: dict, skills: dict) -> str:
     )
 
 
+def audit_checks(name: str) -> list[dict]:
+    """Rows of the Checklist table in one audit Category skill, minus retired ones."""
+    src = SKILLS_SRC / name / "SKILL.md"
+    rows = []
+    for line in src.read_text().splitlines():
+        if not re.match(r"\|\s*[a-z-]+-\d+\s*\|", line):
+            continue
+        cells = [c.strip().replace("\\|", "|") for c in re.split(r"(?<!\\)\|", line.strip())[1:-1]]
+        if len(cells) != 4:
+            raise SystemExit(f"bad Checklist row in {src}: {line}")
+        cid, check, applies, verify = cells
+        if check.startswith("Retired"):
+            continue
+        rows.append({"id": cid, "check": check, "applies": applies, "verify": verify})
+    if not rows:
+        raise SystemExit(f"no Checklist rows in {src}")
+    return rows
+
+
+CHECKS_SCRIPT = """  <script>
+    (() => {
+      const KEY = "product-audit-checks";
+      const boxes = [...document.querySelectorAll(".check input[type=checkbox]")];
+      let saved = {};
+      try { saved = JSON.parse(localStorage.getItem(KEY) || "{}") || {}; } catch {}
+      const save = () => {
+        const ticked = {};
+        boxes.forEach((b) => { if (b.checked) ticked[b.value] = 1; });
+        try { localStorage.setItem(KEY, JSON.stringify(ticked)); } catch {}
+      };
+      const count = () => {
+        document.querySelectorAll("[data-progress]").forEach((el) => {
+          const scope = el.dataset.progress ? document.getElementById(el.dataset.progress) : document;
+          const all = scope.querySelectorAll(".check input[type=checkbox]");
+          const done = [...all].filter((b) => b.checked).length;
+          el.textContent = `${done} of ${all.length}`;
+        });
+      };
+      boxes.forEach((b) => {
+        if (saved[b.value]) b.checked = true;
+        b.addEventListener("change", () => { save(); count(); });
+      });
+      const hide = document.getElementById("hide-ticked");
+      hide.addEventListener("change", () => {
+        document.body.classList.toggle("hide-ticked", hide.checked);
+      });
+      document.getElementById("clear-ticks").addEventListener("click", () => {
+        boxes.forEach((b) => { b.checked = false; });
+        save(); count();
+      });
+      document.querySelector(".checks-tools").hidden = false;
+      count();
+    })();
+  </script>
+"""
+
+
+def render_checks(skills: dict, covers: dict[str, str]) -> tuple[str, int]:
+    sections = []
+    side = []
+    total = 0
+    for cat in AUDIT_CATEGORIES:
+        name = f"{AUDIT}-{cat}"
+        if name not in skills:
+            continue
+        rows = audit_checks(name)
+        total += len(rows)
+        cover = covers.get(name) or one_line(skills[name]["description"]).rstrip(".")
+        side.append(
+            f'      <a href="#{cat}"><span>{cat}</span><span class="side-count">{len(rows)}</span></a>'
+        )
+        items = "\n".join(
+            f"""          <li class="check">
+            <input type="checkbox" id="c-{r["id"]}" value="{r["id"]}">
+            <label for="c-{r["id"]}"><code class="check-id">{r["id"]}</code> <span class="check-text">{inline(r["check"])}</span></label>
+            <dl class="check-meta">
+              <dt>Applies to</dt><dd>{inline(r["applies"])}</dd>
+              <dt>How to verify</dt><dd>{inline(r["verify"])}</dd>
+            </dl>
+          </li>"""
+            for r in rows
+        )
+        sections.append(f"""      <section class="check-group" id="{cat}" aria-labelledby="{cat}-h">
+        <div class="check-group-head">
+          <h2 id="{cat}-h"><code>{cat}</code></h2>
+          <span class="check-progress" data-progress="{cat}">{len(rows)} Checks</span>
+        </div>
+        <p>{inline(cover)}. Skill: <a href="/skills/{name}/"><code>{name}</code></a>.</p>
+        <ol class="check-list">
+{items}
+        </ol>
+      </section>""")
+
+    side_html = "\n".join(side)
+    body = f"""  <main class="page start-layout">
+    <nav class="side-nav" aria-label="Categories">
+{side_html}
+    </nav>
+
+    <article class="docs-body checks-body">
+      <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/skills/">Skills</a></li><li><a href="/skills/{AUDIT}/"><code>{AUDIT}</code></a></li></ol></nav>
+      <h1>Product audit Checks</h1>
+      <p class="prose-wide">Every Check the {len(AUDIT_CATEGORIES)} audit Categories run, {total} in all, read from each Category's <code>SKILL.md</code>. A Run marks each one pass, fail, not applicable, or unknown, then looks past the list for extra Findings.</p>
+      <p class="prose-wide">Use it as a checklist by hand: tick what your product already does. Ticks stay in this browser only.</p>
+      <div class="checks-tools" hidden>
+        <span class="check-progress check-progress--all" data-progress="" aria-live="polite">0 of {total}</span>
+        <label class="hide-toggle"><input type="checkbox" id="hide-ticked"> Hide ticked</label>
+        <button type="button" class="vk-btn vk-btn--secondary" id="clear-ticks">Clear ticks</button>
+      </div>
+{chr(10).join(sections)}
+    </article>
+  </main>
+
+  <div class="page">
+{FOOTER}  </div>
+"""
+    page = page_shell(
+        title=f"Product audit Checks. SlopKit Skills",
+        description=f"All {total} Checks the product-audit skill runs across {len(AUDIT_CATEGORIES)} Categories: SEO, agent readiness, positioning, docs, community, launch, analytics, trust and legal, release, supply chain, accessibility, performance, and activation.",
+        url=f"https://skills.slopkit.dev/skills/{AUDIT}/checks/",
+        current="skills",
+        body=body,
+    )
+    return page.replace("</body>", CHECKS_SCRIPT + "</body>", 1), total
+
+
 def replace_block(path: Path, marker: str, content: str) -> None:
     text = path.read_text()
     pattern = re.compile(rf"(<!-- {marker}:start -->).*?\n([ \t]*<!-- {marker}:end -->)", re.S)
@@ -497,6 +623,13 @@ def main() -> None:
         dest.mkdir(parents=True, exist_ok=True)
         (dest / "index.html").write_text(render_skill(skill, skills))
         print(f"wrote {dest / 'index.html'}")
+
+    if AUDIT in skills:
+        checks_page, total = render_checks(skills, covers)
+        dest = OUT / "skills" / AUDIT / "checks"
+        dest.mkdir(parents=True, exist_ok=True)
+        (dest / "index.html").write_text(checks_page)
+        print(f"wrote {dest / 'index.html'} ({total} Checks)")
 
     home = OUT / "index.html"
     replace_block(home, "groups", render_home_groups(skills, covers))

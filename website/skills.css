@@ -801,3 +801,165 @@ pre code {
 .docs-body .cat-list {
   padding-left: 0;
 }
+
+/* Product audit Checks page */
+
+.checks-tools {
+  position: sticky;
+  top: 4rem;
+  z-index: 1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3) var(--space-5);
+  margin: var(--space-5) 0 var(--space-2);
+  padding: var(--space-3) 0;
+  border-bottom: 1px solid var(--border-hairline);
+  background: var(--bg-canvas);
+}
+
+.checks-tools[hidden] {
+  display: none;
+}
+
+.check-progress {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  font-size: var(--text-sm);
+  color: var(--fg-muted);
+}
+
+.check-progress--all {
+  color: var(--accent-ink);
+}
+
+.hide-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: var(--text-sm);
+  color: var(--fg-secondary);
+  cursor: pointer;
+}
+
+.checks-tools .vk-btn {
+  margin-left: auto;
+}
+
+.check-group {
+  margin-top: var(--space-7);
+  border-top: 2px solid var(--accent);
+  padding-top: var(--space-3);
+}
+
+.check-group-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: var(--space-4);
+}
+
+.docs-body .check-group h2 {
+  margin: 0 0 var(--space-2);
+}
+
+.docs-body .check-list {
+  list-style: none;
+  padding: 0;
+  max-width: 60rem;
+}
+
+.check {
+  display: grid;
+  grid-template-columns: 1.25rem minmax(0, 1fr);
+  gap: var(--space-1) var(--space-3);
+  padding: var(--space-3) 0;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.check input[type="checkbox"],
+.hide-toggle input {
+  width: 1.1rem;
+  height: 1.1rem;
+  margin: 0.2rem 0 0;
+  accent-color: var(--accent-fill);
+  cursor: pointer;
+}
+
+.check input:focus-visible,
+.hide-toggle input:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+.check label {
+  color: var(--fg-primary);
+  cursor: pointer;
+}
+
+.check-id {
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  color: var(--fg-muted);
+  margin-right: var(--space-1);
+}
+
+.check-meta {
+  grid-column: 2;
+  display: grid;
+  grid-template-columns: 7.5rem minmax(0, 1fr);
+  gap: var(--space-1) var(--space-3);
+  margin: 0;
+  font-size: var(--text-sm);
+}
+
+.check-meta dt {
+  color: var(--fg-muted);
+}
+
+.check-meta dd,
+.check label {
+  overflow-wrap: anywhere;
+}
+
+.check-meta dd {
+  margin: 0;
+  color: var(--fg-secondary);
+}
+
+.check:has(input:checked) label .check-text {
+  color: var(--fg-muted);
+  text-decoration: line-through;
+  text-decoration-color: var(--border-hairline);
+}
+
+.check:has(input:checked) .check-meta {
+  display: none;
+}
+
+.hide-ticked .check:has(input:checked) {
+  display: none;
+}
+
+@media (max-width: 900px) {
+  .check-meta {
+    grid-template-columns: 1fr;
+  }
+
+  .check-meta dd + dt {
+    margin-top: var(--space-1);
+  }
+}
+
+@media print {
+  vk-navbar,
+  .side-nav,
+  .checks-tools,
+  .site-footer {
+    display: none;
+  }
+
+  .start-layout {
+    display: block;
+  }
+}

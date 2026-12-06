@@ -34,6 +34,7 @@
       "skills/analytics-page/index.html"
       "skills/hunt/index.html"
       "skills/product-audit/index.html"
+      "skills/product-audit/checks/index.html"
       "skills/product-audit-seo/index.html"
       "skills/product-audit-agent-readiness/index.html"
       "skills/product-audit-positioning/index.html"
