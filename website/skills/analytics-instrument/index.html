@@ -14,7 +14,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/skills.css?v=2">
+  <link rel="stylesheet" href="/skills.css?v=3">
   <script src="https://ui.slopkit.dev/core/vk-breakpoints-init.js"></script>
   <script src="https://ui.slopkit.dev/core/vk-theme-boot.js"></script>
   <script type="importmap">
@@ -67,12 +67,13 @@
     </nav>
 
     <article class="docs-body">
+      <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/skills/">Skills</a></li><li><a href="/skills/#analytics">Analytics</a></li></ol></nav>
       <h1><code>analytics-instrument</code></h1>
       <p class="prose-wide">Use when adding a new SlopKit Analytics event or metric to a product — pick a name and schema, implement the track or metric call, write the catalog file, then add a dedicated panel page. After the name exists, use analytics-page for the page. Do not invent generic views that already exist on /events and /metrics.</p>
 
       <h2 id="synopsis">Synopsis</h2>
-      <p>The YAML description states when to use this skill. <code>disable-model-invocation</code> is unset.</p>
-      <p>Source file: <code>skills/analytics-instrument/SKILL.md</code>.</p>
+      <p>The agent applies this skill when the task matches its description. <code>disable-model-invocation</code> is unset.</p>
+      <p>Skill group: <a href="/skills/#analytics">Analytics</a>. Source file: <code>skills/analytics-instrument/SKILL.md</code>.</p>
 
       <h2 id="front-matter">Front matter</h2>
       <dl class="ref-fields">
@@ -127,32 +128,9 @@ Do **not** add generic views that `/events` and `/metrics` already serve (all na
 Read [analytics-page](../analytics-page/SKILL.md) and follow it for the dedicated `/p` page. The name now exists, so that skill may use it. One page, one question, named SQL, no clone of the system lists.
 </code></pre>
 
-      <h2 id="related">Related</h2>
+      <h2 id="related">Also in Analytics</h2>
       <ul class="related-list">
-        <li><a href="/skills/write-tech-core/"><code>write-tech-core</code></a></li>
-        <li><a href="/skills/write-tech-spec/"><code>write-tech-spec</code></a></li>
-        <li><a href="/skills/write-tech-epic-plan/"><code>write-tech-epic-plan</code></a></li>
-        <li><a href="/skills/write-tech-task-plan/"><code>write-tech-task-plan</code></a></li>
-        <li><a href="/skills/write-tech-pr-description/"><code>write-tech-pr-description</code></a></li>
-        <li><a href="/skills/write-tech-pr-description-docs/"><code>write-tech-pr-description-docs</code></a></li>
-        <li><a href="/skills/write-tech-blog-post/"><code>write-tech-blog-post</code></a></li>
-        <li><a href="/skills/write-tech-getting-started/"><code>write-tech-getting-started</code></a></li>
-        <li><a href="/skills/write-tech-how-to/"><code>write-tech-how-to</code></a></li>
-        <li><a href="/skills/write-tech-reference/"><code>write-tech-reference</code></a></li>
-        <li><a href="/skills/write-tech-readme/"><code>write-tech-readme</code></a></li>
-        <li><a href="/skills/write-tech-pr-comment/"><code>write-tech-pr-comment</code></a></li>
-        <li><a href="/skills/write-tech-commit-message/"><code>write-tech-commit-message</code></a></li>
-        <li><a href="/skills/write-tech-changelog/"><code>write-tech-changelog</code></a></li>
-        <li><a href="/skills/write-tech-landing/"><code>write-tech-landing</code></a></li>
-        <li><a href="/skills/refining-skills/"><code>refining-skills</code></a></li>
-        <li><a href="/skills/slopkit-push/"><code>slopkit-push</code></a></li>
-        <li><a href="/skills/analytics-page/"><code>analytics-page</code></a></li>
-        <li><a href="/skills/mem/"><code>mem</code></a></li>
-        <li><a href="/skills/quickpage/"><code>quickpage</code></a></li>
-        <li><a href="/skills/slopkit-release/"><code>slopkit-release</code></a></li>
-        <li><a href="/skills/cram/"><code>cram</code></a></li>
-        <li><a href="/skills/forge-release/"><code>forge-release</code></a></li>
-        <li><a href="/skills/release-website/"><code>release-website</code></a></li>
+        <li><a href="/skills/analytics-page/"><code>analytics-page</code></a><span>Use when adding or changing a SlopKit Analytics panel page.</span></li>
       </ul>
     </article>
   </main>

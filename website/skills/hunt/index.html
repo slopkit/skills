@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en" class="no-js" data-vk-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Use when writing, changing, running or debugging end-to-end tests for a product that uses SlopKit Hunt — `.feature` files, `@slopkit/hunt` Step definitions, `hunt.toml`, `hunt run`, `hunt explore`, Snapshots and Screens, Stubs for third parties (Decoy), Clock Shifts (Jetlag), read-only database checks, or a Hunt run that fails in CI.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="SlopKit Skills">
+  <meta property="og:title" content="hunt. SlopKit Skills">
+  <meta property="og:description" content="Use when writing, changing, running or debugging end-to-end tests for a product that uses SlopKit Hunt — `.feature` files, `@slopkit/hunt` Step definitions, `hunt.toml`, `hunt run`, `hunt explore`, Snapshots and Screens, Stubs for third parties (Decoy), Clock Shifts (Jetlag), read-only database checks, or a Hunt run that fails in CI.">
+  <meta property="og:url" content="https://skills.slopkit.dev/skills/hunt/">
+  <title>hunt. SlopKit Skills</title>
+  <link rel="stylesheet" href="https://ui.slopkit.dev/slopkit-ui.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/skills.css?v=3">
+  <script src="https://ui.slopkit.dev/core/vk-breakpoints-init.js"></script>
+  <script src="https://ui.slopkit.dev/core/vk-theme-boot.js"></script>
+  <script type="importmap">
+  { "imports": { "@slopkit/": "https://ui.slopkit.dev/" } }
+  </script>
+  <script type="module">
+    import "@slopkit/layout.js";
+    import "@slopkit/typography.js";
+    import "@slopkit/navigation.js";
+    import "@slopkit/forms.js";
+  </script>
+  <script type="module" src="/site.js"></script>
+  <noscript>
+    <style>
+      vk-navbar:not(:defined) {
+        visibility: visible !important;
+        display: block;
+      }
+    </style>
+  </noscript>
+</head>
+<body>
+  <vk-navbar sticky brand-href="/">
+    <span slot="brand" class="brand-slot">
+      <svg viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <rect width="80" height="80" rx="20" fill="url(#skills-nav)"/>
+        <rect x="20" y="18" width="28" height="40" rx="4" fill="#fff" fill-opacity="0.4"/>
+        <rect x="26" y="22" width="32" height="42" rx="4" fill="#fff" fill-opacity="0.96"/>
+        <path d="M34 34h16M34 42h16M34 50h10" stroke="#e11d48" stroke-width="2.2" stroke-linecap="round"/>
+        <defs>
+          <linearGradient id="skills-nav" x1="12" y1="10" x2="68" y2="70" gradientUnits="userSpaceOnUse">
+            <stop stop-color="#e11d48"/>
+            <stop offset="1" stop-color="#9f1239"/>
+          </linearGradient>
+        </defs>
+      </svg>
+      Skills
+    </span>
+    <a class="nav-link" href="/start/">Getting started</a>
+    <a class="nav-link" href="/skills/" aria-current="page">Skills</a>
+    <a class="nav-link" href="https://gitlab.techtailors.net/slopkit/skills" rel="noopener noreferrer" target="_blank">GitLab</a>
+    <a class="nav-link" href="https://slopkit.dev/">Hub</a>
+  </vk-navbar>
+  <main class="page start-layout">
+    <nav class="side-nav" aria-label="On this page">
+      <a href="#synopsis">Synopsis</a>
+      <a href="#front-matter">Front matter</a>
+      <a href="#files">Files</a>
+      <a href="#full-contents">Full contents</a>
+      <a href="#related">Related</a>
+    </nav>
+
+    <article class="docs-body">
+      <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/skills/">Skills</a></li><li><a href="/skills/#testing">Testing</a></li></ol></nav>
+      <h1><code>hunt</code></h1>
+      <p class="prose-wide">Use when writing, changing, running or debugging end-to-end tests for a product that uses SlopKit Hunt — <code>.feature</code> files, <code>@slopkit/hunt</code> Step definitions, <code>hunt.toml</code>, <code>hunt run</code>, <code>hunt explore</code>, Snapshots and Screens, Stubs for third parties (Decoy), Clock Shifts (Jetlag), read-only database checks, or a Hunt run that fails in CI.</p>
+
+      <h2 id="synopsis">Synopsis</h2>
+      <p>The agent applies this skill when the task matches its description. <code>disable-model-invocation</code> is unset.</p>
+      <p>Skill group: <a href="/skills/#testing">Testing</a>. Source file: <code>skills/hunt/SKILL.md</code>.</p>
+
+      <h2 id="front-matter">Front matter</h2>
+      <dl class="ref-fields">
+        <div>
+          <dt>name</dt>
+          <dd><code>hunt</code></dd>
+        </div>
+        <div>
+          <dt>description</dt>
+          <dd>Use when writing, changing, running or debugging end-to-end tests for a product that uses SlopKit Hunt — `.feature` files, `@slopkit/hunt` Step definitions, `hunt.toml`, `hunt run`, `hunt explore`, Snapshots and Screens, Stubs for third parties (Decoy), Clock Shifts (Jetlag), read-only database checks, or a Hunt run that fails in CI.</dd>
+        </div>
+        <div>
+          <dt>disable-model-invocation</dt>
+          <dd>unset</dd>
+        </div>
+      </dl>
+
+      <h2 id="files">Files</h2>
+      <p>The skill folder also has these files. The agent reads them when <code>SKILL.md</code> points to them.</p>
+      <ul class="file-list">
+        <li><a href="https://gitlab.techtailors.net/slopkit/skills/-/blob/main/skills/hunt/pitfalls.md" rel="noopener noreferrer"><code>pitfalls.md</code></a></li>
+        <li><a href="https://gitlab.techtailors.net/slopkit/skills/-/blob/main/skills/hunt/reference.md" rel="noopener noreferrer"><code>reference.md</code></a></li>
+      </ul>
+
+      <h2 id="full-contents">Full contents</h2>
+      <pre class="skill-source"><code>---
+name: hunt
+description: Use when writing, changing, running or debugging end-to-end tests for a product that uses SlopKit Hunt — `.feature` files, `@slopkit/hunt` Step definitions, `hunt.toml`, `hunt run`, `hunt explore`, Snapshots and Screens, Stubs for third parties (Decoy), Clock Shifts (Jetlag), read-only database checks, or a Hunt run that fails in CI.
+---
+
+# SlopKit Hunt
+
+Hunt runs Gherkin Scenarios against a deployed, running product. Steps are TypeScript (`@slopkit/hunt`) in a Step Host (node, bun or deno). Runs produce Snapshots, Screens and an Experience Map. Use the product&#x27;s `CONTEXT.md` words in Features; Hunt&#x27;s own terms are Feature, Scenario, Step, Screen, Screen State, Snapshot, Stub, Clock Shift, Exploration, Baseline.
+
+Checkout wins if this skill drifts: `docs/*.md` and `CONTEXT.md` in the `slopkit/hunt` repo. Step API, `hunt.toml` and CLI flags are in [reference.md](reference.md); read [pitfalls.md](pitfalls.md) before the first run against a real product.
+
+## Loop
+
+1. **Explore first.** Do not write a Scenario you have not seen pass. Run the Steps once, with a one-off setup:
+
+```console
+$ hunt explore &#x27;Given an Account &quot;Grace&quot;&#x27; &#x27;When I open the pricing page&#x27; &#x27;Then I see the &quot;Pricing&quot; Screen&#x27;
+```
+
+   `?` on a line means no Step definition matches: write it. Each Step prints what it returned. Nothing is recorded. For a browser look, use `agent-browser` (load its `core` skill) before you write the Step that clicks.
+2. **Write the Feature** in `features/&lt;capability&gt;.feature`. One Feature per user-facing capability, named in product language (&quot;Trial expiry&quot;, not &quot;billing cron&quot;). Scenario names state one behavior. Steps say what the user or business sees, never selectors, URLs or SQL.
+3. **Write or reuse Step definitions.** Run `hunt steps` first and reuse. A new Step is one reusable, parameterized line (`{string}`, `{int}`), not a Scenario in disguise. Put state in `ctx.state`; it lives for one Scenario.
+4. **Run.** `hunt run -t @your-tag`, then the whole suite, then `hunt run --ci`.
+5. **Promote** a working Exploration with `hunt explore ... --save features/&lt;name&gt;.feature --name &quot;&lt;Scenario name&gt;&quot;`, then tidy the Feature by hand.
+
+## Writing Scenarios
+
+- Given sets up the world (Stubs, data, clock), When is one user action, Then is what is visible or stored. Keep Scenarios under ten Steps.
+- Tag by risk, not by owner: `@smoke` (fast, safe on production), `@prod-safe`, `@controlled`. Select with `-t &quot;@smoke and not @slow&quot;`.
+- `@controlled` on the Scenario, Rule or Feature when it holds the whole Environment, for example any Clock Shift. It runs alone, after the running Scenarios finish. Do not tag everything: it serializes the run.
+- A Step that keeps state outside Hunt (a shared row, a fixed port, a fixed email address) must be made parallel-safe, or its Scenario tagged `@controlled`. Generate unique values per Scenario (`ctx.scenario.traceId`-based emails).
+- Two Scenarios (or Outline rows) with the same name cannot share a Snapshot: name them differently.
+
+## Screens and Snapshots
+
+- A Step that reaches a place in the product declares it: `await ctx.screen(&quot;Pricing&quot;, &quot;trial expired&quot;, { mask: [&quot;.date&quot;, &quot;.email&quot;] })`. That is what puts it on the Experience Map and takes the screenshot Snapshot. Wait for the page first (`ctx.browser.waitFor`). A screenshot alone is not a Screen.
+- Mask what changes on every run (dates, emails, ids) so the pixels stay the same. Prefer masks over a looser `tolerance_percent`.
+- Data Snapshots, `await ctx.expect(value).toMatchSnapshot(&quot;name&quot;)`: for a payload, a row set, a list. Use an inline Snapshot, `toMatchInlineSnapshot()`, only for a small value that reads well in the Step file, and see the pitfalls on `await` and one value per call site.
+- Hide volatile fields once, with `Serializer(hideKeys([&quot;id&quot;, &quot;created_at&quot;]))`, not per call.
+- Never accept a Snapshot update you have not read. `hunt run -u` rewrites whatever the run produced; read the `git diff` of `__snapshots__/*.snap` and look at the changed images before you commit. Only the Reference Environment updates Snapshots.
+
+## Third parties, time, data
+
+- **Stubs** for payments, email, SMS, OAuth: `await ctx.stub({ host, method, path, respond })` in a Given Step. It is a Decoy Rule that answers only this Scenario&#x27;s requests and is removed when it ends. Use `handler` (a module) when the answer depends on the request. Assert on `ctx.stubCalls({ host, path })` when the Then is &quot;the provider was called once&quot;. The Environment must run through Decoy and propagate `baggage`; a request without it gets no Stub (Decoy answers 502).
+- **Clock** `ctx.clock.shift(&quot;15d&quot;)` makes every Clock Driver (Jetlag, a product &quot;set time&quot; endpoint) move together, and Hunt resets it at the end of the Scenario. Tag the Scenario `@controlled`. The browser&#x27;s clock is not shifted, and neither is the database&#x27;s `now()`; assert on what the server renders, not on what the browser computes.
+- **Database** checks use `ctx.db.query(sql, params)`: read-only by design, a role with `SELECT` only, one statement. Never try to seed or clean up through it. Create data through the product (UI or API), the way a user would.
+
+## Running and reading failures
+
+```console
+$ hunt run --workers 4            # parallel Step Hosts; @controlled still runs alone
+$ hunt run -u                     # write new Snapshots, replace changed ones (Reference Environment only)
+$ hunt run --ci                   # a new Snapshot is a failure too; use in CI
+$ hunt run --messages run.ndjson  # Cucumber Messages next to the normal output
+$ hunt upload                     # send the newest run to the hosted service
+```
+
+- A failure prints the Step, the error and, for a Snapshot, a diff. A screenshot mismatch names the percentage and a diff image; open it (and the `.hunt/runs/&lt;run&gt;/&lt;Scenario&gt;/` screenshots) before you decide whether the product or the Baseline is wrong.
+- `unverified` means the Baseline image is not on this machine, so the screenshot was not compared. It is not a pass. Configure `[server]` in `hunt.toml` and `HUNT_TOKEN` so the run fetches Baseline images.
+- `undefined` Steps need a definition, `ambiguous` ones have two: make the patterns distinct.
+- With the hosted service, `hunt upload` prints a Run Overview image URL. Paste its Markdown in the merge request description; reviewers read the before and after thumbnails there.
+- Decide per failure: product bug (fix the product, keep the Scenario), intended change (read the diff, `-u`, commit the `.snap` files in the same merge request as the product change), flaky wait (replace sleeps with `waitFor` on text or `data-screen`, never `setTimeout`).
+
+## Done when
+
+The new Scenario passes with `--workers 4` and then `--ci`, the `.snap` files and `features/` are committed, the Step names read as the product&#x27;s words, and any Stub or Clock Shift is cleaned up by Hunt (no `After` hook of your own).
+</code></pre>
+
+      <h2 id="related">Other skill groups</h2>
+      <p>Testing has one skill. The <a href="/skills/">skill index</a> lists the other groups.</p>
+    </article>
+  </main>
+
+  <div class="page">
+    <footer class="site-footer">
+      <span>SlopKit Skills</span>
+      <nav class="footer-links" aria-label="Related links">
+        <a href="https://slopkit.dev/">Hub</a>
+        <a href="https://clown.slopkit.dev/">Clown</a>
+        <a href="https://roast.slopkit.dev/">Roast</a>
+        <a href="https://hurl.slopkit.dev/">Hurl</a>
+        <a href="https://agency.slopkit.dev/">Agency</a>
+        <a href="https://rig.slopkit.dev/">Rig</a>
+        <a href="https://gitlab.techtailors.net/slopkit/skills" rel="noopener noreferrer" target="_blank">GitLab</a>
+      </nav>
+    </footer>
+  </div>
+  <script src="https://analytics.slopkit.dev/sdk.js"></script>
+  <script>slopkit.init("sk_6740c26539eaf391f80516df050c67942dfa337077a076b1");</script>
+</body>
+</html>

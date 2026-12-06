@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en" class="no-js" data-vk-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Use when auditing what a product still lacks before or after launch — open source, commercial, or internal — across SEO, agent readiness, positioning, docs, community, launch, analytics, trust and legal, and release reliability; when someone asks &quot;what is missing&quot;, &quot;are we ready to launch&quot;, or for a product checklist; or when they want a prioritized list of prompts agents can run to fix a project&#x27;s setup.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="SlopKit Skills">
+  <meta property="og:title" content="product-audit. SlopKit Skills">
+  <meta property="og:description" content="Use when auditing what a product still lacks before or after launch — open source, commercial, or internal — across SEO, agent readiness, positioning, docs, community, launch, analytics, trust and legal, and release reliability; when someone asks &quot;what is missing&quot;, &quot;are we ready to launch&quot;, or for a product checklist; or when they want a prioritized list of prompts agents can run to fix a project&#x27;s setup.">
+  <meta property="og:url" content="https://skills.slopkit.dev/skills/product-audit/">
+  <title>product-audit. SlopKit Skills</title>
+  <link rel="stylesheet" href="https://ui.slopkit.dev/slopkit-ui.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/skills.css?v=3">
+  <script src="https://ui.slopkit.dev/core/vk-breakpoints-init.js"></script>
+  <script src="https://ui.slopkit.dev/core/vk-theme-boot.js"></script>
+  <script type="importmap">
+  { "imports": { "@slopkit/": "https://ui.slopkit.dev/" } }
+  </script>
+  <script type="module">
+    import "@slopkit/layout.js";
+    import "@slopkit/typography.js";
+    import "@slopkit/navigation.js";
+    import "@slopkit/forms.js";
+  </script>
+  <script type="module" src="/site.js"></script>
+  <noscript>
+    <style>
+      vk-navbar:not(:defined) {
+        visibility: visible !important;
+        display: block;
+      }
+    </style>
+  </noscript>
+</head>
+<body>
+  <vk-navbar sticky brand-href="/">
+    <span slot="brand" class="brand-slot">
+      <svg viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <rect width="80" height="80" rx="20" fill="url(#skills-nav)"/>
+        <rect x="20" y="18" width="28" height="40" rx="4" fill="#fff" fill-opacity="0.4"/>
+        <rect x="26" y="22" width="32" height="42" rx="4" fill="#fff" fill-opacity="0.96"/>
+        <path d="M34 34h16M34 42h16M34 50h10" stroke="#e11d48" stroke-width="2.2" stroke-linecap="round"/>
+        <defs>
+          <linearGradient id="skills-nav" x1="12" y1="10" x2="68" y2="70" gradientUnits="userSpaceOnUse">
+            <stop stop-color="#e11d48"/>
+            <stop offset="1" stop-color="#9f1239"/>
+          </linearGradient>
+        </defs>
+      </svg>
+      Skills
+    </span>
+    <a class="nav-link" href="/start/">Getting started</a>
+    <a class="nav-link" href="/skills/" aria-current="page">Skills</a>
+    <a class="nav-link" href="https://gitlab.techtailors.net/slopkit/skills" rel="noopener noreferrer" target="_blank">GitLab</a>
+    <a class="nav-link" href="https://slopkit.dev/">Hub</a>
+  </vk-navbar>
+  <main class="page start-layout">
+    <nav class="side-nav" aria-label="On this page">
+      <a href="#synopsis">Synopsis</a>
+      <a href="#front-matter">Front matter</a>
+      <a href="#categories">Categories</a>
+      <a href="#files">Files</a>
+      <a href="#full-contents">Full contents</a>
+      <a href="#related">Related</a>
+    </nav>
+
+    <article class="docs-body">
+      <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/skills/">Skills</a></li><li><a href="/skills/#product">Product</a></li></ol></nav>
+      <h1><code>product-audit</code></h1>
+      <p class="prose-wide">Use when auditing what a product still lacks before or after launch — open source, commercial, or internal — across SEO, agent readiness, positioning, docs, community, launch, analytics, trust and legal, and release reliability; when someone asks &quot;what is missing&quot;, &quot;are we ready to launch&quot;, or for a product checklist; or when they want a prioritized list of prompts agents can run to fix a project&#x27;s setup.</p>
+
+      <h2 id="synopsis">Synopsis</h2>
+      <p>The agent applies this skill when the task matches its description. <code>disable-model-invocation</code> is unset.</p>
+      <p>Skill group: <a href="/skills/#product">Product</a>. Source file: <code>skills/product-audit/SKILL.md</code>.</p>
+
+      <h2 id="front-matter">Front matter</h2>
+      <dl class="ref-fields">
+        <div>
+          <dt>name</dt>
+          <dd><code>product-audit</code></dd>
+        </div>
+        <div>
+          <dt>description</dt>
+          <dd>Use when auditing what a product still lacks before or after launch — open source, commercial, or internal — across SEO, agent readiness, positioning, docs, community, launch, analytics, trust and legal, and release reliability; when someone asks &quot;what is missing&quot;, &quot;are we ready to launch&quot;, or for a product checklist; or when they want a prioritized list of prompts agents can run to fix a project&#x27;s setup.</dd>
+        </div>
+        <div>
+          <dt>disable-model-invocation</dt>
+          <dd>unset</dd>
+        </div>
+      </dl>
+
+      <h2 id="categories">Categories</h2>
+      <p>Each audit Category is its own skill. The orchestrator dispatches all nine.</p>
+      <ol class="cat-list cat-list--page">
+        <li><a href="/skills/product-audit-seo/"><code class="cat-name">seo</code><span class="cat-covers">robots.txt, sitemaps, Search Console, meta and Open Graph, canonical URLs, structured data, performance signals</span></a></li>
+        <li><a href="/skills/product-audit-agent-readiness/"><code class="cat-name">agent-readiness</code><span class="cat-covers">llms.txt, Markdown docs, AGENTS.md, AI crawler rules, MCP and API discoverability</span></a></li>
+        <li><a href="/skills/product-audit-positioning/"><code class="cat-name">positioning</code><span class="cat-covers">landing page, value proposition, audience, proof, pricing page</span></a></li>
+        <li><a href="/skills/product-audit-onboarding-docs/"><code class="cat-name">onboarding-docs</code><span class="cat-covers">README, getting started, time to first success, reference docs</span></a></li>
+        <li><a href="/skills/product-audit-community/"><code class="cat-name">community</code><span class="cat-covers">contributing guide, code of conduct, issue and PR templates, channels, response times</span></a></li>
+        <li><a href="/skills/product-audit-launch-distribution/"><code class="cat-name">launch-distribution</code><span class="cat-covers">launch channels, changelog, release notes, social presence, newsletter, directories</span></a></li>
+        <li><a href="/skills/product-audit-analytics-feedback/"><code class="cat-name">analytics-feedback</code><span class="cat-covers">product analytics, funnels, feedback channels, error reporting from users</span></a></li>
+        <li><a href="/skills/product-audit-trust-legal/"><code class="cat-name">trust-legal</code><span class="cat-covers">license, privacy policy, terms, security.txt and SECURITY.md, cookie consent, status page</span></a></li>
+        <li><a href="/skills/product-audit-release-reliability/"><code class="cat-name">release-reliability</code><span class="cat-covers">CI, versioning, release process, monitoring, uptime, backups</span></a></li>
+      </ol>
+
+      <h2 id="files">Files</h2>
+      <p>The skill folder also has these files. The agent reads them when <code>SKILL.md</code> points to them.</p>
+      <ul class="file-list">
+        <li><a href="https://gitlab.techtailors.net/slopkit/skills/-/blob/main/skills/product-audit/GLOSSARY.md" rel="noopener noreferrer"><code>GLOSSARY.md</code></a></li>
+        <li><a href="https://gitlab.techtailors.net/slopkit/skills/-/blob/main/skills/product-audit/audit.schema.json" rel="noopener noreferrer"><code>audit.schema.json</code></a></li>
+        <li><a href="https://gitlab.techtailors.net/slopkit/skills/-/blob/main/skills/product-audit/category-contract.md" rel="noopener noreferrer"><code>category-contract.md</code></a></li>
+        <li><a href="https://gitlab.techtailors.net/slopkit/skills/-/blob/main/skills/product-audit/checklist-template.md" rel="noopener noreferrer"><code>checklist-template.md</code></a></li>
+        <li><a href="https://gitlab.techtailors.net/slopkit/skills/-/blob/main/skills/product-audit/fix-prompt-template.md" rel="noopener noreferrer"><code>fix-prompt-template.md</code></a></li>
+        <li><a href="https://gitlab.techtailors.net/slopkit/skills/-/blob/main/skills/product-audit/meta-prompt-template.md" rel="noopener noreferrer"><code>meta-prompt-template.md</code></a></li>
+      </ul>
+
+      <h2 id="full-contents">Full contents</h2>
+      <pre class="skill-source"><code>---
+name: product-audit
+description: Use when auditing what a product still lacks before or after launch — open source, commercial, or internal — across SEO, agent readiness, positioning, docs, community, launch, analytics, trust and legal, and release reliability; when someone asks &quot;what is missing&quot;, &quot;are we ready to launch&quot;, or for a product checklist; or when they want a prioritized list of prompts agents can run to fix a project&#x27;s setup.
+---
+
+# Product audit
+
+A Run finds what a product still lacks and turns it into an Action Plan: a
+prioritized list of Prompts that fresh agents can carry out. It has three
+parts: an automatic audit per Category, a grill with the owner, and the plan.
+Words follow [GLOSSARY.md](GLOSSARY.md).
+
+You orchestrate. Category skills audit; you dispatch them, grill the owner,
+and write the outputs. The audit never changes the product.
+
+## Categories
+
+| Category | Skill | Covers |
+|---|---|---|
+| seo | `product-audit-seo` | robots.txt, sitemaps, Search Console, meta and Open Graph, canonical URLs, structured data, performance signals |
+| agent-readiness | `product-audit-agent-readiness` | llms.txt, Markdown docs, AGENTS.md, AI crawler rules, MCP and API discoverability |
+| positioning | `product-audit-positioning` | landing page, value proposition, audience, proof, pricing page |
+| onboarding-docs | `product-audit-onboarding-docs` | README, getting started, time to first success, reference docs |
+| community | `product-audit-community` | contributing guide, code of conduct, issue and PR templates, channels, response times |
+| launch-distribution | `product-audit-launch-distribution` | launch channels, changelog, release notes, social presence, newsletter, directories |
+| analytics-feedback | `product-audit-analytics-feedback` | product analytics, funnels, feedback channels, error reporting from users |
+| trust-legal | `product-audit-trust-legal` | license, privacy policy, terms, security.txt and SECURITY.md, cookie consent, status page |
+| release-reliability | `product-audit-release-reliability` | CI, versioning, release process, monitoring, uptime, backups |
+
+Run every Category. One that does not fit the Product Profile returns its
+Checks as `na`; never skip a Category silently.
+
+## Grilling
+
+Load the `grilling` skill by name. If it is not installed, install it:
+
+```console
+$ npx skills add https://github.com/mattpocock/skills --skill grilling --yes
+```
+
+If that fails, fetch
+`https://raw.githubusercontent.com/mattpocock/skills/main/skills/productivity/grilling/SKILL.md`
+and follow it as written. Every grill below uses it: rounds, numbered
+questions, a recommended answer for each, and wait.
+
+## Run
+
+The Run folder is `docs/product-audit/YYYY-MM-DD/` in the audited repository.
+
+### 1. Checklist first
+
+Before anything else, copy [checklist-template.md](checklist-template.md) to
+`&lt;run folder&gt;/checklist.md` and fill in the product, date, and mode. Mirror it
+in your own todo tool if you have one. Tick a line only when its result is in
+`audit.json`. On any restart, resume at the first unticked line.
+
+### 2. Previous Run
+
+If `docs/product-audit/` has earlier Runs, ask the owner whether to read the
+latest one. If they say no, do not open it. If they say yes, ask whether Checks
+that passed last time should be verified again or carried over. Pass the
+previous Findings to each Category so it can mark `previousStatus`.
+
+### 3. Product Profile
+
+Draft it from the repository and the public URLs you can find: README,
+package manifests, deploy config, the landing page. Note what you could not
+find; the grill asks for it.
+
+### 4. Dispatch the audit
+
+Dispatch one subagent per Category, all at once. Give each:
+
+- its skill name and the instruction to load it;
+- the Product Profile so far, the repository path, and the URLs;
+- the previous Findings for that Category, when the owner allowed it;
+- &quot;Read only. Return the JSON in the skill&#x27;s Return format.&quot;
+
+If you cannot dispatch subagents, run the Category skills yourself, one at a
+time, in checklist order, and grill between them.
+
+### 5. Grill what does not wait for Findings
+
+While the audit runs, grill the Product Profile gaps (type, hosted or distributed, stage, audience,
+URLs, accounts) and the Goals: what the owner wants in the next one to three
+months, hard dates, and what is out of scope. Goals set the priorities.
+
+### 6. Collect and grill the Findings
+
+Merge each Category&#x27;s return into `audit.json` (schema:
+[audit.schema.json](audit.schema.json)). Then grill the Open Questions as one
+design tree: group them by Category, ask the frontier in rounds. Go deeper
+than the questions as written; use your own knowledge of the field to ask what
+the Category could not.
+
+When answers settle a Check, update it with `owner` evidence. When answers
+reopen something (a new URL, a second repository, a dashboard export), dispatch
+a follow-up for that Category with the new facts. Repeat until the Run is
+Complete: no Finding is `unknown`. A gap the owner cannot or will not fill
+becomes an Accepted Unknown.
+
+### 7. Grill the Fix Context
+
+For every Category with a failed Check, ask its Fix Context questions, then
+follow the answers. These are open-ended: how the thing works today, who owns
+it, what was tried, what is off limits, which tools and access exist. The goal
+is that an agent can fix every item without coming back.
+
+Then ask whether the owner wants a Meta-Prompt that orchestrates all fixes. If
+yes, also grill: where the code is hosted, the branch and merge-request
+workflow, who reviews, which MCP servers and CLIs can act (DNS, Search
+Console, analytics, registrar, hosting, socials), what needs approval, how
+much may run in parallel, and how a fix is verified.
+
+### 8. Build the Action Plan
+
+Turn every failed Finding and every Accepted Unknown into plan items:
+
+- **One item, one change.** It fits one merge request. Merge trivial fixes in
+  the same Category into one item; split large ones.
+- **Priority.**
+  - P0: broken or harmful now (site down, `Disallow: /` on a public site, a
+    leaked secret, no license on open source code).
+  - P1: high impact on the Goals.
+  - P2: worth doing.
+  - P3: polish.
+  Within a priority, smaller effort first. An item that blocks another is
+  raised to at least the priority of what it blocks.
+- **Accepted Unknowns** become &quot;verify&quot; items, usually P2.
+- Each item gets a self-contained `prompt`: goal, where, constraints from the
+  Fix Context, and an acceptance check a fresh agent can run.
+
+### 9. Write the outputs
+
+Into the Run folder:
+
+| File | From |
+|---|---|
+| `audit.json` | the merged data; validate it against `audit.schema.json` |
+| `prompt-&lt;category&gt;-fixes.md` | [fix-prompt-template.md](fix-prompt-template.md), one per Category with plan items |
+| `prompt-meta.md` | [meta-prompt-template.md](meta-prompt-template.md), only when the owner asked for it |
+| `report.html` | [report-template.html](report-template.html) |
+| `checklist.md` | ticked to the last line |
+
+To write `report.html`, copy the template and replace the contents of
+`&lt;script id=&quot;audit-data&quot; type=&quot;application/json&quot;&gt;` with `audit.json`. Escape
+`&lt;/` as `&lt;\/` inside the JSON. The page renders from that block and works from
+`file://` with no network. Open it once to check that it renders.
+
+Finish by telling the owner the folder path, the count of items per priority,
+and the first three P0 or P1 items.
+
+## Adding a Category
+
+Follow [category-contract.md](category-contract.md), add a row to the table
+above and to `checklist-template.md`, and render the fragments.
+</code></pre>
+
+      <h2 id="related">Also in Product</h2>
+      <ul class="related-list">
+        <li><a href="/skills/product-audit-seo/"><code>product-audit-seo</code></a><span>Use when auditing a product&#x27;s search engine readiness.</span></li>
+        <li><a href="/skills/product-audit-agent-readiness/"><code>product-audit-agent-readiness</code></a><span>Use when auditing how well AI agents and LLM answer engines can discover, read, and use a product.</span></li>
+        <li><a href="/skills/product-audit-positioning/"><code>product-audit-positioning</code></a><span>Use when auditing whether a product&#x27;s public face says clearly what it is, who it is for, and why it beats the alternatives.</span></li>
+        <li><a href="/skills/product-audit-onboarding-docs/"><code>product-audit-onboarding-docs</code></a><span>Use when auditing whether a new user can get from zero to first success and find answers afterwards.</span></li>
+        <li><a href="/skills/product-audit-community/"><code>product-audit-community</code></a><span>Use when auditing the people around a product and how they are welcomed and managed.</span></li>
+        <li><a href="/skills/product-audit-launch-distribution/"><code>product-audit-launch-distribution</code></a><span>Use when auditing how people hear about a product and keep hearing about it.</span></li>
+        <li><a href="/skills/product-audit-analytics-feedback/"><code>product-audit-analytics-feedback</code></a><span>Use when auditing whether a product&#x27;s owner knows what users do and what they think.</span></li>
+        <li><a href="/skills/product-audit-trust-legal/"><code>product-audit-trust-legal</code></a><span>Use when auditing whether users and companies can trust and legally use a product.</span></li>
+        <li><a href="/skills/product-audit-release-reliability/"><code>product-audit-release-reliability</code></a><span>Use when auditing whether a product can ship safely and stay up.</span></li>
+      </ul>
+    </article>
+  </main>
+
+  <div class="page">
+    <footer class="site-footer">
+      <span>SlopKit Skills</span>
+      <nav class="footer-links" aria-label="Related links">
+        <a href="https://slopkit.dev/">Hub</a>
+        <a href="https://clown.slopkit.dev/">Clown</a>
+        <a href="https://roast.slopkit.dev/">Roast</a>
+        <a href="https://hurl.slopkit.dev/">Hurl</a>
+        <a href="https://agency.slopkit.dev/">Agency</a>
+        <a href="https://rig.slopkit.dev/">Rig</a>
+        <a href="https://gitlab.techtailors.net/slopkit/skills" rel="noopener noreferrer" target="_blank">GitLab</a>
+      </nav>
+    </footer>
+  </div>
+  <script src="https://analytics.slopkit.dev/sdk.js"></script>
+  <script>slopkit.init("sk_6740c26539eaf391f80516df050c67942dfa337077a076b1");</script>
+</body>
+</html>

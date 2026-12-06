@@ -14,7 +14,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/skills.css?v=2">
+  <link rel="stylesheet" href="/skills.css?v=3">
   <script src="https://ui.slopkit.dev/core/vk-breakpoints-init.js"></script>
   <script src="https://ui.slopkit.dev/core/vk-theme-boot.js"></script>
   <script type="importmap">
@@ -67,12 +67,13 @@
     </nav>
 
     <article class="docs-body">
+      <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/skills/">Skills</a></li><li><a href="/skills/#writing">Writing</a></li></ol></nav>
       <h1><code>write-tech-pr-description</code></h1>
       <p class="prose-wide">Writes or revises a pull request (or merge request) description that explains the change, its reason, review boundaries, and verified evidence. Use when opening a draft, after planning, or after implementation.</p>
 
       <h2 id="synopsis">Synopsis</h2>
-      <p>User-invoked. Name this skill when you want the agent to apply it. <code>disable-model-invocation</code> is <code>true</code>.</p>
-      <p>Source file: <code>skills/write-tech-pr-description/SKILL.md</code>.</p>
+      <p>You name this skill when you want the agent to apply it. <code>disable-model-invocation</code> is <code>true</code>.</p>
+      <p>Skill group: <a href="/skills/#writing">Writing</a>. Source file: <code>skills/write-tech-pr-description/SKILL.md</code>.</p>
 
       <h2 id="front-matter">Front matter</h2>
       <dl class="ref-fields">
@@ -299,32 +300,22 @@ ran. Check commands, counts, links, and test status. A description that says
 &quot;verified&quot; must name what was verified and where the result can be seen.
 </code></pre>
 
-      <h2 id="related">Related</h2>
+      <h2 id="related">Also in Writing</h2>
       <ul class="related-list">
-        <li><a href="/skills/write-tech-core/"><code>write-tech-core</code></a></li>
-        <li><a href="/skills/write-tech-spec/"><code>write-tech-spec</code></a></li>
-        <li><a href="/skills/write-tech-epic-plan/"><code>write-tech-epic-plan</code></a></li>
-        <li><a href="/skills/write-tech-task-plan/"><code>write-tech-task-plan</code></a></li>
-        <li><a href="/skills/write-tech-pr-description-docs/"><code>write-tech-pr-description-docs</code></a></li>
-        <li><a href="/skills/write-tech-blog-post/"><code>write-tech-blog-post</code></a></li>
-        <li><a href="/skills/write-tech-getting-started/"><code>write-tech-getting-started</code></a></li>
-        <li><a href="/skills/write-tech-how-to/"><code>write-tech-how-to</code></a></li>
-        <li><a href="/skills/write-tech-reference/"><code>write-tech-reference</code></a></li>
-        <li><a href="/skills/write-tech-readme/"><code>write-tech-readme</code></a></li>
-        <li><a href="/skills/write-tech-pr-comment/"><code>write-tech-pr-comment</code></a></li>
-        <li><a href="/skills/write-tech-commit-message/"><code>write-tech-commit-message</code></a></li>
-        <li><a href="/skills/write-tech-changelog/"><code>write-tech-changelog</code></a></li>
-        <li><a href="/skills/write-tech-landing/"><code>write-tech-landing</code></a></li>
-        <li><a href="/skills/refining-skills/"><code>refining-skills</code></a></li>
-        <li><a href="/skills/slopkit-push/"><code>slopkit-push</code></a></li>
-        <li><a href="/skills/analytics-page/"><code>analytics-page</code></a></li>
-        <li><a href="/skills/analytics-instrument/"><code>analytics-instrument</code></a></li>
-        <li><a href="/skills/mem/"><code>mem</code></a></li>
-        <li><a href="/skills/quickpage/"><code>quickpage</code></a></li>
-        <li><a href="/skills/slopkit-release/"><code>slopkit-release</code></a></li>
-        <li><a href="/skills/cram/"><code>cram</code></a></li>
-        <li><a href="/skills/forge-release/"><code>forge-release</code></a></li>
-        <li><a href="/skills/release-website/"><code>release-website</code></a></li>
+        <li><a href="/skills/write-tech-core/"><code>write-tech-core</code></a><span>Applies shared evidence, audience, structure, style, and verification rules when drafting or revising technical writing with the write-tech skill family.</span></li>
+        <li><a href="/skills/write-tech-spec/"><code>write-tech-spec</code></a><span>Writes or revises a spec for a work item: the problem, the intended outcome, user-visible stories, decisions already made, and what is out of scope.</span></li>
+        <li><a href="/skills/write-tech-epic-plan/"><code>write-tech-epic-plan</code></a><span>Writes or revises an epic plan: its outcome, the real problems it solves, task boundaries, cross-task dependencies, epic acceptance, and proof.</span></li>
+        <li><a href="/skills/write-tech-task-plan/"><code>write-tech-task-plan</code></a><span>Writes or revises a task plan: the problem and its evidence, the behaviour in scope, the risks and dependencies that change the work, acceptance criteria, and proof.</span></li>
+        <li><a href="/skills/write-tech-pr-description-docs/"><code>write-tech-pr-description-docs</code></a><span>Writes a documentation merge request description that records what was documented, what was deliberately not documented, and why.</span></li>
+        <li><a href="/skills/write-tech-pr-comment/"><code>write-tech-pr-comment</code></a><span>Writes or revises evidenced, actionable pull request review comments and replies.</span></li>
+        <li><a href="/skills/write-tech-commit-message/"><code>write-tech-commit-message</code></a><span>Writes or revises a Git commit subject and body that record one coherent change, its reason, and verified consequences.</span></li>
+        <li><a href="/skills/write-tech-changelog/"><code>write-tech-changelog</code></a><span>Writes or revises a repository changelog entry for a user-visible change.</span></li>
+        <li><a href="/skills/write-tech-getting-started/"><code>write-tech-getting-started</code></a><span>Writes or revises a getting-started tutorial that takes a new user through one verified path to an early, visible success.</span></li>
+        <li><a href="/skills/write-tech-how-to/"><code>write-tech-how-to</code></a><span>Writes or revises a goal-oriented how-to guide for a reader who needs to complete one specific technical task.</span></li>
+        <li><a href="/skills/write-tech-reference/"><code>write-tech-reference</code></a><span>Writes or revises a precise, scannable reference page for a command, API, configuration surface, schema, or other technical interface.</span></li>
+        <li><a href="/skills/write-tech-readme/"><code>write-tech-readme</code></a><span>Writes or revises a repository README that helps the intended reader understand, try, use, and navigate a technical project.</span></li>
+        <li><a href="/skills/write-tech-blog-post/"><code>write-tech-blog-post</code></a><span>Writes or revises a technical blog post or article for a defined reader, using a focused claim, verified examples, and an intentional authorial voice.</span></li>
+        <li><a href="/skills/write-tech-landing/"><code>write-tech-landing</code></a><span>Use when writing or redesigning a public product landing page.</span></li>
       </ul>
     </article>
   </main>

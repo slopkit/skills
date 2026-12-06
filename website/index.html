@@ -3,18 +3,18 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Install writing skills and SlopKit Push into .agents/skills. Getting started, how-to, reference, README, pull requests, commits, and deploys.">
+  <meta name="description" content="Agent skills for SlopKit work, in six skill groups: writing, shipping, analytics, testing, product audits and tooling. Install them into ./.agents/skills/.">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="SlopKit Skills">
-  <meta property="og:title" content="Skills. Tell the agent which writing job this is">
-  <meta property="og:description" content="Install writing skills and SlopKit Push into .agents/skills. Getting started, how-to, reference, README, pull requests, commits, and deploys.">
+  <meta property="og:title" content="SlopKit Skills. Agent skills for writing, shipping and auditing">
+  <meta property="og:description" content="Agent skills for SlopKit work, in six skill groups: writing, shipping, analytics, testing, product audits and tooling. Install them into ./.agents/skills/.">
   <meta property="og:url" content="https://skills.slopkit.dev/">
-  <title>Skills. Tell the agent which writing job this is</title>
+  <title>SlopKit Skills. Agent skills for writing, shipping and auditing</title>
   <link rel="stylesheet" href="https://ui.slopkit.dev/slopkit-ui.css">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/skills.css?v=2">
+  <link rel="stylesheet" href="/skills.css?v=3">
   <script src="https://ui.slopkit.dev/core/vk-breakpoints-init.js"></script>
   <script src="https://ui.slopkit.dev/core/vk-theme-boot.js"></script>
   <script type="importmap">
@@ -60,296 +60,289 @@
   </vk-navbar>
 
   <main class="page">
-    <section class="hero">
+    <section class="hero" aria-labelledby="hero-title">
       <div>
-        <p class="eyebrow">SlopKit Skills</p>
-        <h1>Name the document type</h1>
+        <h1 id="hero-title">Agent skills for the work around the code</h1>
         <p class="lede">
-          Skills for technical writing, plus SlopKit Push. Name a write-tech
-          skill when you want it applied. The write-tech set loads shared
-          evidence rules from <code>write-tech-core</code>.
+          Install the pack once into <code>./.agents/skills/</code>. The agent
+          applies a skill when the task matches its description, and the
+          writing skills wait until you name one.
         </p>
         <div class="actions">
-          <a class="vk-btn" href="/start/">Get them installed</a>
-          <a class="vk-btn vk-btn--secondary" href="/skills/">Skill reference</a>
-          <a class="vk-btn vk-btn--ghost" href="https://gitlab.techtailors.net/slopkit/skills" rel="noopener noreferrer" target="_blank">Source</a>
+          <a class="vk-btn" href="/start/">Install the pack</a>
+          <a class="vk-btn vk-btn--secondary" href="/skills/">Browse every skill</a>
         </div>
         <pre class="install-cmd">npx skills add https://gitlab.techtailors.net/slopkit/skills.git \
   --skill '*' \
   --yes</pre>
       </div>
-      <div class="sheet" aria-label="Skills in this pack">
-        <div class="sheet-head">
-          <p>Pack</p>
-          <p>25 skills</p>
-        </div>
+      <nav class="group-index" aria-label="Skill groups">
+        <!-- count:start -->
+        <p class="hero-count">36 skills in six skill groups</p>
+        <!-- count:end -->
         <ol>
-          <li>
-            <a href="/skills/write-tech-core/">
-              <span class="sheet-n">01</span>
-              <span>
-                <span class="sheet-name">write-tech-core</span>
-                <span class="sheet-desc">Shared evidence, audience, and verification rules.</span>
-              </span>
-            </a>
-          </li>
-          <li>
-            <a href="/skills/write-tech-spec/">
-              <span class="sheet-n">02</span>
-              <span>
-                <span class="sheet-name">write-tech-spec</span>
-                <span class="sheet-desc">Problem, outcome, stories, and what is out of scope.</span>
-              </span>
-            </a>
-          </li>
-          <li>
-            <a href="/skills/write-tech-epic-plan/">
-              <span class="sheet-n">03</span>
-              <span>
-                <span class="sheet-name">write-tech-epic-plan</span>
-                <span class="sheet-desc">Task boundaries, dependencies, and epic acceptance.</span>
-              </span>
-            </a>
-          </li>
-          <li>
-            <a href="/skills/write-tech-task-plan/">
-              <span class="sheet-n">04</span>
-              <span>
-                <span class="sheet-name">write-tech-task-plan</span>
-                <span class="sheet-desc">Problem evidence, risks, acceptance, and proof.</span>
-              </span>
-            </a>
-          </li>
-          <li>
-            <a href="/skills/write-tech-pr-description-docs/">
-              <span class="sheet-n">05</span>
-              <span>
-                <span class="sheet-name">write-tech-pr-description-docs</span>
-                <span class="sheet-desc">What was documented, and what was not.</span>
-              </span>
-            </a>
-          </li>
-          <li>
-            <a href="/skills/write-tech-blog-post/">
-              <span class="sheet-n">06</span>
-              <span>
-                <span class="sheet-name">write-tech-blog-post</span>
-                <span class="sheet-desc">One claim, verified examples, an authorial voice.</span>
-              </span>
-            </a>
-          </li>
-          <li>
-            <a href="/skills/write-tech-getting-started/">
-              <span class="sheet-n">07</span>
-              <span>
-                <span class="sheet-name">write-tech-getting-started</span>
-                <span class="sheet-desc">One verified path to a first visible success.</span>
-              </span>
-            </a>
-          </li>
-          <li>
-            <a href="/skills/write-tech-how-to/">
-              <span class="sheet-n">08</span>
-              <span>
-                <span class="sheet-name">write-tech-how-to</span>
-                <span class="sheet-desc">One task, exact commands, a check at the end.</span>
-              </span>
-            </a>
-          </li>
-          <li>
-            <a href="/skills/write-tech-reference/">
-              <span class="sheet-n">09</span>
-              <span>
-                <span class="sheet-name">write-tech-reference</span>
-                <span class="sheet-desc">Lookup pages for commands, APIs, and schemas.</span>
-              </span>
-            </a>
-          </li>
-          <li>
-            <a href="/skills/write-tech-readme/">
-              <span class="sheet-n">10</span>
-              <span>
-                <span class="sheet-name">write-tech-readme</span>
-                <span class="sheet-desc">Repository front door: try, use, navigate.</span>
-              </span>
-            </a>
-          </li>
-          <li>
-            <a href="/skills/write-tech-pr-comment/">
-              <span class="sheet-n">11</span>
-              <span>
-                <span class="sheet-name">write-tech-pr-comment</span>
-                <span class="sheet-desc">Review comments that ask for a change.</span>
-              </span>
-            </a>
-          </li>
-          <li>
-            <a href="/skills/write-tech-pr-description/">
-              <span class="sheet-n">12</span>
-              <span>
-                <span class="sheet-name">write-tech-pr-description</span>
-                <span class="sheet-desc">Title and body for the review, not the diff.</span>
-              </span>
-            </a>
-          </li>
-          <li>
-            <a href="/skills/write-tech-commit-message/">
-              <span class="sheet-n">13</span>
-              <span>
-                <span class="sheet-name">write-tech-commit-message</span>
-                <span class="sheet-desc">Subject and body for one coherent change.</span>
-              </span>
-            </a>
-          </li>
-          <li>
-            <a href="/skills/write-tech-changelog/">
-              <span class="sheet-n">14</span>
-              <span>
-                <span class="sheet-name">write-tech-changelog</span>
-                <span class="sheet-desc">Repository changelog entries in the file it already uses.</span>
-              </span>
-            </a>
-          </li>
-          <li>
-            <a href="/skills/write-tech-landing/">
-              <span class="sheet-n">15</span>
-              <span>
-                <span class="sheet-name">write-tech-landing</span>
-                <span class="sheet-desc">Public product pitch, then start and docs in the same pass.</span>
-              </span>
-            </a>
-          </li>
-          <li>
-            <a href="/skills/refining-skills/">
-              <span class="sheet-n">16</span>
-              <span>
-                <span class="sheet-name">refining-skills</span>
-                <span class="sheet-desc">Patch a skill from a failing example, then re-run it.</span>
-              </span>
-            </a>
-          </li>
-          <li>
-            <a href="/skills/slopkit-push/">
-              <span class="sheet-n">17</span>
-              <span>
-                <span class="sheet-name">slopkit-push</span>
-                <span class="sheet-desc">deploy.nix, GitLab catalog, k3s.</span>
-              </span>
-            </a>
-          </li>
-          <li>
-            <a href="/skills/analytics-page/">
-              <span class="sheet-n">18</span>
-              <span>
-                <span class="sheet-name">analytics-page</span>
-                <span class="sheet-desc">Add a panel page from existing events, metrics, and queries.</span>
-              </span>
-            </a>
-          </li>
-          <li>
-            <a href="/skills/analytics-instrument/">
-              <span class="sheet-n">19</span>
-              <span>
-                <span class="sheet-name">analytics-instrument</span>
-                <span class="sheet-desc">Name a new event or metric, implement it, then add a dedicated page.</span>
-              </span>
-            </a>
-          </li>
-          <li>
-            <a href="/skills/mem/">
-              <span class="sheet-n">20</span>
-              <span>
-                <span class="sheet-name">mem</span>
-                <span class="sheet-desc">Keep the session log current from the first turn to the handoff.</span>
-              </span>
-            </a>
-          </li>
-          <li>
-            <a href="/skills/quickpage/">
-              <span class="sheet-n">21</span>
-              <span>
-                <span class="sheet-name">quickpage</span>
-                <span class="sheet-desc">Publish and update a page with a git push; answer reader comments.</span>
-              </span>
-            </a>
-          </li>
-          <li>
-            <a href="/skills/slopkit-release/">
-              <span class="sheet-n">22</span>
-              <span>
-                <span class="sheet-name">slopkit-release</span>
-                <span class="sheet-desc">Release a version in waves of subagent lanes, each with a gate.</span>
-              </span>
-            </a>
-          </li>
-          <li>
-            <a href="/skills/cram/">
-              <span class="sheet-n">23</span>
-              <span>
-                <span class="sheet-name">cram</span>
-                <span class="sheet-desc">Publish, promote and verify cram apps and their update pointers.</span>
-              </span>
-            </a>
-          </li>
-          <li>
-            <a href="/skills/forge-release/">
-              <span class="sheet-n">24</span>
-              <span>
-                <span class="sheet-name">forge-release</span>
-                <span class="sheet-desc">Tag the release commit and write the forge release notes.</span>
-              </span>
-            </a>
-          </li>
-          <li>
-            <a href="/skills/release-website/">
-              <span class="sheet-n">25</span>
-              <span>
-                <span class="sheet-name">release-website</span>
-                <span class="sheet-desc">Find the site, sweep it against the changelog, verify it live.</span>
-              </span>
-            </a>
-          </li>
+          <!-- group-index:start -->
+          <li><a href="#writing"><span class="gi-name">Writing</span><span class="gi-count">15</span></a></li>
+          <li><a href="#shipping"><span class="gi-name">Shipping</span><span class="gi-count">5</span></a></li>
+          <li><a href="#analytics"><span class="gi-name">Analytics</span><span class="gi-count">2</span></a></li>
+          <li><a href="#testing"><span class="gi-name">Testing</span><span class="gi-count">1</span></a></li>
+          <li><a href="#product"><span class="gi-name">Product</span><span class="gi-count">10</span></a></li>
+          <li><a href="#tooling"><span class="gi-name">Tooling</span><span class="gi-count">3</span></a></li>
+          <!-- group-index:end -->
         </ol>
-      </div>
+      </nav>
     </section>
 
-    <section class="section">
-      <h2>What you install</h2>
-      <p class="section-lede">The pack is GitLab <code>slopkit/skills</code>. Install copies each skill into <code>./.agents/skills/</code>.</p>
-      <div class="split">
-        <article class="panel">
-          <h3>write-tech</h3>
-          <p>Ten skills. You name the one you want. Each focused skill loads <code>write-tech-core</code> first. <code>write-tech-landing</code> also loads getting-started, reference, frontend-design, and grilling for product values.</p>
-        </article>
-        <article class="panel">
-          <h3>refining-skills</h3>
-          <p>Use it when a skill already exists and someone shows a bad output plus what was wrong. Diagnose, reproduce, patch, verify. Do not edit from the comment alone.</p>
-        </article>
-        <article class="panel">
-          <h3>slopkit-push</h3>
-          <p>Declare <code>deploy.nix</code>, include the catalog component, ship dockerfile or static apps. Set CPU, memory, or replicas only when you named a size or need more than one replica.</p>
-        </article>
-        <article class="panel">
-          <h3>release</h3>
-          <p><code>slopkit-release</code> runs a release as subagent lanes with gates and loads <code>forge-release</code>, <code>cram</code>, and <code>release-website</code>. Each supporting skill also works on its own.</p>
-        </article>
-        <article class="panel">
-          <h3>analytics</h3>
-          <p><code>analytics-page</code> writes a report from names that already exist. <code>analytics-instrument</code> adds a new event or metric in the product, then uses the page skill.</p>
-        </article>
-        <article class="panel">
-          <h3>mem</h3>
-          <p>Flush the log every few turns and after every decision or hurdle, record facts with IDs, keep <code>mem now</code> current, and export notes for the session that continues the work.</p>
-        </article>
-      </div>
+    <div class="groups">
+<!-- groups:start -->
+    <section class="group" id="writing" aria-labelledby="writing-title">
+      <header class="group-head">
+        <h2 id="writing-title">Writing</h2>
+        <p class="group-count">15 skills</p>
+        <p class="group-line">Plans, docs, pull requests, commits and changelogs. You name the skill you want; each one reads write-tech-core first.</p>
+      </header>
+      <ul class="skill-grid" role="list">
+          <li class="skill-card">
+            <a class="skill-card-link" href="/skills/write-tech-core/">
+              <code class="skill-name">write-tech-core</code>
+              <span class="skill-line">Applies shared evidence, audience, structure, style, and verification rules when drafting or revising technical writing with the write-tech skill family.</span>
+            </a>
+          </li>
+          <li class="skill-card">
+            <a class="skill-card-link" href="/skills/write-tech-spec/">
+              <code class="skill-name">write-tech-spec</code>
+              <span class="skill-line">Writes or revises a spec for a work item: the problem, the intended outcome, user-visible stories, decisions already made, and what is out of scope.</span>
+            </a>
+          </li>
+          <li class="skill-card">
+            <a class="skill-card-link" href="/skills/write-tech-epic-plan/">
+              <code class="skill-name">write-tech-epic-plan</code>
+              <span class="skill-line">Writes or revises an epic plan: its outcome, the real problems it solves, task boundaries, cross-task dependencies, epic acceptance, and proof.</span>
+            </a>
+          </li>
+          <li class="skill-card">
+            <a class="skill-card-link" href="/skills/write-tech-task-plan/">
+              <code class="skill-name">write-tech-task-plan</code>
+              <span class="skill-line">Writes or revises a task plan: the problem and its evidence, the behaviour in scope, the risks and dependencies that change the work, acceptance criteria, and proof.</span>
+            </a>
+          </li>
+          <li class="skill-card">
+            <a class="skill-card-link" href="/skills/write-tech-pr-description/">
+              <code class="skill-name">write-tech-pr-description</code>
+              <span class="skill-line">Writes or revises a pull request (or merge request) description that explains the change, its reason, review boundaries, and verified evidence.</span>
+            </a>
+          </li>
+          <li class="skill-card">
+            <a class="skill-card-link" href="/skills/write-tech-pr-description-docs/">
+              <code class="skill-name">write-tech-pr-description-docs</code>
+              <span class="skill-line">Writes a documentation merge request description that records what was documented, what was deliberately not documented, and why.</span>
+            </a>
+          </li>
+          <li class="skill-card">
+            <a class="skill-card-link" href="/skills/write-tech-pr-comment/">
+              <code class="skill-name">write-tech-pr-comment</code>
+              <span class="skill-line">Writes or revises evidenced, actionable pull request review comments and replies.</span>
+            </a>
+          </li>
+          <li class="skill-card">
+            <a class="skill-card-link" href="/skills/write-tech-commit-message/">
+              <code class="skill-name">write-tech-commit-message</code>
+              <span class="skill-line">Writes or revises a Git commit subject and body that record one coherent change, its reason, and verified consequences.</span>
+            </a>
+          </li>
+          <li class="skill-card">
+            <a class="skill-card-link" href="/skills/write-tech-changelog/">
+              <code class="skill-name">write-tech-changelog</code>
+              <span class="skill-line">Writes or revises a repository changelog entry for a user-visible change.</span>
+            </a>
+          </li>
+          <li class="skill-card">
+            <a class="skill-card-link" href="/skills/write-tech-getting-started/">
+              <code class="skill-name">write-tech-getting-started</code>
+              <span class="skill-line">Writes or revises a getting-started tutorial that takes a new user through one verified path to an early, visible success.</span>
+            </a>
+          </li>
+          <li class="skill-card">
+            <a class="skill-card-link" href="/skills/write-tech-how-to/">
+              <code class="skill-name">write-tech-how-to</code>
+              <span class="skill-line">Writes or revises a goal-oriented how-to guide for a reader who needs to complete one specific technical task.</span>
+            </a>
+          </li>
+          <li class="skill-card">
+            <a class="skill-card-link" href="/skills/write-tech-reference/">
+              <code class="skill-name">write-tech-reference</code>
+              <span class="skill-line">Writes or revises a precise, scannable reference page for a command, API, configuration surface, schema, or other technical interface.</span>
+            </a>
+          </li>
+          <li class="skill-card">
+            <a class="skill-card-link" href="/skills/write-tech-readme/">
+              <code class="skill-name">write-tech-readme</code>
+              <span class="skill-line">Writes or revises a repository README that helps the intended reader understand, try, use, and navigate a technical project.</span>
+            </a>
+          </li>
+          <li class="skill-card">
+            <a class="skill-card-link" href="/skills/write-tech-blog-post/">
+              <code class="skill-name">write-tech-blog-post</code>
+              <span class="skill-line">Writes or revises a technical blog post or article for a defined reader, using a focused claim, verified examples, and an intentional authorial voice.</span>
+            </a>
+          </li>
+          <li class="skill-card">
+            <a class="skill-card-link" href="/skills/write-tech-landing/">
+              <code class="skill-name">write-tech-landing</code>
+              <span class="skill-line">Use when writing or redesigning a public product landing page.</span>
+            </a>
+          </li>
+      </ul>
     </section>
 
-    <section class="close">
-      <h2>Install them in this project</h2>
-      <p>The getting-started path uses <code>npx skills add</code>. The check is the directories under <code>./.agents/skills/</code>.</p>
+    <section class="group" id="shipping" aria-labelledby="shipping-title">
+      <header class="group-head">
+        <h2 id="shipping-title">Shipping</h2>
+        <p class="group-count">5 skills</p>
+        <p class="group-line">Deploy with SlopKit Push, then tag, publish and check a release through to the website.</p>
+      </header>
+      <ul class="skill-grid" role="list">
+          <li class="skill-card">
+            <a class="skill-card-link" href="/skills/slopkit-push/">
+              <code class="skill-name">slopkit-push</code>
+              <span class="skill-line">Use when working on SlopKit Push deploys: deploy.nix, the GitLab catalog component slopkit/push/deploy, flake.nix push input, dockerfile vs static apps, app.components.</span>
+            </a>
+          </li>
+          <li class="skill-card">
+            <a class="skill-card-link" href="/skills/slopkit-release/">
+              <code class="skill-name">slopkit-release</code>
+              <span class="skill-line">Use when asked to release, cut, tag, ship or publish a new version of a project, or to confirm that a released version reached its artifact, update channel and website.</span>
+            </a>
+          </li>
+          <li class="skill-card">
+            <a class="skill-card-link" href="/skills/forge-release/">
+              <code class="skill-name">forge-release</code>
+              <span class="skill-line">Use when tagging a release commit, creating a GitLab or GitHub release with the changelog as its description.</span>
+            </a>
+          </li>
+          <li class="skill-card">
+            <a class="skill-card-link" href="/skills/cram/">
+              <code class="skill-name">cram</code>
+              <span class="skill-line">Use when a project has a cram.toml or builds with <code>cram build</code>, when publishing, promoting or rolling back a cram app version.</span>
+            </a>
+          </li>
+          <li class="skill-card">
+            <a class="skill-card-link" href="/skills/release-website/">
+              <code class="skill-name">release-website</code>
+              <span class="skill-line">Use after a release, changelog entry or version change, when a product&#x27;s website, docs, install script or README may still describe the old version.</span>
+            </a>
+          </li>
+      </ul>
+    </section>
+
+    <section class="group" id="analytics" aria-labelledby="analytics-title">
+      <header class="group-head">
+        <h2 id="analytics-title">Analytics</h2>
+        <p class="group-count">2 skills</p>
+        <p class="group-line">Add events and metrics to a product, then build SlopKit Analytics pages from them.</p>
+      </header>
+      <ul class="skill-grid" role="list">
+          <li class="skill-card">
+            <a class="skill-card-link" href="/skills/analytics-instrument/">
+              <code class="skill-name">analytics-instrument</code>
+              <span class="skill-line">Use when adding a new SlopKit Analytics event or metric to a product.</span>
+            </a>
+          </li>
+          <li class="skill-card">
+            <a class="skill-card-link" href="/skills/analytics-page/">
+              <code class="skill-name">analytics-page</code>
+              <span class="skill-line">Use when adding or changing a SlopKit Analytics panel page.</span>
+            </a>
+          </li>
+      </ul>
+    </section>
+
+    <section class="group" id="testing" aria-labelledby="testing-title">
+      <header class="group-head">
+        <h2 id="testing-title">Testing</h2>
+        <p class="group-count">1 skill</p>
+        <p class="group-line">Write, run and debug end-to-end tests with SlopKit Hunt.</p>
+      </header>
+      <ul class="skill-grid" role="list">
+          <li class="skill-card">
+            <a class="skill-card-link" href="/skills/hunt/">
+              <code class="skill-name">hunt</code>
+              <span class="skill-line">Use when writing, changing, running or debugging end-to-end tests for a product that uses SlopKit Hunt.</span>
+            </a>
+          </li>
+      </ul>
+    </section>
+
+    <section class="group" id="product" aria-labelledby="product-title">
+      <header class="group-head">
+        <h2 id="product-title">Product</h2>
+        <p class="group-count">10 skills</p>
+        <p class="group-line">Find what a product still lacks before or after launch, and get a list of prompts that fix it.</p>
+      </header>
+      <ul class="skill-grid" role="list">
+          <li class="skill-card skill-card--audit">
+            <a class="skill-card-link" href="/skills/product-audit/">
+              <code class="skill-name">product-audit</code>
+              <span class="skill-line">Use when auditing what a product still lacks before or after launch.</span>
+            </a>
+            <p class="cat-label" id="audit-categories">Nine audit Categories. The orchestrator runs each one as its own skill.</p>
+            <ol class="cat-list" aria-labelledby="audit-categories">
+              <li><a href="/skills/product-audit-seo/"><code class="cat-name">seo</code><span class="cat-covers">robots.txt, sitemaps, Search Console, meta and Open Graph, canonical URLs, structured data, performance signals</span></a></li>
+              <li><a href="/skills/product-audit-agent-readiness/"><code class="cat-name">agent-readiness</code><span class="cat-covers">llms.txt, Markdown docs, AGENTS.md, AI crawler rules, MCP and API discoverability</span></a></li>
+              <li><a href="/skills/product-audit-positioning/"><code class="cat-name">positioning</code><span class="cat-covers">landing page, value proposition, audience, proof, pricing page</span></a></li>
+              <li><a href="/skills/product-audit-onboarding-docs/"><code class="cat-name">onboarding-docs</code><span class="cat-covers">README, getting started, time to first success, reference docs</span></a></li>
+              <li><a href="/skills/product-audit-community/"><code class="cat-name">community</code><span class="cat-covers">contributing guide, code of conduct, issue and PR templates, channels, response times</span></a></li>
+              <li><a href="/skills/product-audit-launch-distribution/"><code class="cat-name">launch-distribution</code><span class="cat-covers">launch channels, changelog, release notes, social presence, newsletter, directories</span></a></li>
+              <li><a href="/skills/product-audit-analytics-feedback/"><code class="cat-name">analytics-feedback</code><span class="cat-covers">product analytics, funnels, feedback channels, error reporting from users</span></a></li>
+              <li><a href="/skills/product-audit-trust-legal/"><code class="cat-name">trust-legal</code><span class="cat-covers">license, privacy policy, terms, security.txt and SECURITY.md, cookie consent, status page</span></a></li>
+              <li><a href="/skills/product-audit-release-reliability/"><code class="cat-name">release-reliability</code><span class="cat-covers">CI, versioning, release process, monitoring, uptime, backups</span></a></li>
+            </ol>
+          </li>
+      </ul>
+    </section>
+
+    <section class="group" id="tooling" aria-labelledby="tooling-title">
+      <header class="group-head">
+        <h2 id="tooling-title">Tooling</h2>
+        <p class="group-count">3 skills</p>
+        <p class="group-line">Fix a skill that gave a bad result, keep a session log, and publish a page someone can comment on.</p>
+      </header>
+      <ul class="skill-grid" role="list">
+          <li class="skill-card">
+            <a class="skill-card-link" href="/skills/refining-skills/">
+              <code class="skill-name">refining-skills</code>
+              <span class="skill-line">Use when a skill produced a bad result and there is an example plus a comment about what was wrong.</span>
+            </a>
+          </li>
+          <li class="skill-card">
+            <a class="skill-card-link" href="/skills/mem/">
+              <code class="skill-name">mem</code>
+              <span class="skill-line">Use at the start of work, after every decision, hurdle or state change, and when continuing a previous session, to keep the session log current with mem.</span>
+            </a>
+          </li>
+          <li class="skill-card">
+            <a class="skill-card-link" href="/skills/quickpage/">
+              <code class="skill-name">quickpage</code>
+              <span class="skill-line">Use when asked to publish, share, update or look up a page on quickpage (quickpage.slopkit.dev), to give someone a link to a write-up, report, diagram or checklist.</span>
+            </a>
+          </li>
+      </ul>
+    </section>
+<!-- groups:end -->
+    </div>
+
+    <section class="close" aria-labelledby="close-title">
+      <h2 id="close-title">Install the pack in this project</h2>
+      <p>The install command from <a href="/start/">Getting started</a> puts one folder per skill under <code>./.agents/skills/</code>:</p>
+      <pre>.agents/skills
+├── hunt
+├── product-audit
+├── slopkit-push
+├── write-tech-core
+└── ...</pre>
       <div class="actions">
-        <a class="vk-btn" href="/start/">Get them installed</a>
-        <a class="vk-btn vk-btn--secondary" href="/skills/">Skill reference</a>
+        <a class="vk-btn" href="/start/">Install the pack</a>
+        <a class="vk-btn vk-btn--secondary" href="https://gitlab.techtailors.net/slopkit/skills" rel="noopener noreferrer" target="_blank">Read the source on GitLab</a>
       </div>
     </section>
 
