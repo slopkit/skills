@@ -30,6 +30,10 @@ Personal skills for technical writing and SlopKit Push deploys.
 - `forge-release`
 - `release-website`
 - `hunt`
+- `product-audit`, with one `product-audit-<category>` skill per audit
+  Category: `seo`, `agent-readiness`, `positioning`, `onboarding-docs`,
+  `community`, `launch-distribution`, `analytics-feedback`, `trust-legal`,
+  `release-reliability`
 
 Each write-tech skill is user-invoked. Name the skill when you want the agent
 to apply it. The focused skills load the shared evidence and style rules from
@@ -81,6 +85,15 @@ deploys. The agent applies it when that work starts.
 Snapshots, Stubs and Clock Shifts for Controlled Environments, and reading a
 failed run. `reference.md` has the Step API, `hunt.toml` and the flags;
 `pitfalls.md` has the mistakes that failed runs before.
+
+`product-audit` finds what a product still lacks and turns it into a
+prioritized list of prompts for agents. It dispatches one subagent per
+Category, grills the owner with `grilling` on the gaps the audit cannot
+settle, and writes a Run folder, `docs/product-audit/YYYY-MM-DD/`, with
+`audit.json`, an offline `report.html`, a `prompt-<category>-fixes.md` per
+Category, and an optional `prompt-meta.md` that orchestrates all fixes. Each
+`product-audit-<category>` skill also runs on its own. The vocabulary is in
+[`skills/product-audit/GLOSSARY.md`](skills/product-audit/GLOSSARY.md).
 
 `analytics-page` and `analytics-instrument` are for SlopKit Analytics panel
 pages and new event or metric names.
