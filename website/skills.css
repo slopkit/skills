@@ -46,13 +46,36 @@
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
   --dur: 150ms;
 
+  --vk-font-display: var(--font-display);
+  --vk-navbar-max-width: 72rem;
+}
+
+/* Map the shared slopkit-ui palette onto these tokens. slopkit-ui sets its
+   own (indigo and violet) palette under [data-vk-theme="dark"] and, inside a
+   prefers-color-scheme media query, under :root:not([data-vk-theme="light"]),
+   which outranks a plain :root. html:root[data-vk-theme] is more specific than
+   both, so no component falls back to the library's colors. */
+html:root[data-vk-theme] {
   --vk-color-primary: var(--accent-fill);
   --vk-color-primary-hover: var(--accent-fill-hover);
   --vk-color-primary-active: var(--accent-fill-hover);
   --vk-color-primary-light: color-mix(in srgb, var(--accent) 35%, transparent);
+  --vk-color-primary-subtle: color-mix(in srgb, var(--accent) 12%, transparent);
   --vk-color-on-primary: var(--accent-fg);
-  --vk-font-display: var(--font-display);
-  --vk-navbar-max-width: 72rem;
+  --vk-color-accent: var(--accent);
+  --vk-gradient-brand-end: var(--accent-fill-hover);
+
+  --vk-color-surface: var(--bg-surface);
+  --vk-color-surface-alt: var(--bg-subtle);
+  --vk-color-surface-sunken: var(--bg-canvas);
+  --vk-color-surface-hover: var(--bg-subtle);
+  --vk-color-text: var(--fg-primary);
+  --vk-color-text-secondary: var(--fg-secondary);
+  --vk-color-text-muted: var(--fg-muted);
+  --vk-color-border: var(--border-hairline);
+  --vk-color-border-strong: var(--border-hairline);
+
+  --vk-ring: color-mix(in srgb, var(--focus) 45%, transparent);
 }
 
 html {

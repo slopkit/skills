@@ -32,8 +32,11 @@ tokens. The tokens live at the top of `skills.css`.
 - `--accent-fill`: `#be123c` — button fill; `--accent-fg` `#fff7f8` on it is 6.0:1. White on `#e11d48` is 4.45:1 and fails, so the identity rose is never a text background.
 - `--focus`: `#fb7185` — 2px focus ring, 2px offset
 
-The `--vk-color-*` variables of `slopkit-ui.css` are mapped onto these, so
-`vk-navbar` and `.vk-btn` follow the same palette.
+Every `--vk-color-*` variable of `slopkit-ui.css` is mapped onto these under
+`html:root[data-vk-theme]`, so `vk-navbar`, `.vk-btn` and focus rings follow the
+same palette. A plain `:root` is not enough: slopkit-ui sets its indigo palette
+under `:root:not([data-vk-theme="light"])` for dark-mode systems, which
+outranks it.
 
 ## 3. Typography & Optical Rules
 
