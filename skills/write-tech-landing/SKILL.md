@@ -18,6 +18,8 @@ A landing page is the pitch for the **product as a whole**. It is not a lesson a
 
 **REQUIRED SUB-SKILL:** `grilling` for product values. `/grill-me` is that skill. Do this after the private brief and before any landing copy.
 
+When `frontend-design` or `grilling` is not installed, get it with the `skill-retrieval` skill.
+
 **Violating the letter of the rules is violating the spirit of the rules.**
 
 ## Page contract

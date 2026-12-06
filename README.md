@@ -20,6 +20,7 @@ Personal skills for technical writing and SlopKit Push deploys.
 - `write-tech-changelog`
 - `write-tech-landing`
 - `refining-skills`
+- `skill-retrieval`
 - `slopkit-push`
 - `analytics-page`
 - `analytics-instrument`
@@ -42,6 +43,11 @@ to apply it. The focused skills load the shared evidence and style rules from
 
 `refining-skills` is for improving an existing skill from a bad example and a
 comment.
+
+`skill-retrieval` gets a skill that another skill needs but is not installed:
+it checks what is loaded, installs with `npx skills add` (pinned or from
+`skills-lock.json`), fetches the folder directly when the CLI cannot, and
+reads the skill before following it.
 
 `write-tech-landing` is for a public product pitch. It loads
 `write-tech-getting-started`, `write-tech-reference`, `frontend-design`,

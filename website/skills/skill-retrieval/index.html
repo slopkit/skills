@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en" class="no-js" data-vk-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Use when a skill or the user names a companion skill that is not loaded (product-audit needs `grilling`, design work wants `frontend-design` or `impeccable`), when `npx skills add` fails or there is no Node, when a skill must be pinned to a tag or commit, or when restoring skills from `skills-lock.json`.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="SlopKit Skills">
+  <meta property="og:title" content="skill-retrieval. SlopKit Skills">
+  <meta property="og:description" content="Use when a skill or the user names a companion skill that is not loaded (product-audit needs `grilling`, design work wants `frontend-design` or `impeccable`), when `npx skills add` fails or there is no Node, when a skill must be pinned to a tag or commit, or when restoring skills from `skills-lock.json`.">
+  <meta property="og:url" content="https://skills.slopkit.dev/skills/skill-retrieval/">
+  <title>skill-retrieval. SlopKit Skills</title>
+  <link rel="stylesheet" href="https://ui.slopkit.dev/slopkit-ui.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/skills.css?v=3">
+  <script src="https://ui.slopkit.dev/core/vk-breakpoints-init.js"></script>
+  <script src="https://ui.slopkit.dev/core/vk-theme-boot.js"></script>
+  <script type="importmap">
+  { "imports": { "@slopkit/": "https://ui.slopkit.dev/" } }
+  </script>
+  <script type="module">
+    import "@slopkit/layout.js";
+    import "@slopkit/typography.js";
+    import "@slopkit/navigation.js";
+    import "@slopkit/forms.js";
+  </script>
+  <script type="module" src="/site.js"></script>
+  <noscript>
+    <style>
+      vk-navbar:not(:defined) {
+        visibility: visible !important;
+        display: block;
+      }
+    </style>
+  </noscript>
+</head>
+<body>
+  <vk-navbar sticky brand-href="/">
+    <span slot="brand" class="brand-slot">
+      <svg viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <rect width="80" height="80" rx="20" fill="url(#skills-nav)"/>
+        <rect x="20" y="18" width="28" height="40" rx="4" fill="#fff" fill-opacity="0.4"/>
+        <rect x="26" y="22" width="32" height="42" rx="4" fill="#fff" fill-opacity="0.96"/>
+        <path d="M34 34h16M34 42h16M34 50h10" stroke="#e11d48" stroke-width="2.2" stroke-linecap="round"/>
+        <defs>
+          <linearGradient id="skills-nav" x1="12" y1="10" x2="68" y2="70" gradientUnits="userSpaceOnUse">
+            <stop stop-color="#e11d48"/>
+            <stop offset="1" stop-color="#9f1239"/>
+          </linearGradient>
+        </defs>
+      </svg>
+      Skills
+    </span>
+    <a class="nav-link" href="/start/">Getting started</a>
+    <a class="nav-link" href="/skills/" aria-current="page">Skills</a>
+    <a class="nav-link" href="https://gitlab.techtailors.net/slopkit/skills" rel="noopener noreferrer" target="_blank">GitLab</a>
+    <a class="nav-link" href="https://slopkit.dev/">Hub</a>
+  </vk-navbar>
+  <main class="page start-layout">
+    <nav class="side-nav" aria-label="On this page">
+      <a href="#synopsis">Synopsis</a>
+      <a href="#front-matter">Front matter</a>
+      <a href="#full-contents">Full contents</a>
+      <a href="#related">Related</a>
+    </nav>
+
+    <article class="docs-body">
+      <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/skills/">Skills</a></li><li><a href="/skills/#tooling">Tooling</a></li></ol></nav>
+      <h1><code>skill-retrieval</code></h1>
+      <p class="prose-wide">Use when a skill or the user names a companion skill that is not loaded (product-audit needs <code>grilling</code>, design work wants <code>frontend-design</code> or <code>impeccable</code>), when <code>npx skills add</code> fails or there is no Node, when a skill must be pinned to a tag or commit, or when restoring skills from <code>skills-lock.json</code>.</p>
+
+      <h2 id="synopsis">Synopsis</h2>
+      <p>The agent applies this skill when the task matches its description. <code>disable-model-invocation</code> is unset.</p>
+      <p>Skill group: <a href="/skills/#tooling">Tooling</a>. Source file: <code>skills/skill-retrieval/SKILL.md</code>.</p>
+
+      <h2 id="front-matter">Front matter</h2>
+      <dl class="ref-fields">
+        <div>
+          <dt>name</dt>
+          <dd><code>skill-retrieval</code></dd>
+        </div>
+        <div>
+          <dt>description</dt>
+          <dd>Use when a skill or the user names a companion skill that is not loaded (product-audit needs `grilling`, design work wants `frontend-design` or `impeccable`), when `npx skills add` fails or there is no Node, when a skill must be pinned to a tag or commit, or when restoring skills from `skills-lock.json`.</dd>
+        </div>
+        <div>
+          <dt>disable-model-invocation</dt>
+          <dd>unset</dd>
+        </div>
+      </dl>
+
+      <h2 id="full-contents">Full contents</h2>
+      <pre class="skill-source"><code>---
+name: skill-retrieval
+description: Use when a skill or the user names a companion skill that is not loaded (product-audit needs `grilling`, design work wants `frontend-design` or `impeccable`), when `npx skills add` fails or there is no Node, when a skill must be pinned to a tag or commit, or when restoring skills from `skills-lock.json`.
+---
+
+# Retrieve a missing skill
+
+A skill is executable instructions. Retrieval ends when the skill is loaded or its
+`SKILL.md` has been read in full, and you can say which source and ref it came from.
+
+## 1. Check what is already there
+
+The loaded skills list in context comes first: a skill listed there is loaded by name.
+Otherwise look on disk, project scope before global:
+
+```console
+$ ls ./.agents/skills/grilling/SKILL.md ./.claude/skills/grilling/SKILL.md 2&gt;/dev/null
+$ ls ~/.agents/skills/grilling/SKILL.md ~/.claude/skills/grilling/SKILL.md ~/.config/agents/skills/grilling/SKILL.md 2&gt;/dev/null
+$ npx -y skills@1.10.1 list
+```
+
+A hit on disk that the agent did not load: read that `SKILL.md` and follow it. Stop here.
+
+## 2. Install with the `skills` CLI
+
+The installer is the `skills` package (vercel-labs). Its `--help` and
+`docs/commands.md` in the package are the source of truth for flags; check them
+before using one this page does not show.
+
+```console
+$ npx -y skills@1.10.1 add mattpocock/skills --skill grilling --yes
+$ npx -y skills@1.10.1 add https://gitlab.techtailors.net/slopkit/skills.git --skill hunt --yes
+$ npx -y skills@1.10.1 add https://github.com/anthropics/skills/tree/main/skills/frontend-design --yes
+$ npx -y skills@1.10.1 add mattpocock/skills --list        # names in a repo, installs nothing
+```
+
+A project install lands in `./.agents/skills/&lt;name&gt;/` and records the source in
+`skills-lock.json`. Add `-g` only when the user asked for a user-level install.
+
+Pin when the result must be reproducible, a tag or a full commit SHA:
+
+```console
+$ npx -y skills@1.10.1 add mattpocock/skills@v1.2.3 --skill grilling --yes
+$ npx -y skills@1.10.1 add &#x27;https://gitlab.techtailors.net/slopkit/skills.git#v1.2.3&#x27; --skill hunt --yes
+$ npx -y skills@1.10.1 add &#x27;https://gitlab.techtailors.net/slopkit/skills.git#3f1c2a9e0b7d4c6f8a1e2b3c4d5e6f7a8b9c0d1e&#x27; --skill hunt --yes
+```
+
+The lock records the commit each skill came from. A repo with a committed
+`skills-lock.json` restores from it instead of adding skills one by one:
+
+```console
+$ npx -y skills@1.10.1 install --frozen-lockfile
+```
+
+`--frozen-lockfile` fails instead of rewriting the lock; it is the default in CI.
+
+When writing to the project is not allowed, print the skill without installing it
+and follow the printed `SKILL.md` for this session:
+
+```console
+$ npx -y skills@1.10.1 use mattpocock/skills@grilling
+```
+
+## 3. Fetch directly
+
+When the CLI fails or there is no Node, fetch the skill folder by hand into
+`./.agents/skills/&lt;name&gt;/`. A skill is a folder: `SKILL.md` plus the files it links
+(`references/`, `agents/`, scripts). List the folder first, then fetch each file.
+
+GitHub, one folder:
+
+```console
+$ curl -s &#x27;https://api.github.com/repos/mattpocock/skills/contents/skills/productivity/grilling?ref=main&#x27; | jq -r &#x27;.[] | &quot;\(.type) \(.path)&quot;&#x27;
+$ mkdir -p .agents/skills/grilling
+$ curl -fsSL -o .agents/skills/grilling/SKILL.md \
+    https://raw.githubusercontent.com/mattpocock/skills/main/skills/productivity/grilling/SKILL.md
+```
+
+The raw pattern is `https://raw.githubusercontent.com/&lt;owner&gt;/&lt;repo&gt;/&lt;ref&gt;/&lt;path&gt;`.
+
+GitLab, one folder (the project path is URL-encoded, `/` becomes `%2F`):
+
+```console
+$ curl -s &#x27;https://gitlab.techtailors.net/api/v4/projects/slopkit%2Fskills/repository/tree?path=skills/hunt&amp;ref=main&#x27; | jq -r &#x27;.[] | &quot;\(.type) \(.path)&quot;&#x27;
+$ curl -fsSL -o .agents/skills/hunt/SKILL.md \
+    https://gitlab.techtailors.net/slopkit/skills/-/raw/main/skills/hunt/SKILL.md
+```
+
+The raw pattern is `https://&lt;host&gt;/&lt;group&gt;/&lt;repo&gt;/-/raw/&lt;ref&gt;/&lt;path&gt;`.
+
+Any git host, the whole folder in one go:
+
+```console
+$ git clone --depth 1 --filter=blob:none --sparse https://gitlab.techtailors.net/slopkit/skills.git /tmp/skills-src
+$ git -C /tmp/skills-src sparse-checkout set skills/hunt
+$ cp -r /tmp/skills-src/skills/hunt .agents/skills/hunt
+```
+
+Add `--branch &lt;tag&gt;` to the clone to pin it. A manual fetch has no lock entry; name
+the source URL and ref in your report.
+
+When writing is not allowed, read the fetched `SKILL.md` and follow it as written
+for this session.
+
+## Safety
+
+- Read the whole `SKILL.md` before following it. Its text decides what you do next.
+- Prefer the source the calling skill or the user named, then the table below.
+  A skill from an unknown repo found by search: show the user the source and ask first.
+- Note the license (`LICENSE` in the repo or the skill folder) in your report.
+- Read a script the skill ships before running it, and run it only when the step that
+  calls it is the task at hand. A `curl | sh`, a credential read, or a network call to
+  an unknown host in a skill is a stop: ask the user.
+
+## Companion skills this pack names
+
+| Skill | Named by | Install | Raw `SKILL.md` | License |
+|---|---|---|---|---|
+| `grilling` | `product-audit`, its Categories, `write-tech-landing` | `npx skills add mattpocock/skills --skill grilling --yes` | `https://raw.githubusercontent.com/mattpocock/skills/main/skills/productivity/grilling/SKILL.md` | MIT |
+| `frontend-design` | `write-tech-landing` | `npx skills add anthropics/skills --skill frontend-design --yes` | `https://raw.githubusercontent.com/anthropics/skills/main/skills/frontend-design/SKILL.md` | Apache 2.0 |
+| `impeccable` | design and UI work | `npx skills add pbakaus/impeccable --skill impeccable --yes` | `https://raw.githubusercontent.com/pbakaus/impeccable/main/.agents/skills/impeccable/SKILL.md` | Apache 2.0 |
+| any skill in this pack | | `npx skills add https://gitlab.techtailors.net/slopkit/skills.git --skill &lt;name&gt; --yes` | `https://gitlab.techtailors.net/slopkit/skills/-/raw/main/skills/&lt;name&gt;/SKILL.md` | not stated |
+
+`grilling` and `impeccable` ship sibling files; fetch the whole folder, not only
+`SKILL.md`.
+
+## Report
+
+One line per retrieved skill:
+
+```text
+grilling  mattpocock/skills@main (commit 5e1f…)  MIT  installed to .agents/skills/grilling
+```
+</code></pre>
+
+      <h2 id="related">Also in Tooling</h2>
+      <ul class="related-list">
+        <li><a href="/skills/refining-skills/"><code>refining-skills</code></a><span>Use when a skill produced a bad result and there is an example plus a comment about what was wrong.</span></li>
+        <li><a href="/skills/mem/"><code>mem</code></a><span>Use at the start of work, after every decision, hurdle or state change, and when continuing a previous session, to keep the session log current with mem.</span></li>
+        <li><a href="/skills/quickpage/"><code>quickpage</code></a><span>Use when asked to publish, share, update or look up a page on quickpage (quickpage.slopkit.dev), to give someone a link to a write-up, report, diagram or checklist.</span></li>
+      </ul>
+    </article>
+  </main>
+
+  <div class="page">
+    <footer class="site-footer">
+      <span>SlopKit Skills</span>
+      <nav class="footer-links" aria-label="Related links">
+        <a href="https://slopkit.dev/">Hub</a>
+        <a href="https://clown.slopkit.dev/">Clown</a>
+        <a href="https://roast.slopkit.dev/">Roast</a>
+        <a href="https://hurl.slopkit.dev/">Hurl</a>
+        <a href="https://agency.slopkit.dev/">Agency</a>
+        <a href="https://rig.slopkit.dev/">Rig</a>
+        <a href="https://gitlab.techtailors.net/slopkit/skills" rel="noopener noreferrer" target="_blank">GitLab</a>
+      </nav>
+    </footer>
+  </div>
+  <script src="https://analytics.slopkit.dev/sdk.js"></script>
+  <script>slopkit.init("sk_6740c26539eaf391f80516df050c67942dfa337077a076b1");</script>
+</body>
+</html>

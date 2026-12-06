@@ -48,6 +48,7 @@
       "skills/product-audit-performance/index.html"
       "skills/product-audit-conversion-activation/index.html"
       "skills/refining-skills/index.html"
+      "skills/skill-retrieval/index.html"
       "skills/mem/index.html"
       "skills/quickpage/index.html"
     ];

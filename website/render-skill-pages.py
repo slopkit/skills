@@ -89,8 +89,8 @@ GROUPS = [
     {
         "id": "tooling",
         "name": "Tooling",
-        "line": "Fix a skill that gave a bad result, keep a session log, and publish a page someone can comment on.",
-        "skills": ["refining-skills", "mem", "quickpage"],
+        "line": "Fix a skill that gave a bad result, get a skill another one needs, keep a session log, and publish a page someone can comment on.",
+        "skills": ["refining-skills", "skill-retrieval", "mem", "quickpage"],
     },
 ]
 
