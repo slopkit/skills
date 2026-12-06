@@ -282,6 +282,17 @@ def render_index(skills: dict, covers: dict[str, str]) -> str:
             </a>
           </li>"""
             )
+            if name == AUDIT:
+                total = sum(len(audit_checks(f"{AUDIT}-{c}")) for c in AUDIT_CATEGORIES if f"{AUDIT}-{c}" in skills)
+                rows.append(
+                    f"""          <li class="ref-row ref-row--sub">
+            <a href="/skills/{AUDIT}/checks/">
+              <code class="skill-name">All {total} Checks</code>
+              <span class="skill-line">Every Check of the {len(AUDIT_CATEGORIES)} Categories as one checklist you can tick off by hand.</span>
+              <span class="ref-mode">Checklist</span>
+            </a>
+          </li>"""
+                )
         missing = [n for n in group["skills"] if n not in skills]
         if missing:
             names = ", ".join(f"<code>{html.escape(n)}</code>" for n in missing)
@@ -375,6 +386,14 @@ def render_skill(skill: dict, skills: dict) -> str:
       <ol class="cat-list cat-list--page">
 {category_items(skills, audit_covers(), "        ")}
       </ol>
+"""
+    if name in AUDIT_CATEGORY_SKILLS:
+        cat = name.removeprefix(f"{AUDIT}-")
+        n = len(audit_checks(name))
+        extra_nav += f'\n      <a href="/skills/{AUDIT}/checks/#{cat}">Checks <span class="side-count">{n}</span></a>'
+        extra += f"""
+      <h2 id="checks">Checks</h2>
+      <p>This Category runs {n} Checks. <a href="/skills/{AUDIT}/checks/#{cat}">Tick them off on the checklist page</a>, which lists every Check of all {len(AUDIT_CATEGORIES)} Categories.</p>
 """
     if skill["siblings"]:
         extra_nav += '\n      <a href="#files">Files</a>'
