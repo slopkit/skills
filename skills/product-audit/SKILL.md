@@ -17,8 +17,8 @@ and write the outputs. The audit never changes the product.
 
 | Category | Skill | Covers |
 |---|---|---|
-| seo | `product-audit-seo` | robots.txt, sitemaps, Search Console, meta and Open Graph, canonical URLs, structured data, performance signals |
-| agent-readiness | `product-audit-agent-readiness` | llms.txt, Markdown docs, AGENTS.md, AI crawler rules, MCP and API discoverability |
+| seo | `product-audit-seo` | robots.txt, sitemaps, Search Console, meta and Open Graph, canonical URLs, structured data |
+| agent-readiness | `product-audit-agent-readiness` | llms.txt, Markdown docs, AGENTS.md, AI crawler rules, MCP and API discoverability, SDKs and API versioning |
 | positioning | `product-audit-positioning` | landing page, value proposition, audience, proof, pricing page |
 | onboarding-docs | `product-audit-onboarding-docs` | README, getting started, time to first success, reference docs |
 | community | `product-audit-community` | contributing guide, code of conduct, issue and PR templates, channels, response times |
@@ -26,6 +26,10 @@ and write the outputs. The audit never changes the product.
 | analytics-feedback | `product-audit-analytics-feedback` | product analytics, funnels, feedback channels, error reporting from users |
 | trust-legal | `product-audit-trust-legal` | license, privacy policy, terms, security.txt and SECURITY.md, cookie consent, status page |
 | release-reliability | `product-audit-release-reliability` | CI, versioning, release process, monitoring, uptime, backups |
+| supply-chain-security | `product-audit-supply-chain-security` | CI hardening, pinned dependencies and actions, SBOMs, verifiable provenance, registry account security, vulnerability response |
+| accessibility | `product-audit-accessibility` | WCAG 2.2 AA on landing, docs and app, keyboard and focus, contrast, CLI output, accessibility feedback route |
+| performance | `product-audit-performance` | Core Web Vitals from field data, page weight, caching and compression, API latency, CLI startup and install size |
+| conversion-activation | `product-audit-conversion-activation` | every path from the call to action to first value: sign-up, waitlist, checkout, transactional email, cancel |
 
 Run every Category. One that does not fit the Product Profile returns its
 Checks as `na`; never skip a Category silently.

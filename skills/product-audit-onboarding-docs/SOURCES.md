@@ -137,3 +137,33 @@ first. All sources were accessed on 2026-12-06 unless noted otherwise.
   Card-deck tutorials make interfaces seem harder than they are. Use short,
   skippable, contextual tips, and fix the interface first.
   Checks: onboarding-docs-19, onboarding-docs-21.
+
+## Translated docs
+
+- [Localizing Kubernetes documentation](https://kubernetes.io/docs/contribute/localization/),
+  Kubernetes Docs, accessed 2026-12-06.
+  A localization must cover a defined minimum (home, setup, the basic
+  tutorials, site strings) before it goes live. Machine translation alone is
+  not acceptable; humans review it. A team of at least two keeps it current,
+  and each milestone starts by listing upstream changes with diff scripts
+  that report outdated files.
+  Checks: onboarding-docs-22, onboarding-docs-24.
+- [i18n: Introduction](https://docusaurus.io/docs/i18n/introduction),
+  Docusaurus, accessed 2026-12-06.
+  Locales are declared in config, translated files live per locale under
+  `i18n/<locale>/`, a locale dropdown appears in the navbar, and the workflow
+  can run through Git or a platform such as Crowdin.
+  Checks: onboarding-docs-22, onboarding-docs-23, onboarding-docs-24.
+- [Guiding users to translated pages](https://www.w3.org/International/questions/qa-site-conneg),
+  W3C Internationalization, accessed 2026-12-06.
+  Link every page to its other language versions with labels in their own
+  language, avoid flags, do not infer language from IP address, and let a
+  user's explicit choice override negotiation and persist.
+  Checks: onboarding-docs-23.
+- [Managing multi-regional and multilingual sites](https://developers.google.com/search/docs/specialty/international/managing-multi-regional-sites),
+  Google Search Central, accessed 2026-12-06.
+  Use a separate URL per language, link the language versions to each other,
+  and avoid automatically redirecting users between language versions.
+  Translate the main content, not only the navigation. `hreflang` belongs to
+  `seo`.
+  Checks: onboarding-docs-22, onboarding-docs-23.

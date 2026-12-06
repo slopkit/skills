@@ -79,7 +79,7 @@ together.
   Checks: trust-legal-06, trust-legal-07, trust-legal-19.
 - [GDPR Article 28](https://gdpr-info.eu/art-28-gdpr/), Regulation (EU)
   2016/679. Processing on behalf of a controller needs a contract (DPA) and
-  authorisation for subprocessors. Checks: trust-legal-18.
+  authorisation for subprocessors. Checks: trust-legal-18, trust-legal-28.
 - [Guidelines 2/2023 on the technical scope of Art. 5(3) ePrivacy Directive](https://www.edpb.europa.eu/our-work-tools/documents/public-consultations/2023/guidelines-22023-technical-scope-art-53-eprivacy_en),
   EDPB, v2.0 adopted 7 Oct 2024. Consent rules cover cookies and any storage
   or access on the device, including pixels and local storage. Checks:
@@ -90,6 +90,37 @@ together.
 - [Digitale-Dienste-Gesetz §5](https://www.gesetze-im-internet.de/ddg/__5.html),
   German Federal Ministry of Justice. The imprint duty for business-like
   digital services (replaced TMG §5 in May 2024). Checks: trust-legal-10.
+
+## Data governance
+
+- [Regulation (EU) 2016/679 (GDPR)](https://eur-lex.europa.eu/eli/reg/2016/679/oj/eng),
+  EUR-Lex, accessed 2026-12-06. Art. 30: controllers and processors keep a
+  record of processing (purposes, categories of data and people, recipients,
+  transfers, retention, security measures); the exemption for organisations
+  under 250 staff does not cover regular or special-category processing.
+  Art. 5(1)(e) and Recital 39: keep data no longer than needed, with time
+  limits for erasure or periodic review. Art. 12(3): answer rights requests
+  within one month. Art. 17 and 20: erasure, and export in a structured,
+  commonly used, machine-readable format. Art. 28(2): under a general
+  authorisation, the processor informs the controller of intended changes to
+  subprocessors so it can object. Checks: trust-legal-25, trust-legal-26,
+  trust-legal-27, trust-legal-28.
+- [Documentation (records of processing)](https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/accountability-and-governance/guide-to-accountability-and-governance/documentation/),
+  UK Information Commissioner's Office, accessed 2026-12-06 (the page itself
+  refused automated fetches; read via search summaries). Start from a data
+  map or information audit; the record must reflect current processing; a
+  generic list with no links between entries does not meet the duty. Checks:
+  trust-legal-25.
+- [5.1.1(v) Account deletion](https://developer.apple.com/help/app-review/guideline-reference/5-1-1-account-deletion),
+  Apple App Review, accessed 2026-12-06. Apps that support account creation
+  must let people start deletion inside the app since 30 June 2022;
+  deactivation is not deletion, and an unnecessarily hard flow fails review.
+  Checks: trust-legal-27.
+- [Understanding Google Play's app account deletion requirements](https://support.google.com/googleplay/android-developer/answer/13327111),
+  Play Console Help, accessed 2026-12-06. An in-app path plus a web link to
+  request deletion without reinstalling; deletion covers the data listed in
+  the Data safety form and copies held by service providers; any data kept
+  for security, fraud, or legal reasons is disclosed. Checks: trust-legal-27.
 
 ## EU product law and accessibility
 

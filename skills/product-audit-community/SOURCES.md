@@ -115,6 +115,36 @@ entry gives the URL, its title, one takeaway, and the Check IDs it supports.
   Discourse. Track a few forum metrics (page views, signups, DAU/MAU,
   accepted solutions) and turn each into a next action. Checks: community-23.
 
+## Maintainer sustainability and succession
+
+- [Concise Guide for Evaluating Open Source Software](https://best.openssf.org/Concise-Guide-for-Evaluating-Open-Source-Software),
+  OpenSSF Best Practices WG. Verify more than one maintainer, ideally from
+  different organizations, and significant activity in the last 12 months;
+  one maintainer is a single point of failure. Checks: community-24,
+  community-27.
+- [npm owner](https://docs.npmjs.com/cli/v10/commands/npm-owner), npm Docs.
+  `npm owner ls` lists everyone who can publish a package; there is one level
+  of access, so each owner can publish and add owners. Checks: community-24.
+- [Maintaining Balance for Open Source Maintainers](https://opensource.guide/maintaining-balance-for-open-source-maintainers/),
+  Open Source Guides (GitHub). Burnout shows as lost motivation, focus, and
+  empathy; write boundaries and availability in the README; delegate so more
+  than one person can answer and maintainers can take breaks. Checks:
+  community-25, community-27.
+- [Finding 5: More than half of maintainers have quit or considered quitting](https://blog.tidelift.com/finding-5-more-than-half-of-maintainers-have-quit-or-considered-quitting-and-heres-why),
+  Tidelift, 2023 maintainer survey. About 58% had quit or considered quitting
+  a project, with burnout a leading reason; the 2024 survey found 60% unpaid,
+  and unpaid maintainers more often work alone. Self-selected samples of a
+  few hundred, so trends only. Checks: community-25, community-27.
+- [Emeritus maintainers](https://contribute.cncf.io/maintainers/lifecycle/emeritus),
+  CNCF Contributors. Define an inactivity window in governance, confirm with
+  the person, record the move, remove active rights, list emeritus
+  maintainers publicly with their contributions, and thank them. Checks:
+  community-26.
+- [OWNERS files](https://www.kubernetes.dev/docs/guide/owners/), Kubernetes
+  Contributors. Inactive approvers (fewer than 10 recorded contributions in a
+  year) move to `emeritus_approvers`, which keeps credit but removes approval
+  rights. Checks: community-26.
+
 ## Community spaces and moderation
 
 - [Four steps to a safer server](https://discord.com/safety/360043653152-four-steps-to-a-super-safe-server),

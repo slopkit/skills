@@ -1,6 +1,6 @@
 ---
 name: product-audit-onboarding-docs
-description: Use when auditing whether a new user can get from zero to first success and find answers afterwards — README essentials, install paths, getting started and time to first success, tutorial/how-to/reference/explanation coverage, API and CLI reference, examples, troubleshooting, docs search, versioned docs, broken links, upgrade guides, and for SaaS the sign-up to first value path and empty states. Part of product-audit; also runs on its own.
+description: Use when auditing whether a new user can get from zero to first success and find answers afterwards — README essentials, install paths, getting started and time to first success, tutorial/how-to/reference/explanation coverage, API and CLI reference, examples, troubleshooting, docs search, versioned docs, broken links, upgrade guides, translated docs and the locale switch, and for SaaS the sign-up to first value path and empty states. Part of product-audit; also runs on its own.
 ---
 
 # Product audit: onboarding and docs
@@ -25,6 +25,8 @@ Other Categories own these:
   checks only that the README names it.
 - `analytics-feedback`: instrumenting the onboarding funnel. Use its data as
   evidence here when the owner has it.
+- `seo`: `hreflang` and indexing of translated pages. This Category checks
+  only that translated docs exist, can be reached, and stay current.
 
 ## Inputs
 
@@ -74,6 +76,9 @@ product people sign up for.
 | onboarding-docs-19 | Sign-up asks only for what the first success needs and lands the user on a guided first action, not a blank screen | commercial SaaS, hybrid with a hosted app | Read the sign-up and post-sign-up route code, or ask the owner for a walkthrough or recording. Do not create accounts in production. List the fields asked and the first screen shown. |
 | onboarding-docs-20 | Empty states explain what belongs there and offer the action that fills them | commercial SaaS, apps with a UI | Find empty-state components or zero-data branches in the UI source (`length === 0`, `EmptyState`). Check that each main list or dashboard has text and a primary action. |
 | onboarding-docs-21 | In-app help is contextual, short, and skippable, and links to the docs; no long forced tour | commercial SaaS, apps with a UI | Look for tour or tooltip libraries and help links in the UI source. Fail on a forced multi-step tour before first use, or on no route from the app to the docs. |
+| onboarding-docs-22 | Docs exist in each language the Goals target, covering at least install, the quickstart, and troubleshooting, and a fluent person reviewed them (no unreviewed machine translation) | only when the Goals or Profile name non-English markets; `na` otherwise, citing the Profile | List locales from the docs config (`i18n.locales` in `docusaurus.config.*`, `languages` in `hugo.toml` or `mkdocs.yml`, `i18n/<lang>/`, `content/<lang>/`). Fetch the quickstart in each locale. Ask the owner who reviews translations. |
+| onboarding-docs-23 | Every docs page links to its other language versions, labelled in their own language (not flags); the switch keeps the reader on the same page and is remembered; nobody is redirected by IP address | same as 22 | Read the switcher markup in `curl -sSL` of one deep page and follow a link: it lands on the same page in the other locale, not the docs home. Compare `curl -sSIL -H 'Accept-Language: de' <page>` with no header: a suggestion is fine, a forced redirect with no way back fails. |
+| onboarding-docs-24 | A translation workflow keeps locales current: a named process or platform syncs from the source language, outdated pages are detected and marked, and untranslated pages fall back to the source language with a notice | same as 22 | Find `crowdin.yml`, a Weblate or Transifex config, `l10n.toml`, or a documented PR process. For two pages compare `git log -1 --format=%cs` of the source and the translation; a translation older than a breaking source change, with no "outdated" banner, fails. |
 
 ### Trying an install
 
@@ -119,6 +124,8 @@ Ask only what files, URLs, and CLIs cannot tell you:
   account the owner provides settles `onboarding-docs-19` to
   `onboarding-docs-21`.
 - Which questions do support and community channels hear most from new users?
+- Which non-English markets do the Goals target, and who translates and
+  reviews docs for them?
 
 ## Fix Context
 
@@ -140,6 +147,9 @@ Ask only for Checks that failed. These are open-ended on purpose:
   `write-tech-readme`, `write-tech-getting-started`, `write-tech-reference`,
   and `write-tech-how-to` skills cover the matching page types.
 - Which platforms can a fixing agent actually test an install on?
+- How do translations get made and reviewed today, who notices when a
+  translated page falls behind, and which locales would you drop rather than
+  keep half-current?
 
 <!-- fragment:audit_finding_format -->
 ## Return format

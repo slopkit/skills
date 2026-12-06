@@ -241,3 +241,57 @@ Check.
   effects that vary by domain. Plain, factual, quotable pages are the lever
   the owner controls.
 - Checks: agent-readiness-22, 23.
+
+## Developer API surface
+
+### Azure SDK General Guidelines: Introduction
+
+- [Azure SDK General Guidelines: Introduction](https://azure.github.io/azure-sdk/general_introduction.html),
+  Microsoft, accessed 2026-12-06.
+- Takeaway: SDKs should be idiomatic per language, consistent, approachable,
+  diagnosable, and dependable; breaking changes are costly and need strong
+  justification. The guidelines cover .NET, Java, Python, TypeScript, Go,
+  Rust, C, C++, Android, and iOS.
+- Checks: agent-readiness-24.
+
+### The Deprecation HTTP Response Header Field (RFC 9745)
+
+- [RFC 9745](https://www.rfc-editor.org/rfc/rfc9745.html), IETF, March 2025,
+  accessed 2026-12-06.
+- Takeaway: `Deprecation: @<unix time>` says a resource is or will be
+  deprecated; `Link: rel="deprecation"` points to the policy or migration
+  notes; `Sunset` (RFC 8594) gives the date it stops responding and must not
+  precede the deprecation date.
+- Checks: agent-readiness-25.
+
+### API Versions (GitHub REST API)
+
+- [API Versions](https://docs.github.com/en/rest/about-the-rest-api/api-versions),
+  GitHub Docs, accessed 2026-12-06.
+- Takeaway: a worked example: versions named by date in a request header,
+  breaking changes only in a new version, the previous version supported for
+  at least 24 months, `Deprecation` and `Sunset` headers on closing versions,
+  and a breaking-changes page per version.
+- Checks: agent-readiness-25, 27.
+
+### Rate limits and RateLimit header fields
+
+- [Rate limits for the REST API](https://docs.github.com/en/rest/using-the-rest-api/rate-limits-for-the-rest-api),
+  GitHub Docs, accessed 2026-12-06.
+- [RateLimit header fields for HTTP](https://datatracker.ietf.org/doc/draft-ietf-httpapi-ratelimit-headers/),
+  IETF HTTPAPI working group Internet-Draft, accessed 2026-12-06.
+- Takeaway: GitHub documents limits and sends `x-ratelimit-limit`,
+  `-remaining`, `-used`, `-reset`, plus `retry-after` on secondary limits,
+  and tells clients to wait rather than retry. The IETF draft standardises
+  `RateLimit-Policy` and `RateLimit`; it is still a draft, so the `X-` style
+  passes too.
+- Checks: agent-readiness-26.
+
+### API keys (Stripe)
+
+- [API keys](https://docs.stripe.com/keys), Stripe Docs, accessed 2026-12-06.
+- Takeaway: sandboxes have their own keys (`pk_test_`, `sk_test_`) and data
+  isolated from live mode (`pk_live_`, `sk_live_`), with test cards and
+  fixtures for simulated objects. The prefix lets people and secret scanners
+  tell test keys from live ones.
+- Checks: agent-readiness-28.

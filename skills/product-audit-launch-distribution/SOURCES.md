@@ -139,6 +139,33 @@ summarized here. Check IDs drop the `launch-distribution-` prefix.
   GitHub Docs. Generated notes list merged pull requests; `.github/release.yml`
   groups them into categories by label and excludes noise. Checks: 17.
 
+## Content marketing
+
+- [Creating helpful, reliable, people-first content](https://developers.google.com/search/docs/fundamentals/creating-helpful-content),
+  Google Search Central. Write for an existing or intended audience with
+  first-hand expertise; producing lots of content on many topics in the hope
+  that some ranks is a warning sign. A content plan starts from the questions
+  the audience asks. Checks: 26.
+- The Plausible and Amplify entries under "Launch strategy" also support 26:
+  a steady rhythm of posts on questions people ask, planned beyond launch day.
+- [Claim your G2 profile](https://sell.g2.com/claim-your-profile), G2.
+  Claiming a product profile is free and lets the vendor keep product,
+  pricing, and trial information current and collect reviews; claims are
+  reviewed in a few business days. Checks: 27.
+- [Integration publishing requirements](https://docs.zapier.com/platform/publish/integration-publishing-requirements),
+  Zapier Docs. A public listing in an integration directory has its own
+  review, branding, and usage requirements (for Zapier: a beta period and live
+  users before full listing), so listings must be planned per platform.
+  Checks: 28.
+- [Writing, editing, and scheduling](https://dev.to/help/writing-editing-scheduling),
+  DEV Community help. A `canonical_url` in front matter, or the Canonical URL
+  field, marks the original source of a cross-posted article. Checks: 29.
+- [Fix canonicalization issues](https://developers.google.com/search/docs/crawling-indexing/canonicalization-troubleshooting),
+  Google Search Central. The canonical link element is not recommended
+  against duplication by syndication partners, because their pages differ;
+  the most effective fix is for partners to block indexing of the copy.
+  Checks: 29.
+
 ## Not covered by a single source
 
 - Check 02 (waitlist) draws on First Round (the call to action is a waitlist,

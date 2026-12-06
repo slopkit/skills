@@ -1,6 +1,6 @@
 ---
 name: product-audit-seo
-description: Use when auditing a product's search engine readiness — robots.txt, XML sitemaps, Google Search Console and Bing Webmaster Tools, IndexNow, canonical URLs and redirects, titles and meta descriptions, Open Graph and X cards, structured data, hreflang, 404 handling, JS-only rendering, internal links, Core Web Vitals, and favicons in results; or when someone asks "why are we not on Google" or "is our SEO set up". Part of product-audit; also runs on its own.
+description: Use when auditing a product's search engine readiness — robots.txt, XML sitemaps, Google Search Console and Bing Webmaster Tools, IndexNow, canonical URLs and redirects, titles and meta descriptions, Open Graph and X cards, structured data, hreflang, 404 handling, JS-only rendering, internal links, and favicons in results; or when someone asks "why are we not on Google" or "is our SEO set up". Part of product-audit; also runs on its own.
 ---
 
 # Product audit: SEO
@@ -8,8 +8,8 @@ description: Use when auditing a product's search engine readiness — robots.tx
 This Category checks whether search engines can crawl, index, and present the
 product's public site well: crawl rules, sitemaps, search engine accounts,
 canonical URLs and redirects, page metadata, share cards, structured data,
-language variants, error handling, rendering, internal links, page speed
-signals, and the favicon. It does not judge what the pages say:
+language variants, error handling, rendering, internal links, and the
+favicon. Speed and Core Web Vitals belong to `performance`. It does not judge what the pages say:
 landing copy, value proposition, and pricing belong to `positioning`. Rules
 for AI crawlers (GPTBot, ClaudeBot and the like), `llms.txt`, and Markdown
 versions of docs belong to `agent-readiness`; this Category only checks that
@@ -60,7 +60,7 @@ must stay out of the index). `<site>` is the canonical origin, such as
 | seo-21 | A missing URL returns 404 or 410, not 200 with an error page (soft 404), and the 404 page links back into the site | public | `curl -sS -o /dev/null -w '%{http_code}\n' <site>/no-such-page-$RANDOM`; repeat under `/docs/` and `/blog/`; in a SPA, check the not-found route |
 | seo-22 | Indexable content is in the server response: the HTML from `curl` holds the title, main heading, body text, canonical, and links, without running JavaScript | public | `curl -sSL <url>` on home and a docs page; check for the H1 and a sentence of body text; find the rendering mode (SSR, SSG, SPA) in the repo |
 | seo-23 | Key pages are reachable through plain `<a href>` links from the home page within a few clicks, with descriptive anchor text and no broken internal links | public | Read the nav and footer in the repo or HTML; follow links from home with `curl`; list sitemap URLs that nothing links to; a link checker if one is installed |
-| seo-24 | Core Web Vitals pass at the 75th percentile on mobile: LCP within 2.5 s, INP within 200 ms, CLS within 0.1 | public, stage launched | Field data from the Search Console Core Web Vitals report or PageSpeed Insights (owner question if you cannot reach it); without field data, record lab results from Lighthouse as evidence, not a pass |
+| seo-24 | Retired: speed and Core Web Vitals moved to `performance-01` and `performance-02` | — | Do not report |
 | seo-25 | The home page declares a favicon with `<link rel="icon">`; the file is square, at least 48x48, served with 200, crawlable, and on a stable URL | public | `curl -sSL <site> \| grep -io '<link[^>]*icon[^>]*>'`; `curl -sSI <icon>`; check robots.txt does not block it |
 
 ## Beyond the checklist
@@ -79,8 +79,7 @@ Typical facts only the owner has:
 
 - Is the domain in Google Search Console and Bing Webmaster Tools, as which
   property type, and who are the verified owners?
-- What does the Page Indexing report show for the pages that matter most, and
-  what does the Core Web Vitals report say for mobile?
+- What does the Page Indexing report show for the pages that matter most?
 - Which pages should rank and for which searches, and which hosts or paths
   should stay out of search?
 - Are there older domains, paths, or a previous site whose URLs still get
@@ -107,8 +106,6 @@ Ask a question only when one of the Checks it names failed.
   legal limits apply to them?
 - seo-22, seo-23: How does the site render today, why was that chosen, and
   what would a change to the rendering or navigation have to keep working?
-- seo-24: What is known about the slow parts of the site, what has been tried,
-  and which third-party scripts are off limits to remove?
 - seo-25: Where do the brand assets live and who owns them?
 
 <!-- fragment:audit_finding_format -->

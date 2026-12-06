@@ -119,3 +119,25 @@ Goals and facts come first.
   Google Workspace Admin Help. All senders must authenticate their domain with
   SPF or DKIM, should publish DMARC, and must not send as gmail.com From
   addresses. Checks: positioning-24.
+
+## Localized landing and prices
+
+- [Managing multi-regional and multilingual sites](https://developers.google.com/search/docs/specialty/international/managing-multi-regional-sites),
+  Google Search Central, accessed 2026-12-06. Use a separate URL per
+  language, link each version to the others, avoid automatic redirects between
+  language versions, and translate the main content rather than only the
+  boilerplate. `hreflang` is `seo`'s. Checks: positioning-27, positioning-28.
+- [Guiding users to translated pages](https://www.w3.org/International/questions/qa-site-conneg),
+  W3C Internationalization, accessed 2026-12-06. Use `Accept-Language` for a
+  default, never IP location; link every alternate language on every page with
+  labels in their own language and no flags; let the user's choice override
+  and persist. Checks: positioning-28.
+- [Let customers pay in their local currency](https://docs.stripe.com/payments/checkout/localize-prices),
+  Stripe Docs, accessed 2026-12-06. Two approaches: manual prices set per
+  currency (static, the seller carries exchange risk) or Adaptive Pricing,
+  which converts at checkout with a rate held for 24 hours. Either way the
+  buyer sees and pays one currency. Checks: positioning-29.
+- [Directive 2011/83/EU on consumer rights, Article 6(1)(e) and Article 8](https://eur-lex.europa.eu/eli/dir/2011/83/oj/eng),
+  EUR-Lex, accessed 2026-12-06. Before a distance contract, the trader gives
+  the total price of goods or services inclusive of taxes, in plain and
+  intelligible language. Checks: positioning-29.

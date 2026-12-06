@@ -33,7 +33,8 @@ Personal skills for technical writing and SlopKit Push deploys.
 - `product-audit`, with one `product-audit-<category>` skill per audit
   Category: `seo`, `agent-readiness`, `positioning`, `onboarding-docs`,
   `community`, `launch-distribution`, `analytics-feedback`, `trust-legal`,
-  `release-reliability`
+  `release-reliability`, `supply-chain-security`, `accessibility`,
+  `performance`, `conversion-activation`
 
 Each write-tech skill is user-invoked. Name the skill when you want the agent
 to apply it. The focused skills load the shared evidence and style rules from

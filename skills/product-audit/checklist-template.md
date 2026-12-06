@@ -28,6 +28,10 @@ time, and grill between them.
 | analytics-feedback | [ ] | [ ] | [ ] n/a | [ ] n/a | [ ] |
 | trust-legal | [ ] | [ ] | [ ] n/a | [ ] n/a | [ ] |
 | release-reliability | [ ] | [ ] | [ ] n/a | [ ] n/a | [ ] |
+| supply-chain-security | [ ] | [ ] | [ ] n/a | [ ] n/a | [ ] |
+| accessibility | [ ] | [ ] | [ ] n/a | [ ] n/a | [ ] |
+| performance | [ ] | [ ] | [ ] n/a | [ ] n/a | [ ] |
+| conversion-activation | [ ] | [ ] | [ ] n/a | [ ] n/a | [ ] |
 
 ## 2. Grill: independent of Findings
 

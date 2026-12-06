@@ -1,6 +1,6 @@
 ---
 name: product-audit-trust-legal
-description: Use when auditing whether users and companies can trust and legally use a product — license and SPDX ids, third-party notices, CLA or DCO, privacy policy, terms, cookie consent, imprint, security.txt and SECURITY.md, vulnerability reporting, secrets in the repo, HTTPS and security headers, DPA and subprocessors, accessibility statement, trademark conflicts, status page. Part of product-audit; also runs on its own.
+description: Use when auditing whether users and companies can trust and legally use a product — license and SPDX ids, third-party notices, CLA or DCO, privacy policy, terms, cookie consent, records of processing, retention, deletion and export requests, imprint, security.txt and SECURITY.md, vulnerability reporting, secrets in the repo, HTTPS and security headers, DPA and subprocessors, accessibility statement, trademark conflicts, status page. Part of product-audit; also runs on its own.
 ---
 
 # Product audit: trust and legal
@@ -8,11 +8,14 @@ description: Use when auditing whether users and companies can trust and legally
 This Category asks whether people and companies can trust the product and are
 allowed to use it: licensing, privacy and cookie rules, legal pages, how
 vulnerabilities are reported and handled, secrets and transport security, and
-the documents a business buyer asks for. Uptime monitoring, CI, backups, and
-the release process belong to `release-reliability`; the contributing guide
-and code of conduct to `community`; the pricing page to `positioning`;
-analytics setup to `analytics-feedback` (this Category only checks that what
-it collects is disclosed and consented to).
+the documents a business buyer asks for. It also checks data governance
+behind the privacy policy: an inventory of personal data, retention that is
+enforced, and deletion and export requests that work end to end. Uptime
+monitoring, CI, backups, and the release process belong to
+`release-reliability`; the contributing guide and code of conduct to
+`community`; the pricing page to `positioning`; analytics setup to
+`analytics-feedback` (this Category only checks that what it collects is
+disclosed and consented to).
 
 This is not legal advice. Flag gaps and name the rule behind them. Never
 present drafted legal text (policy, terms, DPA, imprint) as final: every fix
@@ -59,17 +62,20 @@ is established in the EU/EEA or offers the product to people there.
 | trust-legal-22 | The product name does not collide with a registered trademark or an established product in the same field, and package names are not squatted or confusable | all, high for commercial | Ask the owner whether a trademark search was done; check the main registries (`npm view <name>`, PyPI, crates.io) and the domain. Never declare "no conflict" yourself; report what you found. |
 | trust-legal-23 | A public status page or incident channel exists and past incidents were communicated | commercial or hybrid hosted, any product others depend on | Footer or docs link to a status page; ask where the last incident was announced. Whether monitoring feeds it is `release-reliability`. |
 | trust-legal-24 | If the product is software placed on the EU market commercially, the owner knows the Cyber Resilience Act duties: actively exploited vulnerabilities and severe incidents reported to ENISA from 11 Sep 2026, full obligations from 11 Dec 2027 | commercial or hybrid software sold or monetised in the EU; `na` for non-commercial open source | Owner question: who is the manufacturer, is there a vulnerability handling process, who would file a report within 24 hours. Mark `unknown` until answered. |
+| trust-legal-25 | A data inventory (GDPR Art. 30 record of processing) lists each kind of personal data, its purpose and legal basis, the systems and processors that hold it, its retention, and transfers, and it matches what the product does today | all that process personal data; required in the EU for most SaaS (the under-250-staff exemption is narrow) | Look for `docs/privacy/`, a data map, a RoPA spreadsheet, or a `data-inventory.*`; else ask the owner. Compare its systems and processors with the third parties found for 07 and the datastores in the deploy config. |
+| trust-legal-26 | Every kind of personal data has a retention period, and code, jobs, or storage rules enforce it: inactive accounts, logs, analytics, backups | all that store personal data | Grep for deletion jobs and TTLs (`retention`, `ttl`, `expireAfterSeconds`, `DELETE FROM .* WHERE .*_at <`, cron or scheduled tasks), log retention in infra config, object storage lifecycle rules, backup expiry. Compare with the periods the privacy policy states; a stated period nothing enforces fails. |
+| trust-legal-27 | Deletion and export requests work end to end: a self-serve path or a documented contact; deletion reaches the database, files, search indexes, caches, the email and analytics tools, and processors; export is machine-readable; answers come within one month. Apps in the App Store or Google Play that allow sign-up offer deletion in the app (Google Play also wants a web link) | all with user accounts or stored personal data | Find the delete-account and export code paths (`deleteUser`, `ON DELETE CASCADE`, processors' delete APIs) and list what each misses. Find the request route in the policy and the app. Ask the owner for the last request and how long it took. Never submit a real request. |
+| trust-legal-28 | The subprocessor list is kept current and customers hear before a new subprocessor is added, with time to object | same as 18 | Compare the published list with the processors found for 07 and in the code; find the change notice mechanism (email, RSS, subscribe form) and its notice period in the DPA. A list missing a processor the product uses fails. |
 
 ## Beyond the checklist
 
 The checklist is the floor. Use your own knowledge of privacy, security, and
 licensing to look further, and report extra Findings as `trust-legal-x1`,
-`trust-legal-x2`, and so on. Examples worth checking when they fit: account
-and data deletion paths, age limits and children's data, a `.env.example`
-that holds real values, signed releases or SBOMs offered to buyers,
-`security.txt` on the app host as well as the landing, export-control or
-sanctions notes for crypto software, US state privacy laws (CCPA) for a US
-audience, and policy pages that contradict each other.
+`trust-legal-x2`, and so on. Examples worth checking when they fit: age
+limits and children's data, a `.env.example` that holds real values, `security.txt` on the app host as well
+as the landing, export-control or sanctions notes for crypto software, US
+state privacy laws (CCPA) for a US audience, personal data copied into
+staging or test fixtures, and policy pages that contradict each other.
 
 ## Open Questions
 
@@ -86,6 +92,9 @@ Ask only what files, URLs, and CLIs cannot tell you.
 - How large is the company (for EAA microenterprise exemption), and does it
   sell software in the EU?
 - Does the project plan to relicense, dual-license, or sell a commercial edition?
+- Is there a data inventory or record of processing, and who keeps it current?
+- How many deletion and export requests arrived last year, how were they
+  handled, and how long did each take?
 
 ## Fix Context
 
@@ -110,6 +119,9 @@ Ask a question only when a related Check failed. Follow the answers deeper.
 - What licensing outcome do you want for the project in two years (community,
   open core, sale), and who holds copyright in the code today?
 - What do business buyers ask for in security reviews, and what did you answer?
+- When a user asks to be deleted or for their data, what happens step by step,
+  which systems does someone clean by hand, and what must be kept for law or
+  fraud reasons? Who signs off on new vendors that touch personal data?
 
 <!-- fragment:audit_finding_format -->
 ## Return format

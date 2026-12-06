@@ -120,3 +120,24 @@ entry ends with the Checks it supports.
   Docsy. A "was this page helpful" widget on every docs page, a follow-up
   after "no", and triage starting with high-traffic, low-rated pages.
   Checks: 16.
+
+## Research cadence, closing the loop, and insight repositories
+
+- [Customer Recruiting for Continuous Discovery](https://www.producttalk.org/2024/10/customer-recruiting/),
+  Teresa Torres, Product Talk, accessed 2026-12-06. Talk to customers every
+  week; weekly interviews only happen when recruiting takes care of itself:
+  in-product opt-in, triggers from customer-facing teams, advisory boards,
+  and email outreach, with scheduling automated. Checks: 22.
+- [Research Repositories 101](https://www.nngroup.com/articles/research-repositories/),
+  Maria Rosala, Nielsen Norman Group, July 5, 2024, accessed 2026-12-06. A
+  repository makes past research findable for the whole team; insight
+  databases are easier to search than document libraries but need upkeep;
+  start small with broad tags, strong search, and controlled access to
+  participant data. Checks: 24.
+- [Linking a pull request to an issue](https://docs.github.com/en/issues/tracking-your-work-with-issues/using-issues/linking-a-pull-request-to-an-issue),
+  GitHub Docs, accessed 2026-12-06. Closing keywords in a PR close the issue
+  when the PR merges to the default branch, which ties a request to the change
+  that answered it. Checks: 23.
+- The Bain Net Promoter System and NN/g user-feedback entries above also
+  support 23: the value of feedback is the follow-up with the person who
+  gave it.

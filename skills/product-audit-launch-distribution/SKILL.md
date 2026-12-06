@@ -1,6 +1,6 @@
 ---
 name: product-audit-launch-distribution
-description: Use when auditing how people hear about a product and keep hearing about it — launch plan by stage, waitlist and email capture, Show HN, Product Hunt, subreddits, Lobsters, dev.to, niche newsletters, awesome-lists, directories and marketplaces, package registry metadata, repository topics and description, CHANGELOG and release notes, launch post, demo video, social accounts, press kit, launch timing, and the ongoing distribution loop. Part of product-audit; also runs on its own.
+description: Use when auditing how people hear about a product and keep hearing about it — launch plan by stage, waitlist and email capture, Show HN, Product Hunt, subreddits, Lobsters, dev.to, niche newsletters, awesome-lists, directories and marketplaces, package registry metadata, repository topics and description, CHANGELOG and release notes, launch post, demo video, social accounts, press kit, launch timing, the ongoing distribution loop, content plan, comparison and review-site presence, integration listings, and repurposing launch content. Part of product-audit; also runs on its own.
 ---
 
 # Product audit: launch and distribution
@@ -69,6 +69,10 @@ it. Never post, submit, subscribe, or sign up anywhere during the audit.
 | launch-distribution-23 | The launch date avoids conflicts: major holidays in the core market, big platform or industry events that drown the news, the team's travel, and other launches; someone is present for the first hours and the audience's peak time | pre-launch with a date, any planned relaunch | Ask for the date and team availability; check it against the Goals' hard dates and the audience's main region. |
 | launch-distribution-24 | An ongoing distribution loop runs after launch: a content cadence (posts or videos at a steady rhythm on questions the audience asks), syndication to the communities where readers are, and integrations or partners that bring users | launched, mature; not internal | Read dates from the blog feed (`curl -sSL <blog>/rss.xml` or `/feed`) for the last 90 days; an integrations or partners page; ask the owner what brought the last 50 users. No post in 90 days fails for products whose Goals include growth. |
 | launch-distribution-25 | An internal product is announced to the people who should use it: an announcement in the company's channels, a page in the internal docs or tool catalog, and release notes where its users look | internal; `na` otherwise | Ask where it was announced and where colleagues find it; check the internal catalog entry or wiki page the owner names. |
+| launch-distribution-26 | A written content plan backs the loop in 24: the audience questions it answers (from support, issues, sales calls, search queries), formats, a cadence the team can keep for a year, an owner per piece, and where each piece is distributed | launched, mature with growth in the Goals; not internal | Look for `docs/content*`, an editorial calendar, or a content issue board; else ask the owner. Compare the last ten posts with the plan's topics. Fail on a cadence with no topics, or topics that answer no question the audience asks. |
+| launch-distribution-27 | Comparison and alternatives content (the pages `positioning-09` checks) reaches the places buyers compare: alternatives directories, a claimed and current profile on the review sites the audience reads (G2, Capterra for business software), and community threads asking for alternatives, answered by a team member who says so | public in a crowded market; launched, mature | `curl -sSIL` the alternatives and review-site profile URLs the owner gives; note the claimed status and the date of the newest review. Ask how the team answers "alternatives to X" threads; undisclosed answers fail. |
+| launch-distribution-28 | Every integration the docs list has a listing in that platform's marketplace or partner directory, the integration page links to it, and the partner mentions the product where it lists partners. Extends 11 | products with integrations or plugins for other platforms | List integrations from the docs; for each, `curl -sSIL` the marketplace listing (Slack, Zapier, Vercel, Shopify, an IDE marketplace) and check version, screenshots, and a link back. Name integrations with no listing. |
+| launch-distribution-29 | Launch content is reused: the launch post and demo feed docs, the newsletter, short clips, and talks, and cross-posts point back to the original (`canonical_url` on dev.to; a `noindex` term with syndication partners that republish whole posts) | launched, mature; not internal | Compare the launch post with later posts, docs pages, and videos. `curl -sSL <cross-post> \| grep -io '<link rel="canonical"[^>]*>'` on each cross-post. A cross-post with no link back fails. |
 
 ## Beyond the checklist
 
@@ -78,10 +82,9 @@ and consumer marketing to look further, and report extra Findings as
 checking when they fit: a launch week (several announcements over consecutive
 days), conference talks and meetups the audience attends, a referral or share
 loop in the product, a "Powered by" or badge that spreads with usage,
-templates or starters that rank in marketplaces, comparison and alternative
-pages, translations for a non-English audience, a public roadmap that gives
-followers a reason to come back, GitHub Discussions or Releases watch
-settings, a docs or changelog RSS feed, YouTube or short-form video, and
+templates or starters that rank in marketplaces, translations for a
+non-English audience, a public roadmap that gives followers a reason to come
+back, GitHub Discussions or Releases watch settings, a docs or changelog RSS feed, YouTube or short-form video, and
 claims in launch material that the product cannot back.
 
 ## Open Questions
@@ -97,6 +100,8 @@ Ask only what files, URLs, and CLIs cannot tell you.
 - Which drafts (launch post, maker comment, press kit, demo) exist outside the
   repository?
 - What brought the last users or customers in, as far as the owner knows?
+- Is there a content plan or editorial calendar, and which integrations,
+  review sites, and partners list the product today?
 
 ## Fix Context
 
@@ -124,6 +129,8 @@ Ask only for Categories of Checks that failed. Open-ended; follow the answers.
   where do they live, and who can make new ones?
 - Which partners, integrations, or adjacent products share your audience, and
   what relationship do you have with them?
+- Which questions do prospects ask before they buy or install, who could
+  write or record the answers, and which past pieces brought the most users?
 
 <!-- fragment:audit_finding_format -->
 ## Return format

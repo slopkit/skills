@@ -1,6 +1,6 @@
 ---
 name: product-audit-analytics-feedback
-description: Use when auditing whether a product's owner knows what users do and what they think — web analytics on the landing and docs, a defined activation event and north-star metric, the funnel from visit to activation, a product event catalog, CLI and library telemetry with opt-out and DO_NOT_TRACK, package download stats, feedback channels, interviews and surveys, field error reporting, docs feedback, dashboards, and UTM conventions. Part of product-audit; also runs on its own.
+description: Use when auditing whether a product's owner knows what users do and what they think — web analytics on the landing and docs, a defined activation event and north-star metric, the funnel from visit to activation, a product event catalog, CLI and library telemetry with opt-out and DO_NOT_TRACK, package download stats, feedback channels, interviews and surveys, research cadence and recruiting, closing the loop with users, an insights repository, field error reporting, docs feedback, dashboards, and UTM conventions. Part of product-audit; also runs on its own.
 ---
 
 # Product audit: analytics and feedback
@@ -75,6 +75,9 @@ a hosted product people sign in to.
 | analytics-feedback-19 | Feedback from all channels lands in one place and someone reviews it on a schedule | all past launch | Ask the owner where widget messages, emails, issues, survey answers, and interview notes end up, who reads them, and how often. Look for a feedback label in the issue tracker (`gh label list`, `glab label list`). |
 | analytics-feedback-20 | A dashboard shows the north star, activation, and the funnel, and a named person looks at it on a set day | all past launch | Ask the owner for the dashboard and who opens it. If the tool exposes dashboards as code (for example `pages/` and `queries/` in a SlopKit Analytics panel), read them. Fail on dashboards nobody has opened in a month. |
 | analytics-feedback-21 | Launch and campaign links follow a written UTM convention: lowercase `utm_source`, `utm_medium`, `utm_campaign`, one value per channel | all at pre-launch or launched with campaigns | Look for a UTM convention in the repo or the launch docs. Grep the README, social link files, and launch posts in the repo for `utm_`. Check that the web analytics tool reports UTM parameters. |
+| analytics-feedback-22 | Interviews run continuously, not in bursts: recruiting runs by itself (an in-product opt-in, a standing calendar slot, a panel of willing users), and the people who build the product take part. Extends 17 | all past launch | Grep the app and site for a recruiting prompt or booking link (`ethn.io`, `calendly.com`, `cal.com`, "talk to us"). Ask the owner for interview dates by week over the last quarter and who attended. Fail on gaps longer than a month or recruiting done by hand each time. |
+| analytics-feedback-23 | People who asked for a change hear back when it ships or is declined: issues closed with a link to the release, requesters and voters told, survey respondents answered. Extends 18 and 19 | all past launch | `gh issue list --state closed --label enhancement --limit 10 --json number,closedAt,stateReason,comments` (or the feedback label from 19); check each for a closing comment or linked PR and release. Ask how widget and email requesters are told. Silent closes fail. |
+| analytics-feedback-24 | Synthesised insights, not only raw feedback, live in one searchable research repository with tags and links to the evidence, and roadmap items cite it. Extends 19 | commercial, hybrid past launch; any team with more than one person deciding the roadmap | Ask the owner for the repository (a notes database, a `research/` folder, a research tool). Open three recent roadmap issues or specs and look for a link to an insight or interview note. |
 
 ### Detecting tools
 
@@ -122,7 +125,8 @@ Ask only what files, URLs, and CLIs cannot tell you:
   and who can log in? Record where credentials live, never their values.
 - What were last month's visits, sign-ups or installs, and activations? If
   nobody can say, which tool should have had them?
-- How many users did the owner talk to in the last quarter, and how?
+- How many users did the owner talk to in the last quarter, how were they
+  recruited, and where do the notes and insights live?
 - Is there a dashboard, and who opened it last?
 - Is telemetry in the CLI or library a decided yes or no, and was that ever
   announced to users?
@@ -148,7 +152,8 @@ Ask only for Checks that failed. These are open-ended on purpose:
 - Where should feedback go when a user sends it, and who answers it? What
   response time can you keep?
 - How are you finding people to talk to, and what stopped you from doing it
-  more often?
+  more often? When a requested change ships, how would the person who asked
+  find out, and where would someone look up what users told you last year?
 - How do releases get built and deployed, so release tags and source maps
   can reach the error tracker? Which secrets does CI already hold?
 - If the product uses SlopKit Analytics, a fixing agent can use the

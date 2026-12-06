@@ -1,6 +1,6 @@
 ---
 name: product-audit-community
-description: Use when auditing the people around a product and how they are welcomed and managed — CONTRIBUTING.md, code of conduct and its enforcement contact, issue and PR templates, good first issue labels, governance and maintainers, discussion channels, first-response times, stale backlog, contributor recognition, funding, bus factor, support channels and SLAs, forum or Discord moderation, onboarding, announcements, customer advisory boards, community health metrics. Part of product-audit; also runs on its own.
+description: Use when auditing the people around a product and how they are welcomed and managed — CONTRIBUTING.md, code of conduct and its enforcement contact, issue and PR templates, good first issue labels, governance and maintainers, succession and emeritus process, maintainer time and funding, burnout signals, discussion channels, first-response times, stale backlog, contributor recognition, funding, bus factor, support channels and SLAs, forum or Discord moderation, onboarding, announcements, customer advisory boards, community health metrics. Part of product-audit; also runs on its own.
 ---
 
 # Product audit: community
@@ -59,6 +59,10 @@ that says so as evidence.
 | community-21 | Announcements reach the community on a steady cadence | any with a community space; launched or mature | An announcements channel, Discussions category, or forum category with a post in the last 90 days; owner states the intended cadence. Release posts themselves belong to `launch-distribution`. |
 | community-22 | Customers have a human channel to shape the product: advisory board, user group, beta program, or regular customer calls, and they hear back what changed | commercial, hybrid with paying customers; launched or mature | Owner question: which program, how often it meets, who runs it, and how members learn what came of their input. Feedback analytics belong to `analytics-feedback`. |
 | community-23 | The owner tracks a few community health metrics on purpose | open source, hybrid, any with a community space; launched or mature | Owner question: which metrics (e.g. CHAOSS starter model: time to first response, change request closure ratio, contributor absence factor, release frequency; or forum DAU/MAU, accepted answers), where they live, and when they were last looked at. |
+| community-24 | Everything needed to ship or take over the project has at least two trusted holders, and a written succession note says who takes over: package registry owners, signing keys, the domain and DNS, CI secrets, the forge org. Extends 16 | open source, hybrid; launched or mature | `npm owner ls <pkg>`; `curl -s -A product-audit https://crates.io/api/v1/crates/<crate>/owners`; the PyPI project page's maintainers; look for succession in `GOVERNANCE.md` or `MAINTAINERS*`; ask about the domain, signing keys, and secrets. Any single holder fails. |
+| community-25 | Maintainers say in public how much time they give and who pays for it: who is paid to maintain and by whom, roughly how many hours, and where donated money goes. Extends 14 | open source, hybrid; launched or mature | README, `GOVERNANCE.md`, a funding page, or a fiscal host ledger (Open Collective budget); the company page for company-backed projects. Ask the owner if nothing is written. |
+| community-26 | A written emeritus process: the inactivity window, how rights are removed, how former maintainers are credited, and evidence it was used (an emeritus list) | open source, hybrid with more than one maintainer, now or in the past | `GOVERNANCE.md`, `MAINTAINERS*`, `OWNERS` (`emeritus_approvers`). Compare the active list with the 12-month activity from 07; people inactive for over a year still holding rights fail. |
+| community-27 | No single responder: in the last 90 days no one person gave more than two thirds of first responses and reviews, and maintainers' boundaries (review days, scope, what they will not do) are written down | open source, hybrid taking contributions; launched or mature | From the data in "Measuring response", count first responders and reviewers by login. Read README, CONTRIBUTING, or SUPPORT for stated availability. Ask the owner how many hours a week the main responder spends. |
 
 ### Measuring response
 
@@ -111,6 +115,8 @@ Ask only what files, URLs, and CLIs cannot tell you.
   in sales calls, and is it written anywhere?
 - Is there a customer advisory board, user group, or beta program today?
 - Which community metrics, if any, does someone look at, and where?
+- Who holds the registry, domain, signing, and CI credentials, and who would
+  take over each if the main maintainer stopped tomorrow?
 
 ## Fix Context
 
@@ -138,6 +144,8 @@ Ask a question only when a related Check failed. Follow the answers deeper.
   time zones, and what has a customer complained about before?
 - Which tools may an agent use to change labels, templates, repository
   settings, or community platforms, and what needs your approval first?
+- Who is paid for this work today, how many hours does each maintainer
+  really have, and what would you stop doing first if one of you burned out?
 
 <!-- fragment:audit_finding_format -->
 ## Return format
