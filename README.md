@@ -101,6 +101,8 @@ settle, and writes a Run folder, `docs/product-audit/YYYY-MM-DD/`, with
 Category, and an optional `prompt-meta.md` that orchestrates all fixes. Each
 `product-audit-<category>` skill also runs on its own. The vocabulary is in
 [`skills/product-audit/GLOSSARY.md`](skills/product-audit/GLOSSARY.md).
+Every Check the Categories run is listed as one checklist at
+[https://skills.slopkit.dev/skills/product-audit/checks/](https://skills.slopkit.dev/skills/product-audit/checks/).
 
 `analytics-page` and `analytics-instrument` are for SlopKit Analytics panel
 pages and new event or metric names.

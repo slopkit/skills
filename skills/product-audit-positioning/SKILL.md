@@ -39,6 +39,8 @@ Run on its own, build a short Profile first (see "On its own").
 
 ## Checklist
 
+People can tick these Checks off by hand at [https://skills.slopkit.dev/skills/product-audit/checks/#positioning](https://skills.slopkit.dev/skills/product-audit/checks/#positioning).
+
 Fetch each page once and keep it: `curl -sSL https://<site>/ -o landing.html`.
 If the body is an empty app shell, render it with a headless browser
 (`agent-browser`, Playwright) when one is available, or mark text Checks

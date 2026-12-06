@@ -36,6 +36,8 @@ must stay out of the index). `<site>` is the canonical origin, such as
 
 ## Checklist
 
+People can tick these Checks off by hand at [https://skills.slopkit.dev/skills/product-audit/checks/#seo](https://skills.slopkit.dev/skills/product-audit/checks/#seo).
+
 | ID | Check | Applies to | How to verify |
 |---|---|---|---|
 | seo-01 | robots.txt is served at the host root as `text/plain` with status 200 (or a deliberate 404), never 5xx, and stays under 500 KiB | public | `curl -sSI <site>/robots.txt`; repeat for every public host (docs, blog subdomains) since each host needs its own |

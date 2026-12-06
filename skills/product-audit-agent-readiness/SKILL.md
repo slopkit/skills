@@ -34,6 +34,8 @@ Run on its own, build a short Profile first (see "On its own").
 
 ## Checklist
 
+People can tick these Checks off by hand at [https://skills.slopkit.dev/skills/product-audit/checks/#agent-readiness](https://skills.slopkit.dev/skills/product-audit/checks/#agent-readiness).
+
 Replace `<site>`, `<docs>`, and `<page>` with the product's own URLs. `<page>`
 is one real docs page; pick a long one with code. "Public" means a product with
 a public site or docs (open source, commercial, hybrid). "Developer" means the

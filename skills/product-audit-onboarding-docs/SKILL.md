@@ -51,6 +51,8 @@ against them. If the docs never name a first success, that is evidence for
 
 ## Checklist
 
+People can tick these Checks off by hand at [https://skills.slopkit.dev/skills/product-audit/checks/#onboarding-docs](https://skills.slopkit.dev/skills/product-audit/checks/#onboarding-docs).
+
 "Has an interface" means a CLI, library, SDK, or API. "SaaS" means a hosted
 product people sign up for.
 

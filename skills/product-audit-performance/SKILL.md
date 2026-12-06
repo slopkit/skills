@@ -30,6 +30,8 @@ Run on its own, build that short Profile first (see "On its own").
 
 ## Checklist
 
+People can tick these Checks off by hand at [https://skills.slopkit.dev/skills/product-audit/checks/#performance](https://skills.slopkit.dev/skills/product-audit/checks/#performance).
+
 **Field data first.** It is what users feel. Query the CrUX API when a key is
 in the environment (never print it):
 

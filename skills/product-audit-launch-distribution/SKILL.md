@@ -37,6 +37,8 @@ Run on its own, build a short Profile first (see "On its own").
 
 ## Checklist
 
+People can tick these Checks off by hand at [https://skills.slopkit.dev/skills/product-audit/checks/#launch-distribution](https://skills.slopkit.dev/skills/product-audit/checks/#launch-distribution).
+
 Fetch each public URL once with `curl -sSIL <url>` and `curl -sSL <url>`, and
 reuse the output. Read the repository metadata with `gh` or `glab` when they
 are authenticated. Stage matters here: an `idea` product fails nothing about

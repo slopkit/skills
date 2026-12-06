@@ -156,6 +156,8 @@ project id or URL-encoded path.
 
 ## Checklist
 
+People can tick these Checks off by hand at [https://skills.slopkit.dev/skills/product-audit/checks/#supply-chain-security](https://skills.slopkit.dev/skills/product-audit/checks/#supply-chain-security).
+
 | ID | Check | Applies to | How to verify |
 |---|---|---|---|
 | supply-chain-security-01 | The CI token is least privilege: the default `GITHUB_TOKEN` is read-only, every workflow sets a top-level `permissions:` block, and only the jobs that need it get `contents: write`, `packages: write`, or `id-token: write`. On GitLab the CI/CD job token allowlist holds only the projects that need access. | CI | `gh api repos/&lt;o&gt;/&lt;r&gt;/actions/permissions/workflow` (`default_workflow_permissions` is `read`, `can_approve_pull_request_reviews` false); `grep -L &#x27;^permissions:&#x27; .github/workflows/*.yml`; `grep -n &#x27;write-all\|: write&#x27; .github/workflows/*.yml`. GitLab: `glab api projects/&lt;id&gt;/job_token_scope` (`inbound_enabled` true) and `.../job_token_scope/allowlist` plus `.../groups_allowlist`. |

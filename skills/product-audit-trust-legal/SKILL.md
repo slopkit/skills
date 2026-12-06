@@ -33,6 +33,8 @@ Run on its own, build a short Profile first (see "On its own").
 
 ## Checklist
 
+People can tick these Checks off by hand at [https://skills.slopkit.dev/skills/product-audit/checks/#trust-legal](https://skills.slopkit.dev/skills/product-audit/checks/#trust-legal).
+
 Fetch each public URL once with `curl -sSIL <url>` (headers, redirects) and
 `curl -sSL <url>` (body), and reuse the output. "EU" below means the company
 is established in the EU/EEA or offers the product to people there.

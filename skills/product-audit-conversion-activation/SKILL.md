@@ -41,6 +41,8 @@ the step count from the call to action to the activation moment.
 
 ## Checklist
 
+People can tick these Checks off by hand at [https://skills.slopkit.dev/skills/product-audit/checks/#conversion-activation](https://skills.slopkit.dev/skills/product-audit/checks/#conversion-activation).
+
 | ID | Check | Applies to | How to verify |
 |---|---|---|---|
 | conversion-activation-01 | Every primary call to action (hero, nav, pricing plans, README badge or button) reaches a working first step that matches its label: no 404, no login wall before a sign-up, plan and campaign parameters carried through | public | `curl -sSIL -o /dev/null -w '%{http_code} %{url_effective}\n'` each target from `positioning-04`'s list; open each in the browser and name the first screen |

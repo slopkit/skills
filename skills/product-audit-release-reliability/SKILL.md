@@ -37,6 +37,8 @@ Find the forge from the remote (`git remote -v`) and use `gh` for GitHub or
 
 ## Checklist
 
+People can tick these Checks off by hand at [https://skills.slopkit.dev/skills/product-audit/checks/#release-reliability](https://skills.slopkit.dev/skills/product-audit/checks/#release-reliability).
+
 | ID | Check | Applies to | How to verify |
 |---|---|---|---|
 | release-reliability-01 | CI is configured and runs on every push and every pull or merge request. | all with a repository | Look for `.github/workflows/*.yml` (`on: push`, `pull_request`), `.gitlab-ci.yml` (no `rules` that skip MRs), or other CI config (`.circleci/`, `.buildkite/`, `Jenkinsfile`). `gh run list --limit 20 --json event,headBranch` or `glab ci list` shows both branch and MR events. |

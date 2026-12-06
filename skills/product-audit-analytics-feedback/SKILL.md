@@ -49,6 +49,8 @@ against it. Mark it as your guess until the owner confirms it.
 
 ## Checklist
 
+People can tick these Checks off by hand at [https://skills.slopkit.dev/skills/product-audit/checks/#analytics-feedback](https://skills.slopkit.dev/skills/product-audit/checks/#analytics-feedback).
+
 "Has a site" means a public landing or docs site. "Ships a CLI or library"
 means users install it locally from a registry or release. "Has an app" means
 a hosted product people sign in to.

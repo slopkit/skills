@@ -36,6 +36,9 @@ Sections, in this order:
    ID instead of reusing it. "Applies to" names Profile values (type, stage,
    audience) or "all". "How to verify" is the concrete file, URL, command, or
    owner question that settles it. Each Check is traceable to `SOURCES.md`.
+   The site renders this table into the checklist at
+   https://skills.slopkit.dev/skills/product-audit/checks/, so keep exactly
+   four columns and escape `|` inside a cell as `\|`.
 4. **Beyond the checklist.** The checklist is the floor. Tell the agent to use
    its own knowledge of the field to look further and report extra Findings
    with IDs `<category>-x1`, `<category>-x2`, and so on.
