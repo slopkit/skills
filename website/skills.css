@@ -993,4 +993,12 @@ pre code {
 
 .checks-callout .vk-btn {
   flex: none;
+  background: transparent;
+  color: var(--accent-ink);
+  border: 1px solid var(--accent-ink);
+}
+
+.checks-callout .vk-btn:hover {
+  background: var(--bg-subtle);
+  color: var(--fg-primary);
 }
