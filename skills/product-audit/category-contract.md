@@ -43,7 +43,7 @@ Sections, in this order:
 6. **Fix Context.** Open-ended questions for the grill, asked only when a
    related Check failed. They ask how things work, who owns them, what has been
    tried, what is off limits. Not yes/no questions.
-7. **Return format.** The `audit_finding_format` fragment marker, rendered by
+7. **Return format.** The `audit_finding_format` fragment marker, with no heading of its own (the fragment brings `## Return format`), rendered by
    `scripts/render-skills.mjs`:
 
    ```markdown
@@ -64,5 +64,5 @@ Sections, in this order:
   search at audit time; the research lives in `SOURCES.md`.
 - A Check that cannot be settled is `unknown` with an Open Question, never a
   guess.
-- Keep the skill under 250 lines. Move long reference material to a sibling
+- Keep the skill under 250 lines, counting the rendered fragment. Move long reference material to a sibling
   file and link it.

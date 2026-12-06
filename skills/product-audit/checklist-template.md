@@ -31,7 +31,7 @@ time, and grill between them.
 
 ## 2. Grill: independent of Findings
 
-- [ ] Product Profile gaps (type, stage, audience, URLs, accounts)
+- [ ] Product Profile gaps (type, hosted or distributed, stage, audience, URLs, accounts)
 - [ ] Goals (primary goal, horizon, hard dates, out of scope)
 - [ ] Profile and Goals written to `audit.json`
 

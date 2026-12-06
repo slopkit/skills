@@ -12,6 +12,7 @@ _Avoid_: session, scan
 
 **Product Profile**:
 What the product is: its type (open source, commercial, internal, hybrid),
+whether it is hosted, distributed, or both,
 stage, audience, repository, and public URLs.
 _Avoid_: project info, context
 

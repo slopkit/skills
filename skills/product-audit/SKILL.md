@@ -81,7 +81,7 @@ time, in checklist order, and grill between them.
 
 ### 5. Grill what does not wait for Findings
 
-While the audit runs, grill the Product Profile gaps (type, stage, audience,
+While the audit runs, grill the Product Profile gaps (type, hosted or distributed, stage, audience,
 URLs, accounts) and the Goals: what the owner wants in the next one to three
 months, hard dates, and what is out of scope. Goals set the priorities.
 
