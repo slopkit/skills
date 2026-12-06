@@ -30,7 +30,7 @@ before using one this page does not show.
 
 ```console
 $ npx -y skills@1.10.1 add mattpocock/skills --skill grilling --yes
-$ npx -y skills@1.10.1 add https://gitlab.techtailors.net/slopkit/skills.git --skill hunt --yes
+$ npx -y skills@1.10.1 add https://github.com/slopkit/skills.git --skill hunt --yes
 $ npx -y skills@1.10.1 add https://github.com/anthropics/skills/tree/main/skills/frontend-design --yes
 $ npx -y skills@1.10.1 add mattpocock/skills --list        # names in a repo, installs nothing
 ```
@@ -42,8 +42,8 @@ Pin when the result must be reproducible, a tag or a full commit SHA:
 
 ```console
 $ npx -y skills@1.10.1 add mattpocock/skills@v1.2.3 --skill grilling --yes
-$ npx -y skills@1.10.1 add 'https://gitlab.techtailors.net/slopkit/skills.git#v1.2.3' --skill hunt --yes
-$ npx -y skills@1.10.1 add 'https://gitlab.techtailors.net/slopkit/skills.git#3f1c2a9e0b7d4c6f8a1e2b3c4d5e6f7a8b9c0d1e' --skill hunt --yes
+$ npx -y skills@1.10.1 add 'https://github.com/slopkit/skills.git#v1.2.3' --skill hunt --yes
+$ npx -y skills@1.10.1 add 'https://github.com/slopkit/skills.git#3f1c2a9e0b7d4c6f8a1e2b3c4d5e6f7a8b9c0d1e' --skill hunt --yes
 ```
 
 The lock records the commit each skill came from. A repo with a committed
@@ -92,7 +92,7 @@ The raw pattern is `https://<host>/<group>/<repo>/-/raw/<ref>/<path>`.
 Any git host, the whole folder in one go:
 
 ```console
-$ git clone --depth 1 --filter=blob:none --sparse https://gitlab.techtailors.net/slopkit/skills.git /tmp/skills-src
+$ git clone --depth 1 --filter=blob:none --sparse https://github.com/slopkit/skills.git /tmp/skills-src
 $ git -C /tmp/skills-src sparse-checkout set skills/hunt
 $ cp -r /tmp/skills-src/skills/hunt .agents/skills/hunt
 ```
@@ -120,7 +120,7 @@ for this session.
 | `grilling` | `product-audit`, its Categories, `write-tech-landing` | `npx skills add mattpocock/skills --skill grilling --yes` | `https://raw.githubusercontent.com/mattpocock/skills/main/skills/productivity/grilling/SKILL.md` | MIT |
 | `frontend-design` | `write-tech-landing` | `npx skills add anthropics/skills --skill frontend-design --yes` | `https://raw.githubusercontent.com/anthropics/skills/main/skills/frontend-design/SKILL.md` | Apache 2.0 |
 | `impeccable` | design and UI work | `npx skills add pbakaus/impeccable --skill impeccable --yes` | `https://raw.githubusercontent.com/pbakaus/impeccable/main/.agents/skills/impeccable/SKILL.md` | Apache 2.0 |
-| any skill in this pack | | `npx skills add https://gitlab.techtailors.net/slopkit/skills.git --skill <name> --yes` | `https://gitlab.techtailors.net/slopkit/skills/-/raw/main/skills/<name>/SKILL.md` | not stated |
+| any skill in this pack | | `npx skills add https://github.com/slopkit/skills.git --skill <name> --yes` | `https://gitlab.techtailors.net/slopkit/skills/-/raw/main/skills/<name>/SKILL.md` | not stated |
 
 `grilling` and `impeccable` ship sibling files; fetch the whole folder, not only
 `SKILL.md`.

@@ -57,7 +57,7 @@ NAV = """  <vk-navbar sticky brand-href="/">
     </span>
     <a class="nav-link" href="/start/"{start_current}>Getting started</a>
     <a class="nav-link" href="/skills/"{skills_current}>Skills</a>
-    <a class="nav-link" href="https://gitlab.techtailors.net/slopkit/skills" rel="noopener noreferrer" target="_blank">GitLab</a>
+    <a class="nav-link" href="https://github.com/slopkit/skills" rel="noopener noreferrer" target="_blank">GitHub</a>
     <a class="nav-link" href="https://slopkit.dev/">Hub</a>
   </vk-navbar>
 """
@@ -71,7 +71,7 @@ FOOTER = """    <footer class="site-footer">
         <a href="https://hurl.slopkit.dev/">Hurl</a>
         <a href="https://agency.slopkit.dev/">Agency</a>
         <a href="https://rig.slopkit.dev/">Rig</a>
-        <a href="https://gitlab.techtailors.net/slopkit/skills" rel="noopener noreferrer" target="_blank">GitLab</a>
+        <a href="https://github.com/slopkit/skills" rel="noopener noreferrer" target="_blank">GitHub</a>
       </nav>
     </footer>
 """

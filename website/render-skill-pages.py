@@ -18,7 +18,7 @@ from chrome import FOOTER, HEAD, NAV, TAIL
 ROOT = Path(__file__).resolve().parents[1]
 SKILLS_SRC = ROOT / "skills"
 OUT = Path(__file__).resolve().parent
-SOURCE_URL = "https://gitlab.techtailors.net/slopkit/skills/-/blob/main/skills"
+SOURCE_URL = "https://github.com/slopkit/skills/blob/main/skills"
 
 AUDIT = "product-audit"
 AUDIT_CATEGORIES = [
