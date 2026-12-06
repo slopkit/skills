@@ -9,7 +9,7 @@ tokens. The tokens live at the top of `skills.css`.
 - **Reference World**: a workshop parts cabinet. Drawers are sorted by trade
   (the skill groups), every drawer has a printed label in monospace (the skill
   name) and one line saying what is inside. The product-audit card is the one
-  drawer with nine labelled compartments.
+  drawer with one labelled compartment per audit Category.
 - **Surface Polarity**: Architectural Dark only. Every page calls
   `setTheme("dark")` and sets `data-vk-theme="dark"`, like the sibling
   SlopKit landings. There is no light mode to maintain.

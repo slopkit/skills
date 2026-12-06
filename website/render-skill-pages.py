@@ -225,7 +225,7 @@ def render_home_groups(skills: dict, covers: dict[str, str]) -> str:
               <code class="skill-name">{AUDIT}</code>
               <span class="skill-line">{inline(one_line(skill["description"]))}</span>
             </a>
-            <p class="cat-label" id="audit-categories">Nine audit Categories. The orchestrator runs each one as its own skill.</p>
+            <p class="cat-label" id="audit-categories">{len(AUDIT_CATEGORIES)} audit Categories. The orchestrator runs each one as its own skill.</p>
             <ol class="cat-list" aria-labelledby="audit-categories">
 {category_items(skills, covers, "              ")}
             </ol>
@@ -371,7 +371,7 @@ def render_skill(skill: dict, skills: dict) -> str:
         extra_nav += '\n      <a href="#categories">Categories</a>'
         extra += f"""
       <h2 id="categories">Categories</h2>
-      <p>Each audit Category is its own skill. The orchestrator dispatches all nine.</p>
+      <p>Each audit Category is its own skill. The orchestrator dispatches all {len(AUDIT_CATEGORIES)}.</p>
       <ol class="cat-list cat-list--page">
 {category_items(skills, audit_covers(), "        ")}
       </ol>
