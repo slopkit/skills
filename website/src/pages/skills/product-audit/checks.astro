@@ -1,0 +1,239 @@
+---
+import Layout from '@slopkit/brand/Layout.astro';
+import RefPage from '../../../components/RefPage.astro';
+import { AUDIT, AUDIT_CATEGORIES, auditChecks, auditCovers, coverOf, inline, skillMap } from '../../../skills.ts';
+
+const skills = await skillMap();
+const covers = auditCovers(skills);
+const categories = AUDIT_CATEGORIES.flatMap((cat) => {
+  const name = `${AUDIT}-${cat}`;
+  const skill = skills.get(name);
+  return skill ? [{ cat, name, cover: coverOf(name, skills, covers)!, checks: auditChecks(skill) }] : [];
+});
+const total = categories.reduce((n, c) => n + c.checks.length, 0);
+---
+<Layout
+  title="Product audit Checks"
+  description={`All ${total} Checks the product-audit skill runs across ${AUDIT_CATEGORIES.length} Categories: SEO, agent readiness, positioning, docs, community, launch, analytics, trust and legal, release, supply chain, accessibility, performance, and activation.`}
+>
+  <RefPage
+    tocLabel="Categories"
+    toc={categories.map((c) => ({ href: `#${c.cat}`, label: c.cat, count: c.checks.length }))}
+    crumbs={[{ href: '/skills/', label: 'Skills' }, { href: `/skills/${AUDIT}/`, label: AUDIT, code: true }]}
+  >
+    <Fragment slot="title">Product audit Checks</Fragment>
+    <Fragment slot="lede">
+      <p>
+        Every Check the {AUDIT_CATEGORIES.length} audit Categories run, {total} in all, read from each
+        Category's <code>SKILL.md</code>. A Run marks each one pass, fail, not applicable or unknown,
+        then looks past the list for extra Findings.
+      </p>
+      <p>Use it as a checklist by hand: tick what your product already does. Ticks stay in this browser only.</p>
+    </Fragment>
+
+    <div class="tools" hidden>
+      <span class="progress progress--all" data-progress="" aria-live="polite">0 of {total}</span>
+      <label class="hide-toggle"><input type="checkbox" id="hide-ticked" /> Hide ticked</label>
+      <button type="button" class="sk-button" id="clear-ticks">Clear ticks</button>
+    </div>
+
+    {categories.map((c) => (
+      <section class="cat" id={c.cat} aria-labelledby={`${c.cat}-h`}>
+        <div class="cat__head">
+          <h2 id={`${c.cat}-h`}><code>{c.cat}</code></h2>
+          <span class="progress" data-progress={c.cat}>{c.checks.length} Checks</span>
+        </div>
+        <p>
+          <Fragment set:html={inline(c.cover)} />. Skill: <a href={`/skills/${c.name}/`}><code>{c.name}</code></a>.
+        </p>
+        <ol class="checks">
+          {c.checks.map((r) => (
+            <li class="check">
+              <input type="checkbox" id={`c-${r.id}`} value={r.id} />
+              <label for={`c-${r.id}`}>
+                <code class="check__id">{r.id}</code> <span set:html={inline(r.check)} />
+              </label>
+              <dl class="check__meta">
+                <dt>Applies to</dt>
+                <dd set:html={inline(r.applies)} />
+                <dt>How to verify</dt>
+                <dd set:html={inline(r.verify)} />
+              </dl>
+            </li>
+          ))}
+        </ol>
+      </section>
+    ))}
+  </RefPage>
+</Layout>
+
+<script>
+  const KEY = 'product-audit-checks';
+  const boxes = [...document.querySelectorAll<HTMLInputElement>('.check input[type=checkbox]')];
+  let saved: Record<string, number> = {};
+  try {
+    saved = JSON.parse(localStorage.getItem(KEY) || '{}') || {};
+  } catch {}
+  const save = () => {
+    const ticked: Record<string, number> = {};
+    for (const b of boxes) if (b.checked) ticked[b.value] = 1;
+    try {
+      localStorage.setItem(KEY, JSON.stringify(ticked));
+    } catch {}
+  };
+  const count = () => {
+    for (const el of document.querySelectorAll<HTMLElement>('[data-progress]')) {
+      const scope = el.dataset.progress ? document.getElementById(el.dataset.progress) : document;
+      const all = [...(scope?.querySelectorAll<HTMLInputElement>('.check input[type=checkbox]') ?? [])];
+      el.textContent = `${all.filter((b) => b.checked).length} of ${all.length}`;
+    }
+  };
+  for (const b of boxes) {
+    if (saved[b.value]) b.checked = true;
+    b.addEventListener('change', () => {
+      save();
+      count();
+    });
+  }
+  const hide = document.getElementById('hide-ticked') as HTMLInputElement;
+  hide.addEventListener('change', () => document.body.classList.toggle('hide-ticked', hide.checked));
+  document.getElementById('clear-ticks')!.addEventListener('click', () => {
+    for (const b of boxes) b.checked = false;
+    save();
+    count();
+  });
+  document.querySelector<HTMLElement>('.tools')!.hidden = false;
+  count();
+</script>
+
+<style>
+  .tools {
+    position: sticky;
+    top: calc(var(--sk-header-h) + 0.5rem);
+    z-index: 2;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem 1.25rem;
+    margin-bottom: 1rem;
+    padding: 0.625rem 1rem;
+    border: 1px solid var(--sk-line);
+    border-radius: 12px;
+    background: var(--sk-raised);
+  }
+
+  .tools[hidden] {
+    display: none;
+  }
+
+  .tools .sk-button {
+    min-height: 2.25rem;
+    margin-left: auto;
+  }
+
+  .hide-toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.9375rem;
+    cursor: pointer;
+  }
+
+  .progress {
+    color: var(--sk-ink-3);
+    font-family: var(--sk-font-mono);
+    font-size: 0.8125rem;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .progress--all {
+    color: var(--sk-ink);
+    font-weight: 600;
+  }
+
+  .cat__head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.5rem 1rem;
+    margin: 3rem 0 0.75rem;
+    padding-top: 1.5rem;
+    border-top: 2px solid var(--sk-accent);
+  }
+
+  .cat__head h2 {
+    margin: 0;
+    padding: 0;
+    border: 0;
+  }
+
+  .sk-prose .cat__head h2 code {
+    padding: 0;
+    background: none;
+    box-shadow: none;
+  }
+
+  .checks {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .check {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: 0.25rem 0.75rem;
+    padding: 0.875rem 0;
+    border-top: 1px solid var(--sk-line);
+  }
+
+  .checks .check + .check {
+    margin-top: 0;
+  }
+
+  .check input {
+    width: 1.125rem;
+    height: 1.125rem;
+    margin: 0.2rem 0 0;
+    accent-color: var(--sk-accent);
+  }
+
+  .check label {
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  .check__id {
+    color: var(--sk-ink-3);
+    font-weight: 400;
+  }
+
+  .check__meta {
+    grid-column: 2;
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: 0.125rem 0.75rem;
+    margin: 0.25rem 0 0;
+    color: var(--sk-ink-2);
+    font-size: 0.875rem;
+  }
+
+  .check__meta dt {
+    color: var(--sk-ink-3);
+  }
+
+  .check__meta dd {
+    margin: 0;
+  }
+
+  @media (max-width: 44rem) {
+    .check__meta {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+
+  :global(body.hide-ticked) .check:has(input:checked) {
+    display: none;
+  }
+</style>

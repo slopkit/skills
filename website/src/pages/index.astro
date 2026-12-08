@@ -1,0 +1,325 @@
+---
+import Layout from '@slopkit/brand/Layout.astro';
+import CopyCommand from '@slopkit/brand/components/CopyCommand.astro';
+import CategoryList from '../components/CategoryList.astro';
+import { AUDIT, AUDIT_CATEGORIES, GROUPS, INSTALL, countLabel, groupSkills, inline, isAuditCategory, oneLine, skillMap } from '../skills.ts';
+
+const skills = await skillMap();
+const groups = GROUPS.map((group) => ({ ...group, entries: groupSkills(group, skills) }));
+---
+<Layout description="Agent skills for SlopKit work, in six skill groups: writing, shipping, analytics, testing, product audits and tooling. Install them into ./.agents/skills/.">
+  <section class="hero sk-wrap" aria-labelledby="hero-title">
+    <div class="hero__copy">
+      <h1 id="hero-title">Agent skills for the work around the code</h1>
+      <p class="sk-lede">
+        One install puts every skill in <code>./.agents/skills/</code>. The agent applies a skill
+        when the task matches its description; the writing skills wait until you name one.
+      </p>
+      <CopyCommand command={INSTALL} label="Copy the install command" />
+      <div class="actions">
+        <a class="sk-button sk-button--primary" href="/start/">Get started</a>
+        <a class="sk-button" href="/skills/">Browse every skill</a>
+      </div>
+      <p class="hero__meta">Pre-alpha. {skills.size} skills, each one a folder with a SKILL.md.</p>
+    </div>
+
+    <nav class="drawers" aria-labelledby="drawers-title">
+      <p class="drawers__title" id="drawers-title">{countLabel(skills.size)} in {groups.length} skill groups</p>
+      <ol>
+        {groups.map((g) => (
+          <li>
+            <a href={`#${g.id}`}>
+              <span>{g.name}</span>
+              <span class="drawers__count">{g.entries.length}</span>
+            </a>
+          </li>
+        ))}
+      </ol>
+    </nav>
+  </section>
+
+  {groups.map((g) => (
+    <section class="group sk-wrap" id={g.id} aria-labelledby={`${g.id}-title`}>
+      <header class="group__head">
+        <h2 id={`${g.id}-title`}>{g.name}</h2>
+        <p class="group__count">{countLabel(g.entries.length)}</p>
+        <p class="group__line">{g.line}</p>
+      </header>
+      <ul class="grid">
+        {g.entries.filter((s) => !isAuditCategory(s.id)).map((s) =>
+          s.id === AUDIT ? (
+            <li class="card card--audit">
+              <a class="card__link" href={`/skills/${AUDIT}/`}>
+                <code class="card__name">{AUDIT}</code>
+                <span class="card__line" set:html={inline(oneLine(s.data.description))} />
+              </a>
+              <p class="card__note" id="audit-categories">
+                {AUDIT_CATEGORIES.length} audit Categories. The orchestrator runs each one as its own skill.
+                <a href={`/skills/${AUDIT}/checks/`}>See every Check</a>.
+              </p>
+              <CategoryList skills={skills} labelledby="audit-categories" />
+            </li>
+          ) : (
+            <li class="card">
+              <a class="card__link" href={`/skills/${s.id}/`}>
+                <code class="card__name">{s.id}</code>
+                <span class="card__line" set:html={inline(oneLine(s.data.description))} />
+              </a>
+            </li>
+          ),
+        )}
+      </ul>
+    </section>
+  ))}
+
+  <section class="close sk-wrap" aria-labelledby="close-title">
+    <div>
+      <h2 id="close-title">Install the pack in this project</h2>
+      <p>
+        The command puts one folder per skill under <code>./.agents/skills/</code>. Every skill is
+        Markdown you can read before the agent does.
+      </p>
+      <div class="actions">
+        <a class="sk-button sk-button--primary" href="/start/">Get started</a>
+        <a class="sk-button" href="https://github.com/slopkit/skills">Read the source</a>
+      </div>
+    </div>
+    <pre><code>.agents/skills
+├── hunt
+├── product-audit
+├── slopkit-push
+├── write-tech-core
+└── ...</code></pre>
+  </section>
+</Layout>
+
+<style>
+  code {
+    font-size: 0.875em;
+  }
+
+  .hero {
+    display: grid;
+    grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+    gap: 3rem;
+    align-items: center;
+    padding-block: clamp(3.5rem, 9vw, 6.5rem) clamp(3rem, 7vw, 5rem);
+  }
+
+  .hero h1 {
+    margin: 0 0 1.25rem;
+    font-size: clamp(2.5rem, 6.5vw, 4.25rem);
+    font-weight: 700;
+    letter-spacing: -0.035em;
+    line-height: 1;
+  }
+
+  .hero .sk-lede {
+    margin: 0 0 1.75rem;
+  }
+
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: 1.25rem;
+  }
+
+  .hero__meta {
+    margin: 1.25rem 0 0;
+    color: var(--sk-ink-3);
+    font-family: var(--sk-font-mono);
+    font-size: 0.8125rem;
+  }
+
+  /* The skill groups as labelled drawers. */
+  .drawers {
+    padding: 1.25rem 1.5rem;
+    border: 1px solid var(--sk-line);
+    border-radius: 12px;
+    background: var(--sk-raised);
+  }
+
+  .drawers__title {
+    margin: 0 0 0.75rem;
+    color: var(--sk-ink-3);
+    font-family: var(--sk-font-mono);
+    font-size: 0.8125rem;
+  }
+
+  .drawers ol {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .drawers a {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    padding: 0.625rem 0;
+    border-top: 1px solid var(--sk-line);
+    font-family: var(--sk-font-display);
+    font-size: 1.25rem;
+    font-weight: 600;
+    text-decoration: none;
+  }
+
+  .drawers a:hover {
+    color: var(--vk-color-link, var(--sk-accent));
+  }
+
+  .drawers__count {
+    color: var(--sk-ink-3);
+    font-family: var(--sk-font-mono);
+    font-size: 0.875rem;
+    font-variant-numeric: tabular-nums;
+  }
+
+  @media (max-width: 60rem) {
+    .hero {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+
+  /* One row per skill group: a label column beside the skills. */
+  .group {
+    display: grid;
+    grid-template-columns: 14rem minmax(0, 1fr);
+    gap: 1.5rem 3rem;
+    padding-block: 2.5rem;
+    border-top: 2px solid var(--sk-accent);
+  }
+
+  .group__head h2 {
+    margin: 0 0 0.25rem;
+    font-size: 1.75rem;
+  }
+
+  .group__count {
+    margin: 0 0 0.75rem;
+    color: var(--sk-ink-3);
+    font-family: var(--sk-font-mono);
+    font-size: 0.8125rem;
+  }
+
+  .group__line {
+    margin: 0;
+    color: var(--sk-ink-2);
+    font-size: 0.9375rem;
+  }
+
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr));
+    gap: 0 1.5rem;
+    align-content: start;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .card {
+    border-top: 1px solid var(--sk-line);
+  }
+
+  .card__link {
+    display: grid;
+    gap: 0.25rem;
+    height: 100%;
+    padding: 0.875rem 0.5rem 1rem;
+    margin-inline: -0.5rem;
+    border-radius: 6px;
+    text-decoration: none;
+    transition: background-color 150ms var(--sk-ease);
+  }
+
+  .card__link:hover {
+    background: var(--sk-raised);
+  }
+
+  .card__name {
+    font-size: 0.875rem;
+    font-weight: 600;
+    overflow-wrap: anywhere;
+  }
+
+  .card__link:hover .card__name {
+    color: var(--vk-color-link, var(--sk-accent));
+  }
+
+  .card__line {
+    color: var(--sk-ink-2);
+    font-size: 0.875rem;
+    line-height: 1.5;
+  }
+
+  .card--audit {
+    grid-column: 1 / -1;
+    padding: 0 1.25rem 1rem;
+    border: 1px solid var(--sk-line);
+    border-radius: 12px;
+    background: var(--sk-raised);
+  }
+
+  .card--audit .card__link {
+    height: auto;
+    margin-inline: 0;
+    padding-inline: 0;
+  }
+
+  .card--audit .card__link:hover {
+    background: transparent;
+  }
+
+  .card__note {
+    margin: 0 0 0.75rem;
+    color: var(--sk-ink-3);
+    font-size: 0.875rem;
+  }
+
+  .card__note a {
+    color: var(--vk-color-link, var(--sk-accent));
+    text-underline-offset: 0.2em;
+  }
+
+  @media (max-width: 52rem) {
+    .group {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+
+  .close {
+    display: grid;
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+    gap: 1.5rem 3rem;
+    align-items: center;
+    margin-block: 2rem;
+    padding: clamp(1.75rem, 4vw, 2.5rem);
+    border: 1px solid var(--sk-line);
+    border-radius: 12px;
+    background: var(--sk-raised);
+  }
+
+  .close h2 {
+    margin: 0 0 0.5rem;
+    font-size: 1.75rem;
+  }
+
+  .close p {
+    max-width: 48ch;
+    margin: 0;
+    color: var(--sk-ink-2);
+  }
+
+  .close pre {
+    margin: 0;
+    background: var(--sk-ground);
+  }
+
+  @media (max-width: 52rem) {
+    .close {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+</style>
