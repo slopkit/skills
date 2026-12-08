@@ -1,0 +1,175 @@
+---
+import Layout from '@slopkit/brand/Layout.astro';
+import RefPage from '../../components/RefPage.astro';
+import { AUDIT, AUDIT_CATEGORIES, GROUPS, auditChecks, countLabel, groupSkills, inline, invocationLabel, isAuditCategory, oneLine, skillMap } from '../../skills.ts';
+
+const skills = await skillMap();
+const groups = GROUPS.map((group) => ({
+  ...group,
+  entries: groupSkills(group, skills),
+  missing: group.skills.filter((n) => !skills.has(n)),
+}));
+const categories = AUDIT_CATEGORIES.flatMap((c) => skills.get(`${AUDIT}-${c}`) ?? []);
+const checkTotal = categories.reduce((n, s) => n + auditChecks(s).length, 0);
+---
+<Layout title="Skills" description="Reference for each skill in the SlopKit Skills pack, grouped by what it is for, with the full SKILL.md.">
+  <RefPage tocLabel="Skill groups" toc={groups.map((g) => ({ href: `#${g.id}`, label: g.name, count: g.entries.length }))}>
+    <Fragment slot="title">Skills</Fragment>
+    <p slot="lede">
+      {skills.size} skills in {groups.length} skill groups. Each page has the skill's synopsis, its
+      front matter and the full <code>SKILL.md</code>.
+    </p>
+
+    {groups.map((g) => (
+      <section class="ref-group">
+        <h2 id={g.id}>{g.name} <span class="ref-count">{countLabel(g.entries.length)}</span></h2>
+        <p>{g.line}</p>
+        {g.skills.includes(AUDIT) && skills.has(AUDIT) && (
+          <div class="callout">
+            <div>
+              <h3>All {checkTotal} product audit Checks</h3>
+              <p>
+                Every Check the {categories.length} <code>{AUDIT}</code> Categories run, from robots.txt
+                to cancel flows, as one checklist you can tick off by hand.
+              </p>
+            </div>
+            <a class="sk-button" href={`/skills/${AUDIT}/checks/`}>Open the checklist</a>
+          </div>
+        )}
+        <ul class="rows">
+          {g.entries.map((s) => (
+            <li class:list={['row', { 'row--sub': isAuditCategory(s.id) }]}>
+              <a href={`/skills/${s.id}/`}>
+                <code class="row__name">{s.id}</code>
+                <span class="row__line" set:html={inline(oneLine(s.data.description))} />
+                <span class="row__mode">{invocationLabel(s)}</span>
+              </a>
+            </li>
+          ))}
+          {g.missing.length > 0 && (
+            <li class="row row--note">
+              Not published yet: {g.missing.map((n, i) => <>{i > 0 && ', '}<code>{n}</code></>)}.
+            </li>
+          )}
+        </ul>
+      </section>
+    ))}
+  </RefPage>
+</Layout>
+
+<style>
+  .ref-count {
+    margin-left: 0.5rem;
+    color: var(--sk-ink-3);
+    font-family: var(--sk-font-mono);
+    font-size: 0.875rem;
+    font-weight: 400;
+    letter-spacing: 0;
+  }
+
+  .ref-group h2 {
+    border-top: 2px solid var(--sk-accent);
+  }
+
+  .ref-group:first-child h2 {
+    margin-top: 0;
+  }
+
+  .rows {
+    margin: 1.5rem 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .row + .row {
+    margin-top: 0;
+  }
+
+  .row a {
+    display: grid;
+    grid-template-columns: minmax(0, 15rem) minmax(0, 1fr) auto;
+    gap: 0.25rem 1.25rem;
+    align-items: baseline;
+    padding: 0.75rem 0.5rem;
+    margin-inline: -0.5rem;
+    border-top: 1px solid var(--sk-line);
+    border-radius: 4px;
+    color: var(--sk-ink-2);
+    text-decoration: none;
+  }
+
+  .row a:hover {
+    background: var(--sk-raised);
+  }
+
+  .sk-prose .row__name {
+    padding: 0;
+    background: none;
+    box-shadow: none;
+    color: var(--sk-ink);
+    font-size: 0.875rem;
+    font-weight: 600;
+    overflow-wrap: anywhere;
+  }
+
+  .row a:hover .row__name {
+    color: var(--vk-color-link, var(--sk-accent));
+  }
+
+  .row__line {
+    font-size: 0.9375rem;
+    line-height: 1.5;
+  }
+
+  .row__mode {
+    color: var(--sk-ink-3);
+    font-family: var(--sk-font-mono);
+    font-size: 0.75rem;
+    white-space: nowrap;
+  }
+
+  .row--sub a {
+    padding-left: 1.5rem;
+  }
+
+  .row--note {
+    padding: 0.75rem 0;
+    border-top: 1px solid var(--sk-line);
+    color: var(--sk-ink-3);
+    font-size: 0.875rem;
+  }
+
+  @media (max-width: 44rem) {
+    .row a {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+
+  .callout {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem 2rem;
+    margin: 1.5rem 0 0;
+    padding: 1.25rem 1.5rem;
+    border: 1px solid var(--sk-line);
+    border-radius: 12px;
+    background: var(--sk-raised);
+  }
+
+  .callout h3 {
+    margin: 0 0 0.25rem;
+  }
+
+  .callout p {
+    max-width: 48ch;
+    margin: 0;
+    color: var(--sk-ink-2);
+    font-size: 0.9375rem;
+  }
+
+  .callout .sk-button {
+    text-decoration: none;
+  }
+</style>

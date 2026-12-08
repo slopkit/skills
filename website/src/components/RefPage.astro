@@ -1,0 +1,127 @@
+---
+/**
+ * A reference page in the brand's docs layout (DocsArticle's classes) for
+ * pages built from the skill files rather than the docs collection.
+ *
+ * Props: `toc` (side contents), `crumbs` (breadcrumb links), `raw` (a raw
+ * Markdown link under the lede). Slots: `title` (the h1 content), `lede`,
+ * default (the body).
+ */
+import '@slopkit/brand/styles/docs.css';
+
+interface Props {
+  toc: { href: string; label: string; count?: number }[];
+  tocLabel?: string;
+  crumbs?: { href: string; label: string; code?: boolean }[];
+  raw?: { href: string; label: string };
+}
+
+const { toc, tocLabel = 'On this page', crumbs = [], raw } = Astro.props;
+---
+<div class="sk-docs sk-docs--toc sk-wrap">
+  <header class="sk-docs__head">
+    {crumbs.length > 0 && (
+      <nav class="crumbs" aria-label="Breadcrumb">
+        <ol>
+          {crumbs.map((c) => <li><a href={c.href}>{c.code ? <code>{c.label}</code> : c.label}</a></li>)}
+        </ol>
+      </nav>
+    )}
+    <h1><slot name="title" /></h1>
+    <div class="sk-lede"><slot name="lede" /></div>
+    {raw && <a class="sk-docs__raw" href={raw.href}>{raw.label}</a>}
+  </header>
+
+  <div class="sk-docs__layout">
+    <nav class="sk-docs__toc sk-docs__toc--side" aria-label={tocLabel}>
+      <div class="sk-docs__group">
+        {toc.map((t) => (
+          <a href={t.href}>
+            {t.label}
+            {t.count !== undefined && <span class="toc-count">{t.count}</span>}
+          </a>
+        ))}
+      </div>
+    </nav>
+    <details class="sk-docs__toc sk-docs__toc--fold">
+      <summary>{tocLabel}</summary>
+      <nav aria-label={tocLabel}>
+        <div class="sk-docs__group">
+          {toc.map((t) => (
+            <a href={t.href}>
+              {t.label}
+              {t.count !== undefined && <span class="toc-count">{t.count}</span>}
+            </a>
+          ))}
+        </div>
+      </nav>
+    </details>
+    <article class="sk-prose ref-body" data-sk-docs-body>
+      <slot />
+    </article>
+  </div>
+</div>
+
+<script>
+  // Mark the section being read in the side contents.
+  const toc = document.querySelector<HTMLElement>('.sk-docs__toc--side');
+  if (toc) {
+    const links = new Map(
+      [...toc.querySelectorAll<HTMLAnchorElement>('a[href^="#"]')].map((a) => [a.hash.slice(1), a]),
+    );
+    const sections = [...links.keys()].flatMap((id) => document.getElementById(id) ?? []);
+    let frame = 0;
+    const update = () => {
+      frame = 0;
+      let current = sections[0];
+      for (const s of sections) if (s.getBoundingClientRect().top < 120) current = s;
+      for (const [id, a] of links) {
+        if (id === current?.id) a.setAttribute('aria-current', 'location');
+        else a.removeAttribute('aria-current');
+      }
+    };
+    const request = () => (frame ||= requestAnimationFrame(update));
+    addEventListener('scroll', request, { passive: true });
+    addEventListener('resize', request);
+    update();
+  }
+</script>
+
+<style is:global>
+  .crumbs ol {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem;
+    margin: 0 0 1rem;
+    padding: 0;
+    list-style: none;
+    color: var(--sk-ink-3);
+    font-size: 0.875rem;
+  }
+
+  .crumbs li + li::before {
+    content: '/';
+    margin-right: 0.25rem;
+  }
+
+  .crumbs a {
+    color: var(--sk-ink-2);
+    text-underline-offset: 0.2em;
+  }
+
+  .sk-docs__head h1 code {
+    font-size: 0.8em;
+    overflow-wrap: anywhere;
+  }
+
+  .toc-count {
+    margin-left: 0.375rem;
+    color: var(--sk-ink-3);
+    font-family: var(--sk-font-mono);
+    font-size: 0.75rem;
+  }
+
+  .ref-body {
+    max-width: 52rem;
+  }
+</style>

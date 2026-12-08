@@ -146,6 +146,36 @@ After install, the project has:
 
 and the rest of the pack under the same directory.
 
+## Website
+
+[skills.slopkit.dev](https://skills.slopkit.dev) is an Astro site in
+`website/` built with `@slopkit/brand`. It reads `skills/*/SKILL.md` at build
+time, so each skill page, the skill index and the product audit checklist come
+from the pack itself. It also serves each skill raw at
+`/skills/<name>/SKILL.md` and lists them in `/llms.txt`.
+
+| Path | Source |
+|---|---|
+| `/` | `website/src/pages/index.astro` |
+| `/start/` | `website/src/content/docs/start.md` |
+| `/skills/` | `website/src/pages/skills/index.astro` |
+| `/skills/<name>/` | `website/src/pages/skills/[name]/index.astro` |
+| `/skills/product-audit/checks/` | `website/src/pages/skills/product-audit/checks.astro` |
+
+Skill groups and the audit Categories are listed in `website/src/skills.ts`;
+a skill missing from `GROUPS` builds with a warning.
+
+```bash
+cd website
+bun install
+bun run dev
+```
+
+In the slopkit-goulash `landing-pages` pot stack, `pot up` runs the site with
+`@slopkit/brand` linked from the thread's `site` checkout. Push deploys it
+from `website/deploy.nix`: CI runs `bun install --frozen-lockfile && bun run
+build` in `website/` and uploads `dist/`.
+
 ## Sources
 
 The research and source notes live in

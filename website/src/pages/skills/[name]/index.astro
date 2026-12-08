@@ -1,0 +1,223 @@
+---
+import type { GetStaticPaths } from 'astro';
+import { getCollection, render } from 'astro:content';
+import Layout from '@slopkit/brand/Layout.astro';
+import RefPage from '../../../components/RefPage.astro';
+import CategoryList from '../../../components/CategoryList.astro';
+import {
+  AUDIT,
+  AUDIT_CATEGORIES,
+  SOURCE_URL,
+  auditChecks,
+  groupOf,
+  groupSkills,
+  inline,
+  isAuditCategory,
+  oneLine,
+  siblingFiles,
+  skillMap,
+  type Skill,
+} from '../../../skills.ts';
+
+export const getStaticPaths = (async () =>
+  (await getCollection('skills')).map((skill) => ({ params: { name: skill.id }, props: { skill } }))) satisfies GetStaticPaths;
+
+const { skill } = Astro.props as { skill: Skill };
+const skills = await skillMap();
+const { Content } = await render(skill);
+const name = skill.id;
+const { description, disableModelInvocation: disable } = skill.data;
+const group = groupOf(name);
+const related = groupSkills(group, skills).filter((s) => s.id !== name);
+const files = siblingFiles(skill);
+const isAudit = name === AUDIT;
+const category = isAuditCategory(name) ? name.slice(AUDIT.length + 1) : undefined;
+const checkCount = category ? auditChecks(skill).length : 0;
+
+const crumbs = [
+  { href: '/skills/', label: 'Skills' },
+  { href: `/skills/#${group.id}`, label: group.name },
+  ...(category ? [{ href: `/skills/${AUDIT}/`, label: AUDIT, code: true }] : []),
+];
+const toc = [
+  { href: '#synopsis', label: 'Synopsis' },
+  { href: '#front-matter', label: 'Front matter' },
+  ...(isAudit ? [{ href: '#categories', label: 'Categories' }, { href: `/skills/${AUDIT}/checks/`, label: 'All Checks' }] : []),
+  ...(category ? [{ href: `/skills/${AUDIT}/checks/#${category}`, label: 'Checks', count: checkCount }] : []),
+  ...(files.length ? [{ href: '#files', label: 'Files' }] : []),
+  { href: '#full-contents', label: 'Full contents' },
+  { href: '#related', label: 'Related' },
+];
+---
+<Layout title={name} description={description}>
+  <RefPage crumbs={crumbs} toc={toc} raw={{ href: `/skills/${name}/SKILL.md`, label: 'View SKILL.md' }}>
+    <code slot="title">{name}</code>
+    <p slot="lede" set:html={inline(description)} />
+
+    <h2 id="synopsis">Synopsis</h2>
+    {disable === 'unset' ? (
+      <p>The agent applies this skill when the task matches its description. <code>disable-model-invocation</code> is unset.</p>
+    ) : name === 'write-tech-core' ? (
+      <p>Shared rules for the write-tech family. Each focused write-tech skill reads this file first. <code>disable-model-invocation</code> is <code>{disable}</code>.</p>
+    ) : (
+      <p>You name this skill when you want the agent to apply it. <code>disable-model-invocation</code> is <code>{disable}</code>.</p>
+    )}
+    <p>
+      Skill group: <a href={`/skills/#${group.id}`}>{group.name}</a>. Source file:
+      <a href={`${SOURCE_URL}/${name}/SKILL.md`}><code>skills/{name}/SKILL.md</code></a>.
+    </p>
+
+    <h2 id="front-matter">Front matter</h2>
+    <dl class="fields">
+      <div><dt>name</dt><dd><code>{name}</code></dd></div>
+      <div><dt>description</dt><dd>{description}</dd></div>
+      <div><dt>disable-model-invocation</dt><dd>{disable === 'unset' ? 'unset' : <code>{disable}</code>}</dd></div>
+    </dl>
+
+    {isAudit && (
+      <>
+        <h2 id="categories">Categories</h2>
+        <p>
+          Each audit Category is its own skill. The orchestrator dispatches all {AUDIT_CATEGORIES.length}.
+          <a href={`/skills/${AUDIT}/checks/`}>See every Check as one checklist</a>.
+        </p>
+        <CategoryList skills={skills} />
+      </>
+    )}
+
+    {category && (
+      <>
+        <h2 id="checks">Checks</h2>
+        <p>
+          This Category runs {checkCount} Checks. <a href={`/skills/${AUDIT}/checks/#${category}`}>Tick them off on the
+          checklist page</a>, which lists every Check of all {AUDIT_CATEGORIES.length} Categories.
+        </p>
+      </>
+    )}
+
+    {files.length > 0 && (
+      <>
+        <h2 id="files">Files</h2>
+        <p>The skill folder also has these files. The agent reads them when <code>SKILL.md</code> points to them.</p>
+        <ul>
+          {files.map((f) => <li><a href={`${SOURCE_URL}/${name}/${f}`}><code>{f}</code></a></li>)}
+        </ul>
+      </>
+    )}
+
+    <h2 id="full-contents">Full contents</h2>
+    <p>The body of <code>SKILL.md</code>, rendered. <a href={`/skills/${name}/SKILL.md`}>The raw file</a> is what the agent reads.</p>
+    <div class="skill-body">
+      <Content />
+    </div>
+
+    {related.length > 0 ? (
+      <>
+        <h2 id="related">Also in {group.name}</h2>
+        <ul class="related">
+          {related.map((s) => (
+            <li>
+              <a href={`/skills/${s.id}/`}><code>{s.id}</code></a>
+              <span set:html={inline(oneLine(s.data.description))} />
+            </li>
+          ))}
+        </ul>
+      </>
+    ) : (
+      <>
+        <h2 id="related">Other skill groups</h2>
+        <p>{group.name} has one skill. The <a href="/skills/">skill index</a> lists the other groups.</p>
+      </>
+    )}
+  </RefPage>
+</Layout>
+
+<style>
+  .fields {
+    margin: 0 0 1rem;
+  }
+
+  .fields div {
+    display: grid;
+    grid-template-columns: 13rem minmax(0, 1fr);
+    gap: 0.25rem 1rem;
+    padding: 0.625rem 0;
+    border-top: 1px solid var(--sk-line);
+  }
+
+  .fields dt {
+    color: var(--sk-ink-3);
+    font-family: var(--sk-font-mono);
+    font-size: 0.8125rem;
+  }
+
+  .fields dd {
+    margin: 0;
+    color: var(--sk-ink-2);
+  }
+
+  @media (max-width: 44rem) {
+    .fields div {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+
+  /* The rendered SKILL.md sits in a well so its headings read as part of the file. */
+  .skill-body {
+    padding: 1.5rem clamp(1rem, 3vw, 1.75rem);
+    border: 1px solid var(--sk-line);
+    border-radius: 12px;
+    background: color-mix(in srgb, var(--sk-raised) 45%, transparent);
+  }
+
+  .skill-body > :global(:first-child) {
+    margin-top: 0;
+  }
+
+  .skill-body :global(h1) {
+    margin: 0 0 1rem;
+    font-size: 1.625rem;
+  }
+
+  .skill-body :global(h2) {
+    margin: 2rem 0 0.75rem;
+    padding-top: 1rem;
+    font-size: 1.25rem;
+  }
+
+  .skill-body :global(h3) {
+    font-size: 1.0625rem;
+  }
+
+  .skill-body :global(td:first-child) {
+    white-space: normal;
+  }
+
+  .related {
+    padding: 0;
+    list-style: none;
+  }
+
+  .related li {
+    display: grid;
+    grid-template-columns: minmax(0, 15rem) minmax(0, 1fr);
+    gap: 0.25rem 1.25rem;
+    padding: 0.625rem 0;
+    border-top: 1px solid var(--sk-line);
+  }
+
+  .related li + li {
+    margin-top: 0;
+  }
+
+  .related span {
+    color: var(--sk-ink-2);
+    font-size: 0.9375rem;
+  }
+
+  @media (max-width: 44rem) {
+    .related li {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+</style>
