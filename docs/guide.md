@@ -65,9 +65,14 @@ developer. `write-tech-pr-description-docs` covers documentation MRs, including
 what was deliberately not documented.
 
 `write-tech-changelog` writes or revises a repository changelog. It uses the
-file the repo already has and matches its structure and style; when none exists,
-it creates a root `CHANGELOG.md` with the Keep a Changelog structure, a fixed
-group order, past-tense bullets that name the user-visible effect, and link
+file the repo already has (`CHANGELOG.md`, `CHANGELOG`, `HISTORY.md`, `NEWS.md`,
+a docs changelog, or the file the contributing guide names) and matches its
+structure, headings, dates, links, tense, and tone. It never renames, converts,
+or duplicates that file. When a generator produces the file (changesets,
+conventional commits, a release tool), the skill adds the source entry the
+generator expects instead of editing the output. When no changelog exists, it
+creates a root `CHANGELOG.md` with the Keep a Changelog structure, a fixed group
+order, past-tense bullets that name the user-visible effect, and link
 definitions for every version.
 
 ## Fragments
