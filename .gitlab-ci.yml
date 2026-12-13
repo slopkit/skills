@@ -1,14 +1,12 @@
 include:
-  # Lighthouse budget for the site in website/ (>=95 in every category).
+  # Lighthouse budget and Push deploy for the site in website/.
   - project: slopkit/site
     ref: main
-    file: /ci/audit.yml
-
-  - component: $CI_SERVER_FQDN/slopkit/push/deploy@main
+    file: /ci/website.yml
     inputs:
+      url: https://skills.slopkit.dev
       deploy_nix: website/deploy.nix
-      push_root_domain: slopkit.dev
-      environment_url: https://skills.slopkit.dev
+      audit_dir: website
   - project: "slopkit/agency"
     ref: "main"
     file: "/templates/gitlab-ci/agentic.yml"
@@ -17,29 +15,23 @@ include:
       agency_ref: "main"
       agency_project: "slopkit/agency"
 
-# Mirrors templates/gitlab-ci/agentic.yml in slopkit/agency. It stays only
-# because this file includes that template from `main`; delete it once the
-# template's list is on `main` and the pipeline proves the inheritance.
-stages:
-  - sync
-  - check
-  - test
-  - build
-  - package
-  - publish
-  - release
-  - deploy
-  - integration
-  - maintenance
+workflow:
+  rules:
+    - if: $CI_PIPELINE_SOURCE == "merge_request_event"
+    # A branch with an open merge request already gets the MR pipeline.
+    - if: $CI_COMMIT_BRANCH && $CI_OPEN_MERGE_REQUESTS && $CI_PIPELINE_SOURCE == "push"
+      when: never
+    - if: $CI_COMMIT_BRANCH
+    - if: $CI_COMMIT_TAG
+
+default:
+  interruptible: true
+  retry:
+    max: 2
+    when: [runner_system_failure, scheduler_failure]
 
 skills:check:
   stage: check
   tags: [nix]
   script:
     - nix run --inputs-from . nixpkgs#nodejs_26 -- scripts/render-skills.mjs --check
-
-audit:
-  variables:
-    SLOPKIT_AUDIT_DIR: website
-
-# deploy, wait, deploy_review and stop_review come from the Push component.
