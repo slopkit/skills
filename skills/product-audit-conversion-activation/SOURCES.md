@@ -134,3 +134,12 @@ product's own Goals and facts come first.
 - [App Review Guidelines 5.1.1(v)](https://developer.apple.com/app-store/review/guidelines/#5.1.1v),
   Apple. Apps that support account creation must let users start account
   deletion inside the app. Checks: conversion-activation-22.
+
+## Books and other literature
+
+- *Web Form Design: Filling in the Blanks*, Luke Wroblewski, Rosenfeld Media, 2008.
+  Label placement, field count, and inline validation in forms.
+  Checks: conversion-activation-03.
+- [*The Elements of User Onboarding*](https://www.useronboard.com/), Samuel Hulick, 2014.
+  Onboarding as the path to the first success, with progress and a next step rather than a tour.
+  Checks: conversion-activation-11, 16, 18, 26.

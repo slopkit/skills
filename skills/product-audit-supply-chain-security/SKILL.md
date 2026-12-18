@@ -55,8 +55,6 @@ project id or URL-encoded path.
 
 ## Checklist
 
-People can tick these Checks off by hand at [https://skills.slopkit.dev/skills/product-audit/checks/#supply-chain-security](https://skills.slopkit.dev/skills/product-audit/checks/#supply-chain-security).
-
 | ID | Check | Applies to | How to verify |
 |---|---|---|---|
 | supply-chain-security-01 | The CI token is least privilege: the default `GITHUB_TOKEN` is read-only, every workflow sets a top-level `permissions:` block, and only the jobs that need it get `contents: write`, `packages: write`, or `id-token: write`. On GitLab the CI/CD job token allowlist holds only the projects that need access. | CI | `gh api repos/<o>/<r>/actions/permissions/workflow` (`default_workflow_permissions` is `read`, `can_approve_pull_request_reviews` false); `grep -L '^permissions:' .github/workflows/*.yml`; `grep -n 'write-all\|: write' .github/workflows/*.yml`. GitLab: `glab api projects/<id>/job_token_scope` (`inbound_enabled` true) and `.../job_token_scope/allowlist` plus `.../groups_allowlist`. |
@@ -192,7 +190,8 @@ owner. Words follow `product-audit/GLOSSARY.md`.
 - `evidence` is required for `pass`, `fail`, and `na`. `kind` is `file`
   (path and line), `url`, `command` (what you ran), or `owner` (an answer from
   the grill). `excerpt` is the part that settles the Check, not a summary.
-- `impact` is `high`, `medium`, or `low` for this product and its Goals.
+- `impact` is `high`, `medium`, or `low` for this product and its Goals
+  (Nielsen, "Severity Ratings for Usability Problems").
   `effort` is `S` (under an hour), `M` (a day), or `L` (more). Set both only
   on `fail` and `unknown`.
 - `blocks` lists Check ids that cannot pass until this one does.
@@ -226,7 +225,3 @@ Without the orchestrator:
    requests, script injection, and exposed publish credentials first; then
    token permissions, 2FA, and trusted publishing; then pinning and
    dependency review; then SBOMs, provenance, and advisories.
-
-<!-- fragment:license -->
-Copyright 2026 Witold Sosnowski (copyright@wsosnowski.pl). SPDX-License-Identifier: EUPL-1.2
-<!-- /fragment:license -->

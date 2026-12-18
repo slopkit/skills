@@ -11,7 +11,7 @@ Read [write-tech-core](../write-tech-core/SKILL.md) first.
 
 A README is the repository's front door. It should help the intended reader
 decide whether the project fits, reach one useful result, and find the next
-authoritative document.
+authoritative document (GitHub Docs, "About the repository README file").
 
 ## Inspect the repository
 
@@ -61,6 +61,14 @@ README to the name, purpose, verified example, requirements, installation,
 usage, and license. Use only the applicable items. Do not add badges, links,
 files, or process commentary in this mode.
 
+## Rules from the literature
+
+- Keep the sections in Standard Readme order: title, short description,
+  install, usage, then contributing and license; add others only with content
+  (Littauer, Standard Readme).
+- GitHub truncates a README over 500 KiB. Move long material into linked docs
+  (GitHub Docs, "About the repository README file").
+
 ## Badges and links
 
 Every badge is a live factual claim. Include it only when its image, target,
@@ -103,7 +111,3 @@ MIT
 ```
 
 Return the README only.
-
-<!-- fragment:license -->
-Copyright 2026 Witold Sosnowski (copyright@wsosnowski.pl). SPDX-License-Identifier: EUPL-1.2
-<!-- /fragment:license -->

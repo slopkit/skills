@@ -51,6 +51,8 @@ page into a manual.
 
 - Lead with the result, decision, or reader goal.
 - Use concrete nouns, direct verbs, active voice, and stable terminology.
+  Address the reader as "you", in the present tense (Google developer
+  documentation style guide; Microsoft Writing Style Guide).
 - Use sentence-case headings and descriptive links.
 - Put conditions before the actions they control.
 - Use numbered lists for sequences and bullets for parallel facts.
@@ -63,6 +65,16 @@ page into a manual.
 
 Return only the requested artifact unless the user asks for commentary.
 
+## Rules from the literature
+
+- Test the draft against plain language: can the reader find what they need,
+  understand it, and act on it? (ISO 24495-1, *Plain language*).
+- Write for a global audience: short sentences, no idioms or ambiguous phrasal
+  verbs, and keep optional words such as "that" when they aid parsing (Google
+  developer documentation style guide, "Write for a global audience").
+- Put familiar information at the start of a sentence and new information at
+  the end (Williams & Bizup, *Style: Lessons in Clarity and Grace*).
+
 ## Verify
 
 Run commands and examples when safe. Compare reference facts with code,
@@ -71,9 +83,6 @@ procedure from a clean starting state when practical.
 
 Report checks exactly. Separate `passed`, `failed`, and `not run`. Give a
 reason for each check not run. Do not convert an inference into a fact.
-
-Finish by applying the installed `unslop` guidance. Preserve technical terms
-and intentional voice while removing generic AI phrasing.
 
 ## Example
 
@@ -104,7 +113,3 @@ Do not add a package name, installer URL, login step, flags, or error messages
 without a source.
 
 For the research behind these rules, read [SOURCES.md](SOURCES.md).
-
-<!-- fragment:license -->
-Copyright 2026 Witold Sosnowski (copyright@wsosnowski.pl). SPDX-License-Identifier: EUPL-1.2
-<!-- /fragment:license -->

@@ -1,6 +1,6 @@
 ---
 name: write-tech-epic-plan
-description: Writes or revises an epic plan — its outcome, the real problems it solves, task boundaries, cross-task dependencies, epic acceptance, and proof. Use when an epic MR is drafted, or when a merged epic is split into task plans.
+description: Writes or revises an epic plan — its outcome, the real problems it solves, task boundaries, cross-task dependencies, epic acceptance, and proof. Use when an epic is drafted, or when an agreed epic is split into task plans.
 license: EUPL-1.2
 disable-model-invocation: true
 ---
@@ -19,8 +19,7 @@ directory listing, and it does not plan how any single task is implemented.
 # <Epic outcome>
 
 **Outcome:** what is true when the epic is done.
-**Spec:** `.slopkit/specs/<slug>/SPEC.md`.            (only when true)
-**Delivery shape:** size · shape · one-sentence rationale.
+**Spec:** <link to the spec>.                          (only when one exists)
 
 ## Problem and evidence
 ## What the epic delivers
@@ -58,7 +57,8 @@ can accept or reject it on its own.
 - Never create a task that only verifies work another task delivered.
 - Order by dependency, not convenience. Schemas, contracts, and interfaces
   come before their callers; risky shared-state changes come early enough to
-  fail cheaply.
+  fail cheaply. Once dependencies are met, follow the order of the user's
+  journey (Patton, *User Story Mapping*).
 - A task with no blocker says `—`. A blank cell hides whether ordering was
   considered.
 - Each row says what the task delivers, not which files it touches. The
@@ -67,14 +67,26 @@ can accept or reject it on its own.
 ```markdown
 | # | Task | Blocked by | Delivers |
 | --- | --- | --- | --- |
-| 1 | Relay refuses an unsigned webhook | — | a forged request gets 401 and no session |
-| 2 | Session token cannot push the default branch | 1 | a session push to `main` fails with a named error |
-| 3 | Cleanup archives then deletes `test-*` projects | — | a leftover project is gone after two schedules |
+| 1 | One `acorn sync` run syncs every configured target | — | a two-target config ends with both targets updated |
+| 2 | A failed target does not stop the others | 1 | with one target offline, the other target is still updated |
+| 3 | The summary names each target's result | 1 | the last line lists every target as `ok` or `failed` |
 ```
 
 The task's own acceptance criteria belong in the task plan. The epic states
 the behaviour each task owns, so the split can be judged before any task
 exists.
+
+## Rules from the literature
+
+- Split along workflow steps, business-rule variations, data variations, or
+  simple before complex, never by layer (Lawrence & Green, "The Humanizing
+  Work Guide to Splitting User Stories").
+- Task 1 is a walking skeleton: the thinnest end-to-end path that runs
+  (Cockburn, *Crystal Clear*; Freeman & Pryce, *Growing Object-Oriented
+  Software, Guided by Tests*).
+- Every task keeps the main branch releasable. Hide unfinished behaviour
+  behind a feature flag or branch by abstraction, not a long-lived branch
+  (Humble & Farley, *Continuous Delivery*).
 
 ## Risks that shape the split
 
@@ -88,7 +100,8 @@ dependency on another repository. Say which task absorbs the risk.
 Write each criterion as external behaviour: the actor, the starting state, the
 action, and the result. Add the denial or failure path when one exists. A
 developer must be able to deliver the criterion, and a reviewer must be able to
-see that it holds.
+see that it holds. When the behaviour depends on state, write it as Given /
+When / Then (North, "Introducing BDD").
 
 Do not describe how the criterion is tested. Evidence belongs under Proof, and
 a check is not the behaviour it checks.
@@ -120,7 +133,3 @@ Only decisions that block the split. Name the person who decides.
 3. Is the order justified by a stated dependency, or by habit?
 4. Does any acceptance criterion name a check instead of a behaviour?
 5. If the tasks landed one by one, would each leave the system working?
-
-<!-- fragment:license -->
-Copyright 2026 Witold Sosnowski (copyright@wsosnowski.pl). SPDX-License-Identifier: EUPL-1.2
-<!-- /fragment:license -->

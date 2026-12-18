@@ -65,7 +65,3 @@ $ hunt upload                     # send the newest run to the hosted service
 ## Done when
 
 The new Scenario passes with `--workers 4` and then `--ci`, the `.snap` files and `features/` are committed, the Step names read as the product's words, and any Stub or Clock Shift is cleaned up by Hunt (no `After` hook of your own).
-
-<!-- fragment:license -->
-Copyright 2026 Witold Sosnowski (copyright@wsosnowski.pl). SPDX-License-Identifier: EUPL-1.2
-<!-- /fragment:license -->

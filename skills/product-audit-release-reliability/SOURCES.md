@@ -105,3 +105,15 @@ accessed on 2026-12-06. Check IDs drop the `release-reliability-` prefix.
 - [OpenSSF Scorecard](https://github.com/ossf/scorecard), OpenSSF. Results
   for scanned repositories are public at
   `https://api.scorecard.dev/projects/github.com/{owner}/{repo}`. Checks: 21.
+
+## Books and other literature
+
+- *Continuous Delivery*, Jez Humble and David Farley, Addison-Wesley, 2010.
+  Deployment pipeline, always-releasable mainline, automated deploys, rollback, and smoke tests.
+  Checks: release-reliability-01, 02, 03, 04, 05, 07, 12, 13, 20.
+- *Accelerate*, Nicole Forsgren, Jez Humble, and Gene Kim, IT Revolution, 2018.
+  The four key delivery metrics.
+  Checks: release-reliability-22.
+- *Release It!*, second edition, Michael T. Nygard, Pragmatic Bookshelf, 2018.
+  Stability patterns: timeouts, circuit breakers, bulkheads.
+  Checks: release-reliability-23.

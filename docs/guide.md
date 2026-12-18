@@ -19,6 +19,7 @@ Personal skills for technical writing and SlopKit Push deploys.
 - `write-tech-commit-message`
 - `write-tech-changelog`
 - `write-tech-landing`
+- `slopkit-landing`
 - `refining-skills`
 - `skill-retrieval`
 - `slopkit-push`
@@ -53,15 +54,19 @@ reads the skill before following it.
 `write-tech-getting-started`, `write-tech-reference`, `frontend-design`,
 and `grilling` for product values.
 
+`slopkit-landing` layers the SlopKit specifics on top of `write-tech-landing`:
+the self-hosted positioning frame, claim words that must stay apart, `/start/`
+and `/docs/`, and the `@slopkit/brand` theme.
+
 `write-tech-spec`, `write-tech-epic-plan`, and `write-tech-task-plan` cover the
 planning artifacts: a spec states the problem and the outcome, an epic plan
 cuts the work into dependent tasks, and a task plan states the behaviour in
 scope, its acceptance criteria, and its proof. None of them chooses files for
 the developer.
 
-`write-tech-pr-description` writes a merge-request description in two blocks: a
-planning block owned by the planning agent and an execution block owned by the
-developer. `write-tech-pr-description-docs` covers documentation MRs, including
+`write-tech-pr-description` writes a pull or merge request description:
+outcome, problem, what changes, acceptance criteria, proof, and deviations from
+the plan when one exists. `write-tech-pr-description-docs` covers documentation MRs, including
 what was deliberately not documented.
 
 `write-tech-changelog` writes or revises a repository changelog. It uses the
@@ -106,8 +111,7 @@ settle, and writes a Run folder, `docs/product-audit/YYYY-MM-DD/`, with
 Category, and an optional `prompt-meta.md` that orchestrates all fixes. Each
 `product-audit-<category>` skill also runs on its own. The vocabulary is in
 [`skills/product-audit/GLOSSARY.md`](../skills/product-audit/GLOSSARY.md).
-Every Check the Categories run is listed as one checklist at
-[https://skills.slopkit.dev/skills/product-audit/checks/](https://skills.slopkit.dev/skills/product-audit/checks/).
+The website renders every Check the Categories run as one checklist.
 
 `analytics-page` and `analytics-instrument` are for SlopKit Analytics panel
 pages and new event or metric names.
@@ -130,14 +134,24 @@ public URL. It loads three supporting skills, and each also works on its own:
 the changelog), `cram` (`cram.toml`, the release job, `.well-known` update
 pointers, promote and rollback, verifying a published artifact), and
 `release-website` (finding the site and its hosting, sweeping it against the
-changelog, publishing and verifying it live).
+changelog, publishing and verifying it live). `release-website` is generic;
+the SlopKit hosting table lives in `slopkit-release`.
+
+## Literature
+
+Each writing, release, and process skill names the professional literature
+behind its rules inline, for example "(Humble & Farley, *Continuous
+Delivery*)", and lists new rules under `## Rules from the literature`.
+Audit Checks name their book source in the "How to verify" cell. Each skill's
+`SOURCES.md` (for the writing skills, `write-tech-core/SOURCES.md`) holds the
+full reference and a one-line note.
 
 ## Install
 
 Install all skills into `.agents/skills`:
 
 ```bash
-npx skills add https://gitlab.techtailors.net/slopkit/skills.git \
+npx skills add https://github.com/slopkit/skills.git \
   --skill '*' \
   --yes
 ```

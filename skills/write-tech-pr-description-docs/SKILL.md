@@ -17,9 +17,9 @@ a decision, and it needs its reason written down.
 ## Template
 
 ```markdown
-Documents <feature> after !<source>.
+Documents <feature> after <source PR>.
 or
-Documentation follow-up for !<source>.
+Documentation follow-up for <source PR>.
 
 ## What was documented
 ## What was not documented
@@ -32,11 +32,10 @@ One bullet per page or section that changed, linked, with the behaviour it now
 explains. Group by reader need, not by file.
 
 ```markdown
-- [Maintenance checks](docs/maintenance-checks.md) now names
-  `kit:refresh-webhooks` in the schedule table and explains what a red run
-  means.
-- [Relay operations](relay/README.md) lists the three log lines a merge writes
-  and which one an operator should count.
+- [Sync targets](docs/sync-targets.md) now explains how one run covers every
+  configured target and what a `failed` line in the summary means.
+- [Troubleshooting](docs/troubleshooting.md) lists the skipped-file reasons a
+  sync can print and how to fix each.
 ```
 
 ## What was not documented
@@ -59,6 +58,15 @@ How each claim was checked: the source file and revision, the command that
 demonstrated the behaviour, the deployed page that was opened. Docs claims are
 evidence too; do not repeat a value from the brief without checking it.
 
+## Rules from the literature
+
+- Name the documentation type of each changed page (tutorial, how-to,
+  reference, explanation) and flag a page that mixes them (Diátaxis).
+- Docs ship with the change they document; every "not documented" item names
+  its follow-up issue or its reason (Gentle, *Docs Like Code*).
+- Run the repository's docs checks before review, such as Vale, markdownlint,
+  or a link checker, when they exist (Gentle, *Docs Like Code*).
+
 ## Rules
 
 - Never narrate the code change; the source merge request does that.
@@ -70,30 +78,25 @@ evidence too; do not repeat a value from the brief without checking it.
 ## Example
 
 ```markdown
-Documentation follow-up for !125 (webhook sweep group lookup).
+Documentation follow-up for #231 (sync to every target).
 
 ## What was documented
 
-- [Maintenance checks](docs/maintenance-checks.md) gains `kit:refresh-webhooks`
-  as the fifth scheduled check, and a section on the two-step group lookup that
-  replaced the call returning 500.
-- The schedule gate now names `KIT_RUN_WEBHOOK_REFRESH`, because it is a
-  different variable from `KIT_RUN_MAINTENANCE`.
+- [Sync targets](docs/sync-targets.md) gains the multi-target run and a
+  section on what the summary line reports per target.
+- The configuration reference now names `targets.<name>.optional`, because a
+  failed optional target no longer changes the exit code.
 
 ## What was not documented
 
-- The delete path of `remove-archived-projects.ts`: no user-visible behaviour
-  changed and the script has no page.
-- The retry policy: still unexplained in the design, so documenting it would
+- The internal retry queue: no user-visible behaviour changed and it has no
+  page.
+- The ordering of targets: still undecided in #233, so documenting it would
   record a guess.
 
 ## Verified
 
-`scripts/reconcile-project-hooks.ts` and `templates/gitlab-ci/agentic.yml` at
-`f2e9277`: the resolve-then-page order, the exclusion list, `allow_failure:
-false`, and the summary format strings.
+`src/sync/targets.rs` and `src/config.rs` at `f2e9277`: the per-target summary
+format, the `optional` key, and the exit code table. `acorn sync` run against a
+two-target config printed both summary lines.
 ```
-
-<!-- fragment:license -->
-Copyright 2026 Witold Sosnowski (copyright@wsosnowski.pl). SPDX-License-Identifier: EUPL-1.2
-<!-- /fragment:license -->

@@ -27,7 +27,8 @@ Otherwise state the narrow prerequisite without inventing setup steps.
 
 ## Output contract
 
-Use a verb-led title that names the goal. Then write:
+Use a verb-led title that names the real-world goal (Diátaxis, "How-to
+guides"). Then write:
 
 1. A short outcome statement.
 2. Prerequisites that the procedure actually uses.
@@ -46,6 +47,16 @@ draft, delete conceptual background, unverified alternatives, generic security
 advice, deployment notes, and unrelated troubleshooting. Do not preserve
 missing topics as disclaimers or "not verified" sections. Missing evidence is
 not content.
+
+## Rules from the literature
+
+- Introduce a procedure with one sentence that says what it achieves (Google
+  developer documentation style guide, "Procedures").
+- In each step, put the location or condition before the action: "In
+  `acorn.toml`, add ..." (Google developer documentation style guide,
+  "Procedures").
+- Keep a procedure to about seven steps. Split a longer one into
+  sub-procedures (Microsoft Writing Style Guide, "Procedures").
 
 ## Branches and failures
 
@@ -68,12 +79,12 @@ when commentary is allowed.
 ```markdown
 # Add a health endpoint
 
-In `demo/flint.toml`, add:
+In `demo/acorn.toml`, add:
 
 `[health]`
 `path = "/health"`
 
-From `demo`, run `flint run`.
+From `demo`, run `acorn run`.
 
 Check the result:
 
@@ -85,7 +96,3 @@ To undo the change, remove the added `[health]` block.
 ```
 
 Return the guide only.
-
-<!-- fragment:license -->
-Copyright 2026 Witold Sosnowski (copyright@wsosnowski.pl). SPDX-License-Identifier: EUPL-1.2
-<!-- /fragment:license -->

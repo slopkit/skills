@@ -1,8 +1,8 @@
 # DESIGN.md — Product audit Report
 
 The visual direction of `report-template.html`, the Report a Run writes as
-`report.html`. The Report describes the audited product, not SlopKit, so it
-carries no SlopKit branding, no rose, and no `vk-navbar`. Archetype: `ledger`,
+`report.html`. The Report describes the audited product, so it carries that
+product's identity, not the skills pack's. Archetype: `ledger`,
 adapted. The tokens live at the top of the template's `<style>` block.
 
 ## 1. Aesthetic Point of View

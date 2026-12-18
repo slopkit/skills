@@ -172,6 +172,9 @@ tells the reader what to do rather than what changed.
 - A `Migration` bullet tells the reader what to do now. The breaking change
   still appears under `Changed` or `Removed`; `Migration` is the instruction,
   not a second list of changes.
+- Within a group, list breaking changes first and prefix each with
+  `**Breaking:**`, unless the existing file marks them another way (Common
+  Changelog).
 
 ## Version, date, and links
 
@@ -300,7 +303,3 @@ Return only the changelog file or the edited section unless the user asks for
 commentary.
 
 For the research behind these rules, read [SOURCES.md](SOURCES.md).
-
-<!-- fragment:license -->
-Copyright 2026 Witold Sosnowski (copyright@wsosnowski.pl). SPDX-License-Identifier: EUPL-1.2
-<!-- /fragment:license -->

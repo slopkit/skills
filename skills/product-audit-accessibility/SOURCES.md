@@ -152,3 +152,14 @@ disagree, the current version wins.
   A statement includes contact information for reporting problems and is
   easy to find; the route is useful even where no statement is required.
   Checks: accessibility-23, accessibility-25.
+
+## Books and other literature
+
+- [What we found when we tested tools on the world's least-accessible webpage](https://accessibility.blog.gov.uk/2017/02/24/what-we-found-when-we-tested-tools-on-the-worlds-least-accessible-webpage/),
+  Government Digital Service, 24 February 2017.
+  Automated tools found only a minority of the planted barriers; a clean scan is not an accessible product.
+  Checks: accessibility-01, 24.
+- *A Web for Everyone: Designing Accessible User Experiences*, Sarah Horton and
+  Whitney Quesenbery, Rosenfeld Media, 2014.
+  Accessibility built into design and process with personas who have disabilities, not tested in at the end.
+  Checks: accessibility-25, 27.

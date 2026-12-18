@@ -55,7 +55,9 @@ advice, or hypothetical cases.
 
 Use this sequence without mandatory headings:
 
-1. Open on the concrete problem, result, or tension.
+1. Open on the concrete problem, result, or tension: situation, then
+   complication, then the question the post answers (Minto, *The Pyramid
+   Principle*).
 2. Give only the context needed to understand the claim.
 3. Walk through the evidence and causal chain. Use a real, minimal example.
 4. State what the finding changes: a decision, mental model, or practice.
@@ -63,6 +65,14 @@ Use this sequence without mandatory headings:
 
 Each section must move the argument. Cut a paragraph if removing it changes
 nothing.
+
+## Rules from the literature
+
+- State the point at the end of the opening, not at the end of the post
+  (Williams & Bizup, *Style: Lessons in Clarity and Grace*).
+- Make the characters the subjects and their actions the verbs: "we cached the
+  miss", not "caching of the miss was performed" (Williams & Bizup).
+- Cut every word that does no work (Zinsser, *On Writing Well*).
 
 ## Voice and truth
 
@@ -89,7 +99,3 @@ absence into stale state.
 
 Return the article only. Do not add SEO metadata, promotion copy, or a generic
 "key takeaways" section unless requested.
-
-<!-- fragment:license -->
-Copyright 2026 Witold Sosnowski (copyright@wsosnowski.pl). SPDX-License-Identifier: EUPL-1.2
-<!-- /fragment:license -->

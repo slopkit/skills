@@ -101,7 +101,3 @@ $ mem global add BUN "Bun is the app runtime for SlopKit projects"
 Write through `mem`. It owns the file format, the index and the log rewrite.
 Hand-edited log lines are lost on the next `mem flush` unless they are
 `decision` or `hurdle` lines inside a turn block.
-
-<!-- fragment:license -->
-Copyright 2026 Witold Sosnowski (copyright@wsosnowski.pl). SPDX-License-Identifier: EUPL-1.2
-<!-- /fragment:license -->

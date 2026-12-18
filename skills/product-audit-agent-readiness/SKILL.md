@@ -34,8 +34,6 @@ Run on its own, build a short Profile first (see "On its own").
 
 ## Checklist
 
-People can tick these Checks off by hand at [https://skills.slopkit.dev/skills/product-audit/checks/#agent-readiness](https://skills.slopkit.dev/skills/product-audit/checks/#agent-readiness).
-
 Replace `<site>`, `<docs>`, and `<page>` with the product's own URLs. `<page>`
 is one real docs page; pick a long one with code. "Public" means a product with
 a public site or docs (open source, commercial, hybrid). "Developer" means the
@@ -209,7 +207,8 @@ owner. Words follow `product-audit/GLOSSARY.md`.
 - `evidence` is required for `pass`, `fail`, and `na`. `kind` is `file`
   (path and line), `url`, `command` (what you ran), or `owner` (an answer from
   the grill). `excerpt` is the part that settles the Check, not a summary.
-- `impact` is `high`, `medium`, or `low` for this product and its Goals.
+- `impact` is `high`, `medium`, or `low` for this product and its Goals
+  (Nielsen, "Severity Ratings for Usability Problems").
   `effort` is `S` (under an hour), `M` (a day), or `L` (more). Set both only
   on `fail` and `unknown`.
 - `blocks` lists Check ids that cannot pass until this one does.
@@ -239,7 +238,3 @@ When run without the orchestrator:
    `product-audit/fix-prompt-template.md`, items in priority order.
 
 Never change the product during the audit.
-
-<!-- fragment:license -->
-Copyright 2026 Witold Sosnowski (copyright@wsosnowski.pl). SPDX-License-Identifier: EUPL-1.2
-<!-- /fragment:license -->

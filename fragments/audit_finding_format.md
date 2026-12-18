@@ -48,7 +48,8 @@ owner. Words follow `product-audit/GLOSSARY.md`.
 - `evidence` is required for `pass`, `fail`, and `na`. `kind` is `file`
   (path and line), `url`, `command` (what you ran), or `owner` (an answer from
   the grill). `excerpt` is the part that settles the Check, not a summary.
-- `impact` is `high`, `medium`, or `low` for this product and its Goals.
+- `impact` is `high`, `medium`, or `low` for this product and its Goals
+  (Nielsen, "Severity Ratings for Usability Problems").
   `effort` is `S` (under an hour), `M` (a day), or `L` (more). Set both only
   on `fail` and `unknown`.
 - `blocks` lists Check ids that cannot pass until this one does.

@@ -133,7 +133,3 @@ Done when the channel and the version pointer both name `0.5.0`, the download su
 An installed app reads its channel with `./app channel`, switches with
 `./app channel beta`, updates with `./app update`, and honours `CRAM_CHANNEL` and
 `CRAM_VERSION` over its saved choice.
-
-<!-- fragment:license -->
-Copyright 2026 Witold Sosnowski (copyright@wsosnowski.pl). SPDX-License-Identifier: EUPL-1.2
-<!-- /fragment:license -->

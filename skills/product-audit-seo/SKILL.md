@@ -36,8 +36,6 @@ must stay out of the index). `<site>` is the canonical origin, such as
 
 ## Checklist
 
-People can tick these Checks off by hand at [https://skills.slopkit.dev/skills/product-audit/checks/#seo](https://skills.slopkit.dev/skills/product-audit/checks/#seo).
-
 | ID | Check | Applies to | How to verify |
 |---|---|---|---|
 | seo-01 | robots.txt is served at the host root as `text/plain` with status 200 (or a deliberate 404), never 5xx, and stays under 500 KiB | public | `curl -sSI <site>/robots.txt`; repeat for every public host (docs, blog subdomains) since each host needs its own |
@@ -162,7 +160,8 @@ owner. Words follow `product-audit/GLOSSARY.md`.
 - `evidence` is required for `pass`, `fail`, and `na`. `kind` is `file`
   (path and line), `url`, `command` (what you ran), or `owner` (an answer from
   the grill). `excerpt` is the part that settles the Check, not a summary.
-- `impact` is `high`, `medium`, or `low` for this product and its Goals.
+- `impact` is `high`, `medium`, or `low` for this product and its Goals
+  (Nielsen, "Severity Ratings for Usability Problems").
   `effort` is `S` (under an hour), `M` (a day), or `L` (more). Set both only
   on `fail` and `unknown`.
 - `blocks` lists Check ids that cannot pass until this one does.
@@ -193,7 +192,3 @@ Without the orchestrator:
    `product-audit/fix-prompt-template.md`, items in priority order:
    `Disallow: /` or `noindex` on production first, then verification and
    sitemaps, then canonical URLs and redirects, then metadata and polish.
-
-<!-- fragment:license -->
-Copyright 2026 Witold Sosnowski (copyright@wsosnowski.pl). SPDX-License-Identifier: EUPL-1.2
-<!-- /fragment:license -->

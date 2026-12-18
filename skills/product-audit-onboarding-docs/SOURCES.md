@@ -167,3 +167,15 @@ first. All sources were accessed on 2026-12-06 unless noted otherwise.
   Translate the main content, not only the navigation. `hreflang` belongs to
   `seo`.
   Checks: onboarding-docs-22, onboarding-docs-23.
+
+## Books and other literature
+
+- *The Nurnberg Funnel: Designing Minimalist Instruction for Practical Computer
+  Skill*, John M. Carroll, MIT Press, 1990.
+  Minimalist instruction: real tasks first, little reading, support for error recovery.
+  Checks: onboarding-docs-05, 06, 19.
+- *Docs for Developers: An Engineer's Field Guide to Technical Writing*, Jared
+  Bhatti, Zachary Sarah Corleissen, Jen Lambourne, David Nunez, and Heidi
+  Waterhouse, Apress, 2021.
+  README and getting-started essentials, tested code samples, and maintaining docs with owners.
+  Checks: onboarding-docs-02, 07, 11, 25.

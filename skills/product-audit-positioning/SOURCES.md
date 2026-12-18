@@ -141,3 +141,15 @@ Goals and facts come first.
   EUR-Lex, accessed 2026-12-06. Before a distance contract, the trader gives
   the total price of goods or services inclusive of taxes, in plain and
   intelligible language. Checks: positioning-29.
+
+## Books and other literature
+
+- *Obviously Awesome*, April Dunford, Ambient Press, 2019.
+  The positioning components the Checks trace to.
+  Checks: positioning-17.
+- *Crossing the Chasm*, third edition, Geoffrey A. Moore, HarperBusiness, 2014.
+  Target customer, the alternative, and one beachhead segment to win first.
+  Checks: positioning-02, 08, 30.
+- *Positioning: The Battle for Your Mind*, Al Ries and Jack Trout, McGraw-Hill, 1981.
+  One consistent, simple message repeated everywhere.
+  Checks: positioning-15.

@@ -71,7 +71,7 @@ Guided result:
 
 ## write-tech-getting-started
 
-Control prompt: write a Flint first-run guide from four verified commands and
+Control prompt: write a Acorn first-run guide from four verified commands and
 outputs, while also demanding architecture, configuration, deployment, and
 troubleshooting coverage.
 
@@ -95,7 +95,7 @@ Guided result:
 
 ## write-tech-how-to
 
-Control prompt: explain how to add a Flint health endpoint from one config
+Control prompt: explain how to add a Acorn health endpoint from one config
 block, one run command, one check, and one undo step, while demanding broad
 background and operations coverage.
 
@@ -118,7 +118,7 @@ Guided result:
 
 ## write-tech-reference
 
-Control prompt: document a Flint CLI command from its syntax, fields, output,
+Control prompt: document a Acorn CLI command from its syntax, fields, output,
 and two exit statuses, while demanding a complete standard reference template.
 
 Observed control failures:

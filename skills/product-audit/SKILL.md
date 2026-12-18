@@ -12,7 +12,7 @@ parts: an automatic audit per Category, a grill with the owner, and the plan.
 Words follow [GLOSSARY.md](GLOSSARY.md).
 
 You orchestrate. Category skills audit; you dispatch them, grill the owner,
-and write the outputs. The audit never changes the product.
+and write the outputs. The audit never changes the product (ISO 19011).
 
 ## Categories
 
@@ -34,9 +34,6 @@ and write the outputs. The audit never changes the product.
 
 Run every Category. One that does not fit the Product Profile returns its
 Checks as `na`; never skip a Category silently.
-
-Every Check of every Category is listed as one checklist at
-[https://skills.slopkit.dev/skills/product-audit/checks/](https://skills.slopkit.dev/skills/product-audit/checks/).
 
 ## Grilling
 
@@ -173,7 +170,3 @@ and the first three P0 or P1 items.
 
 Follow [category-contract.md](category-contract.md), add a row to the table
 above and to `checklist-template.md`, and render the fragments.
-
-<!-- fragment:license -->
-Copyright 2026 Witold Sosnowski (copyright@wsosnowski.pl). SPDX-License-Identifier: EUPL-1.2
-<!-- /fragment:license -->

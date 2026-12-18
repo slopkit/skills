@@ -8,7 +8,7 @@ license: EUPL-1.2
 
 **REQUIRED BACKGROUND:** You MUST understand writing-skills. Same RED-GREEN-REFACTOR. Entry point for a real failure, not a blank page.
 
-A complaint plus an example is a failing test. Patching from the comment is testing after.
+A complaint plus an example is a failing test. Patching from the comment is testing after (Beck, *Test-Driven Development: By Example*).
 
 ## When to use
 
@@ -37,6 +37,14 @@ asks.
 3. **Patch.** The smallest change that also covers nearby cases.
 4. **Verify.** Same prompt, same models, patched skill. The old failure must be gone on every run.
 5. **Repeat** until no run shows it.
+
+## Rules from the literature
+
+- Model output varies between runs. Run each prompt several times per model
+  and judge the failure rate, not one sample (Anthropic, "Define success
+  criteria and build evaluations").
+- Keep every fixed failure as a permanent regression case, and rerun the whole
+  set after each later patch (Meszaros, *xUnit Test Patterns*).
 
 ## Patch contract
 
@@ -76,7 +84,3 @@ A patch is not the user's prompt pasted in, a WRONG/RIGHT essay, or a list of ev
 - Sending baseline subagents to research or reconstruct the product
 
 Any of these: put the skill back. Start at Diagnose.
-
-<!-- fragment:license -->
-Copyright 2026 Witold Sosnowski (copyright@wsosnowski.pl). SPDX-License-Identifier: EUPL-1.2
-<!-- /fragment:license -->
