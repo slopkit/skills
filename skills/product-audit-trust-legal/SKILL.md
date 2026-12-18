@@ -33,8 +33,6 @@ Run on its own, build a short Profile first (see "On its own").
 
 ## Checklist
 
-People can tick these Checks off by hand at [https://skills.slopkit.dev/skills/product-audit/checks/#trust-legal](https://skills.slopkit.dev/skills/product-audit/checks/#trust-legal).
-
 Fetch each public URL once with `curl -sSIL <url>` (headers, redirects) and
 `curl -sSL <url>` (body), and reuse the output. "EU" below means the company
 is established in the EU/EEA or offers the product to people there.
@@ -42,10 +40,10 @@ is established in the EU/EEA or offers the product to people there.
 | ID | Check | Applies to | How to verify |
 |---|---|---|---|
 | trust-legal-01 | A license file exists at the repository root and the forge detects it | open source, hybrid | `ls LICENSE* COPYING*`; `gh api repos/{owner}/{repo}/license --jq .license.spdx_id` or `glab api projects/:id?license=true`. No license on public code means nobody may legally reuse it: impact high. |
-| trust-legal-02 | The license is OSI-approved, or a non-OSI choice (source-available, proprietary, dual) is deliberate and explained | open source, hybrid, commercial with public code | Match the text against the SPDX list; for anything else find the README or docs line that explains it. Do not call a source-available license "open source". |
-| trust-legal-03 | Every package manifest carries a valid SPDX expression that matches the license file, the forge, and the published registry entry | open source, hybrid with published packages | `license` in `package.json`, `Cargo.toml`, `pyproject.toml` (`license` or classifiers), `*.gemspec`, `pom.xml`, `flake.nix` `meta.license`; `npm view <pkg> license`, `pip show`, crates.io page. Flag `UNLICENSED`, `SEE LICENSE IN`, or mismatches. |
-| trust-legal-04 | Third-party licenses are honored: no dependency license incompatible with the outbound license, and bundled or vendored code keeps its notices (Apache-2.0 `NOTICE`, MIT copyright lines) in source and in shipped artifacts | all with dependencies | List dependency licenses with the ecosystem tool if installed (`npx license-checker --summary`, `cargo deny check licenses`, `pip-licenses`); check `vendor/`, `third_party/`, copied files for headers; check that built bundles or images ship the notices. `reuse lint` if the repo uses REUSE. |
-| trust-legal-05 | If the project accepts outside contributions, the inbound terms are stated: DCO sign-off, a CLA, or inbound=outbound in the contributing guide | open source, hybrid that take contributions | `CONTRIBUTING*` for "DCO", "Signed-off-by", "CLA"; CI config for a DCO or CLA check. A CLA is a choice, not a requirement; fail only when nothing is stated and the owner plans to relicense or sell. |
+| trust-legal-02 | The license is OSI-approved, or a non-OSI choice (source-available, proprietary, dual) is deliberate and explained | open source, hybrid, commercial with public code | Match the text against the SPDX list; for anything else find the README or docs line that explains it. Do not call a source-available license "open source". (Meeker, *Open (Source) for Business*) |
+| trust-legal-03 | Every package manifest carries a valid SPDX expression that matches the license file, the forge, and the published registry entry | open source, hybrid with published packages | `license` in `package.json`, `Cargo.toml`, `pyproject.toml` (`license` or classifiers), `*.gemspec`, `pom.xml`, `flake.nix` `meta.license`; `npm view <pkg> license`, `pip show`, crates.io page. Flag `UNLICENSED`, `SEE LICENSE IN`, or mismatches. (Rosen, *Open Source Licensing*) |
+| trust-legal-04 | Third-party licenses are honored: no dependency license incompatible with the outbound license, and bundled or vendored code keeps its notices (Apache-2.0 `NOTICE`, MIT copyright lines) in source and in shipped artifacts | all with dependencies | List dependency licenses with the ecosystem tool if installed (`npx license-checker --summary`, `cargo deny check licenses`, `pip-licenses`); check `vendor/`, `third_party/`, copied files for headers; check that built bundles or images ship the notices. `reuse lint` if the repo uses REUSE. (Meeker, *Open (Source) for Business*) |
+| trust-legal-05 | If the project accepts outside contributions, the inbound terms are stated: DCO sign-off, a CLA, or inbound=outbound in the contributing guide | open source, hybrid that take contributions | `CONTRIBUTING*` for "DCO", "Signed-off-by", "CLA"; CI config for a DCO or CLA check. A CLA is a choice, not a requirement; fail only when nothing is stated and the owner plans to relicense or sell. (Meeker, *Open (Source) for Business*) |
 | trust-legal-06 | A privacy policy exists and is linked from every public page footer and from signup, whenever any personal data is collected (accounts, email capture, analytics, error reporting, server logs with IP addresses) | all public with any personal data | Body grep for `privacy` links on the landing and app; fetch the policy. It names the controller and contact, data collected, purposes and legal basis, recipients and processors, retention, transfers outside the EU, and user rights (GDPR Art. 13). |
 | trust-legal-07 | The privacy policy matches reality: every third party the site loads or the app sends data to is listed | all with a privacy policy | `curl -sSL <url> \| grep -oE '(src\|href)="https?://[^"/]+' \| sort -u`; grep the repo for analytics, error-reporting, email, and payment SDKs. Compare with the processors the policy names. Google Fonts, CDNs, and embeds count. |
 | trust-legal-08 | No non-essential cookie or storage is set before consent, and refusing is as easy as accepting | EU audience, public sites | `curl -sSIL <url> \| grep -i set-cookie`; if a headless browser is available (for example the `agent-browser` skill), load each public page without interacting and list cookies and `localStorage` keys. Strictly necessary items (session, CSRF, load balancer, consent choice) need no consent; analytics, ads, and A/B ids do. Cookieless analytics needs no banner. |
@@ -177,7 +175,8 @@ owner. Words follow `product-audit/GLOSSARY.md`.
 - `evidence` is required for `pass`, `fail`, and `na`. `kind` is `file`
   (path and line), `url`, `command` (what you ran), or `owner` (an answer from
   the grill). `excerpt` is the part that settles the Check, not a summary.
-- `impact` is `high`, `medium`, or `low` for this product and its Goals.
+- `impact` is `high`, `medium`, or `low` for this product and its Goals
+  (Nielsen, "Severity Ratings for Usability Problems").
   `effort` is `S` (under an hour), `M` (a day), or `L` (more). Set both only
   on `fail` and `unknown`.
 - `blocks` lists Check ids that cannot pass until this one does.
@@ -209,7 +208,3 @@ When run without the `product-audit` orchestrator:
    review before publishing.
 
 Sources behind each Check are in [SOURCES.md](SOURCES.md).
-
-<!-- fragment:license -->
-Copyright 2026 Witold Sosnowski (copyright@wsosnowski.pl). SPDX-License-Identifier: EUPL-1.2
-<!-- /fragment:license -->

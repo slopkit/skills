@@ -149,3 +149,13 @@ together.
 - [Incident communication](https://www.atlassian.com/incident-management/incident-communication),
   Atlassian. Public status pages and timely incident updates as a trust
   practice. Checks: trust-legal-23.
+
+## Books and other literature
+
+- *Open (Source) for Business*, third edition, Heather Meeker, 2020.
+  Choosing and complying with open source licenses, and inbound contribution terms.
+  Checks: trust-legal-02, 04, 05.
+- *Open Source Licensing: Software Freedom and Intellectual Property Law*,
+  Lawrence Rosen, Prentice Hall, 2004.
+  License identity and how licenses combine.
+  Checks: trust-legal-03.

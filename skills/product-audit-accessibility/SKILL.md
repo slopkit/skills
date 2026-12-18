@@ -31,8 +31,6 @@ sign-in, and the main app screen.
 
 ## Checklist
 
-People can tick these Checks off by hand at [https://skills.slopkit.dev/skills/product-audit/checks/#accessibility](https://skills.slopkit.dev/skills/product-audit/checks/#accessibility).
-
 Automated tools find only part of the barriers (axe-core claims about 57% of
 issues on average; a clean Lighthouse score proves less). Say so in the
 `summary`. Pick what runs here, in this order, and name the tool and version
@@ -53,7 +51,7 @@ Escape on menus and dialogs, screenshot at 320 px wide. Without one, mark them
 
 | ID | Check | Applies to | How to verify |
 |---|---|---|---|
-| accessibility-01 | An automated WCAG 2.2 AA scan of the key pages has no critical or serious violations | web | Run the scan above on each key page; list rule ids, counts, and impact; without a browser, mark `unknown` and fall back to the source Checks below |
+| accessibility-01 | An automated WCAG 2.2 AA scan of the key pages has no critical or serious violations | web | Run the scan above on each key page; list rule ids, counts, and impact; without a browser, mark `unknown` and fall back to the source Checks below (GDS, "What we found when we tested tools on the world's least-accessible webpage") |
 | accessibility-02 | `<html lang>` is set to a valid code that matches the content on every page and in the app shell; passages in another language carry their own `lang` | web | `curl -sSL <url> \| grep -io '<html[^>]*>'` on each host; grep the root layout or `index.html` in the repo |
 | accessibility-03 | Pages have landmarks (`header`, `nav`, `main`, `footer`), one `h1`, headings that do not skip levels, a skip link or other bypass, and app routes set a descriptive `<title>` | web | Fetch key pages and list landmarks and the heading outline; grep the layout for `<main` and a skip link; in a SPA, check the router updates `document.title` |
 | accessibility-04 | Text contrast is at least 4.5:1 (3:1 for large text) in every theme, including placeholders, links, muted text, and text on images | web | axe `color-contrast`; read the color tokens or Tailwind config and compute ratios for foreground and background pairs in light and dark themes |
@@ -76,9 +74,10 @@ Escape on menus and dialogs, screenshot at 320 px wide. Without one, mark them
 | accessibility-21 | CLI output works with a screen reader: no spinner or progress redraws when not a TTY and a way to turn them off in a TTY, prompts have flag equivalents, and tables have a plain or JSON mode | CLI | `<cli> <long-cmd> 2>&1 \| cat -v` for `\r` and cursor codes; read help for `--json`, `--plain`, `--yes`, `--no-input`; grep for the spinner library and its TTY guard |
 | accessibility-22 | Emails and PDFs the product sends or publishes are usable: emails have `lang`, real text, `alt`, contrast, and a plain-text part; PDFs are tagged or have an HTML version | products that send email or publish PDFs (invoices, reports, whitepapers) | Read email templates in the repo; `pdfinfo <file> \| grep -i tagged`; owner question for emails sent by a third-party tool |
 | accessibility-23 | People can report an accessibility barrier through a named route (email, form, or issue label) reachable from the site footer or docs, and someone answers it | web | Find the link in the footer, `/accessibility`, or docs; `gh label list \| grep -iE 'a11y\|accessib'` or `glab label list`; owner question on who answers |
-| accessibility-24 | Automated accessibility checks run in CI on pull requests and fail the build on new violations (axe in Playwright or Cypress tests, pa11y-ci, Lighthouse CI assertions, or a JSX, Vue, or Svelte a11y lint) | web with CI | Read CI config and `package.json` for `axe`, `pa11y-ci`, `.pa11yci`, `lighthouserc`, `eslint-plugin-jsx-a11y`, `vuejs-accessibility`; check rules are errors, not warnings |
-| accessibility-25 | Someone has tested key flows by hand with a keyboard and a screen reader, or with disabled users, within the last year; business buyers can get an ACR (VPAT) or audit report | commercial or hybrid, stage launched | Owner question; look for an audit report, ACR, or testing notes in the repo or docs |
+| accessibility-24 | Automated accessibility checks run in CI on pull requests and fail the build on new violations (axe in Playwright or Cypress tests, pa11y-ci, Lighthouse CI assertions, or a JSX, Vue, or Svelte a11y lint) | web with CI | Read CI config and `package.json` for `axe`, `pa11y-ci`, `.pa11yci`, `lighthouserc`, `eslint-plugin-jsx-a11y`, `vuejs-accessibility`; check rules are errors, not warnings (GDS, "What we found when we tested tools on the world's least-accessible webpage") |
+| accessibility-25 | Someone has tested key flows by hand with a keyboard and a screen reader, or with disabled users, within the last year; business buyers can get an ACR (VPAT) or audit report | commercial or hybrid, stage launched | Owner question; look for an audit report, ACR, or testing notes in the repo or docs (Horton & Quesenbery, *A Web for Everyone*) |
 | accessibility-26 | The owner knows whether the European Accessibility Act applies (consumer e-commerce, banking, e-books, communications, or transport in the EU; not a microenterprise of under 10 staff and at most EUR 2 million) and, if it does, the product meets EN 301 549 (WCAG AA) since 28 June 2025 | commercial or hybrid with consumers in the EU | Owner question on sector, company size, and EU customers; the statement itself is trust-legal-21 |
+| accessibility-27 | Accessibility is part of the definition of done: design review and the pull or merge request template include an accessibility step, and personas include people with disabilities | all with a team or outside contributors | Read the PR or MR template, the contributing guide, and design docs for an accessibility item; ask the owner whether designs are reviewed for keyboard, contrast, and screen reader use before build. Fail when accessibility is only checked after release. (Horton & Quesenbery, *A Web for Everyone*) |
 
 ## Beyond the checklist
 
@@ -175,7 +174,8 @@ owner. Words follow `product-audit/GLOSSARY.md`.
 - `evidence` is required for `pass`, `fail`, and `na`. `kind` is `file`
   (path and line), `url`, `command` (what you ran), or `owner` (an answer from
   the grill). `excerpt` is the part that settles the Check, not a summary.
-- `impact` is `high`, `medium`, or `low` for this product and its Goals.
+- `impact` is `high`, `medium`, or `low` for this product and its Goals
+  (Nielsen, "Severity Ratings for Usability Problems").
   `effort` is `S` (under an hour), `M` (a day), or `L` (more). Set both only
   on `fail` and `unknown`.
 - `blocks` lists Check ids that cannot pass until this one does.
@@ -207,7 +207,3 @@ owner. Words follow `product-audit/GLOSSARY.md`.
    that block sign-up, sign-in, or the main task first (keyboard, labels,
    names), then contrast and focus, then CI checks that keep fixes from
    regressing, then media, CLI, documents, and polish.
-
-<!-- fragment:license -->
-Copyright 2026 Witold Sosnowski (copyright@wsosnowski.pl). SPDX-License-Identifier: EUPL-1.2
-<!-- /fragment:license -->

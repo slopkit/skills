@@ -173,3 +173,10 @@ summarized here. Check IDs drop the `launch-distribution-` prefix.
 - Check 25 (internal launches) applies the YC "launch to each community you
   belong to" advice to a company's own channels; no external source covers
   internal launches specifically.
+
+## Books and other literature
+
+- *Traction: How Any Startup Can Achieve Explosive Customer Growth*, Gabriel
+  Weinberg and Justin Mares, Portfolio, 2015.
+  The Bullseye framework: rank channels, run cheap tests, focus on the one that works.
+  Checks: launch-distribution-01, 24, 30.

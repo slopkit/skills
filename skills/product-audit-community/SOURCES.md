@@ -176,3 +176,14 @@ entry gives the URL, its title, one takeaway, and the Check IDs it supports.
   Jono Bacon, O'Reilly. Classic reference on building, measuring, and
   governing communities; its "Measuring Community" chapter supports tracking
   a few health signals on purpose. Checks: community-21, community-23.
+
+## Books and other literature
+
+- [*Producing Open Source Software*](https://producingoss.com/), Karl Fogel,
+  O'Reilly, 2005; second edition online, 2017.
+  Governance, maintainer roles, and decisions made in public, archived forums.
+  Checks: community-06, 07, 26, 28.
+- *Working in Public: The Making and Maintenance of Open Source Software*,
+  Nadia Eghbal, Stripe Press, 2020.
+  Maintainer load, single points of failure, and the cost of attention.
+  Checks: community-16, 24, 27.

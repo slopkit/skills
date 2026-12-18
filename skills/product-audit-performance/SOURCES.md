@@ -172,3 +172,17 @@ version of the source wins.
   spinners for single modules; progress bars past 10 s; skeletons do not
   replace real speed work.
   Checks: performance-21.
+
+## Books and other literature
+
+- *High Performance Web Sites*, Steve Souders, O'Reilly, 2007.
+  Front-end rules on compression, caching headers, and render-blocking resources.
+  Checks: performance-06, 07, 12.
+- [*High Performance Browser Networking*](https://hpbn.co/), Ilya Grigorik,
+  O'Reilly, 2013.
+  Latency, TLS, and HTTP/2 multiplexing.
+  Checks: performance-08.
+- *Systems Performance*, second edition, Brendan Gregg, Addison-Wesley, 2020;
+  [The USE Method](https://www.brendangregg.com/usemethod.html).
+  Latency distributions and the USE method: utilization, saturation, and errors per resource.
+  Checks: performance-17, 22.

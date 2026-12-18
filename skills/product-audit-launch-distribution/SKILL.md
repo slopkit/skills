@@ -37,8 +37,6 @@ Run on its own, build a short Profile first (see "On its own").
 
 ## Checklist
 
-People can tick these Checks off by hand at [https://skills.slopkit.dev/skills/product-audit/checks/#launch-distribution](https://skills.slopkit.dev/skills/product-audit/checks/#launch-distribution).
-
 Fetch each public URL once with `curl -sSIL <url>` and `curl -sSL <url>`, and
 reuse the output. Read the repository metadata with `gh` or `glab` when they
 are authenticated. Stage matters here: an `idea` product fails nothing about
@@ -47,7 +45,7 @@ it. Never post, submit, subscribe, or sign up anywhere during the audit.
 
 | ID | Check | Applies to | How to verify |
 |---|---|---|---|
-| launch-distribution-01 | A written launch plan exists with a goal (awareness, signups, design partners, stars), a date or window, the channels in order, who posts where, and what happens in the weeks after launch day | pre-launch, launched with a launch or relaunch in the Goals | Look for `docs/launch*`, `LAUNCH.md`, an issue or milestone; else ask the owner. A plan that ends on launch day fails. |
+| launch-distribution-01 | A written launch plan exists with a goal (awareness, signups, design partners, stars), a date or window, the channels in order, who posts where, and what happens in the weeks after launch day | pre-launch, launched with a launch or relaunch in the Goals | Look for `docs/launch*`, `LAUNCH.md`, an issue or milestone; else ask the owner. A plan that ends on launch day fails. (Weinberg & Mares, *Traction*) |
 | launch-distribution-02 | Before launch, the public site captures interest: a waitlist or email signup that works and says what people will get and when | pre-launch with a public URL | `curl -sSL <landing>` for a `<form>`, an `action` URL, or an embed of the email tool; confirm the action host answers `curl -sSI`. Do not submit it. |
 | launch-distribution-03 | An email list or newsletter exists for launched products, signup is reachable from the site and docs, and the list was mailed within its stated cadence (release notes, monthly, launch-only) | launched, mature; not internal | Signup link on landing, blog, docs; a public archive URL (Buttondown, Substack, Ghost, Mailchimp archive) and the date of the last issue; else ask the owner for the last send date. |
 | launch-distribution-04 | The product is ready for Show HN: something people can run or try now without signup or email, not a landing page, waitlist, or minor version bump; a draft title says plainly what it is with no superlatives; the maker can answer comments the first hours | open source, developer tools, anything people can try, before an HN post | Try the README quick start or demo URL without an account. Read the draft title and first comment if they exist. Fail a plan that posts a waitlist as Show HN. |
@@ -70,12 +68,13 @@ it. Never post, submit, subscribe, or sign up anywhere during the audit.
 | launch-distribution-21 | Social accounts are claimed on the networks the audience uses, with one consistent handle, linked from the site footer and the repo, and each profile links back; founders' personal accounts are active where they speak for the product | launched, pre-launch with a date; not internal | `curl -sSL <landing> \| grep -oE 'https://(x\|twitter\|bsky\|mastodon\|linkedin\|youtube\|github)[^"]+' \| sort -u`; compare handles; ask the owner which handles are reserved but unused. |
 | launch-distribution-22 | A press or brand kit is public: logos (SVG and PNG, light and dark), product screenshots, a short and a long description, founder names, and a press contact | commercial, hybrid, or any product courting press or partners; launched or with a launch date | `curl -sSIL <landing>/press` and `/brand`, `/media`; footer links. Fail if journalists or partners would have to email for a logo. |
 | launch-distribution-23 | The launch date avoids conflicts: major holidays in the core market, big platform or industry events that drown the news, the team's travel, and other launches; someone is present for the first hours and the audience's peak time | pre-launch with a date, any planned relaunch | Ask for the date and team availability; check it against the Goals' hard dates and the audience's main region. |
-| launch-distribution-24 | An ongoing distribution loop runs after launch: a content cadence (posts or videos at a steady rhythm on questions the audience asks), syndication to the communities where readers are, and integrations or partners that bring users | launched, mature; not internal | Read dates from the blog feed (`curl -sSL <blog>/rss.xml` or `/feed`) for the last 90 days; an integrations or partners page; ask the owner what brought the last 50 users. No post in 90 days fails for products whose Goals include growth. |
+| launch-distribution-24 | An ongoing distribution loop runs after launch: a content cadence (posts or videos at a steady rhythm on questions the audience asks), syndication to the communities where readers are, and integrations or partners that bring users | launched, mature; not internal | Read dates from the blog feed (`curl -sSL <blog>/rss.xml` or `/feed`) for the last 90 days; an integrations or partners page; ask the owner what brought the last 50 users. No post in 90 days fails for products whose Goals include growth. (Weinberg & Mares, *Traction*) |
 | launch-distribution-25 | An internal product is announced to the people who should use it: an announcement in the company's channels, a page in the internal docs or tool catalog, and release notes where its users look | internal; `na` otherwise | Ask where it was announced and where colleagues find it; check the internal catalog entry or wiki page the owner names. |
 | launch-distribution-26 | A written content plan backs the loop in 24: the audience questions it answers (from support, issues, sales calls, search queries), formats, a cadence the team can keep for a year, an owner per piece, and where each piece is distributed | launched, mature with growth in the Goals; not internal | Look for `docs/content*`, an editorial calendar, or a content issue board; else ask the owner. Compare the last ten posts with the plan's topics. Fail on a cadence with no topics, or topics that answer no question the audience asks. |
 | launch-distribution-27 | Comparison and alternatives content (the pages `positioning-09` checks) reaches the places buyers compare: alternatives directories, a claimed and current profile on the review sites the audience reads (G2, Capterra for business software), and community threads asking for alternatives, answered by a team member who says so | public in a crowded market; launched, mature | `curl -sSIL` the alternatives and review-site profile URLs the owner gives; note the claimed status and the date of the newest review. Ask how the team answers "alternatives to X" threads; undisclosed answers fail. |
 | launch-distribution-28 | Every integration the docs list has a listing in that platform's marketplace or partner directory, the integration page links to it, and the partner mentions the product where it lists partners. Extends 11 | products with integrations or plugins for other platforms | List integrations from the docs; for each, `curl -sSIL` the marketplace listing (Slack, Zapier, Vercel, Shopify, an IDE marketplace) and check version, screenshots, and a link back. Name integrations with no listing. |
 | launch-distribution-29 | Launch content is reused: the launch post and demo feed docs, the newsletter, short clips, and talks, and cross-posts point back to the original (`canonical_url` on dev.to; a `noindex` term with syndication partners that republish whole posts) | launched, mature; not internal | Compare the launch post with later posts, docs pages, and videos. `curl -sSL <cross-post> \| grep -io '<link rel="canonical"[^>]*>'` on each cross-post. A cross-post with no link back fails. |
+| launch-distribution-30 | Channels are chosen by test, not habit: the owner ranked candidate channels, ran small cheap tests on the top few, and kept the ones with measured results | launched, mature | Ask for the channel list and the result of each test (visits, sign-ups, activations per channel, from UTM data in analytics-feedback-21). Fail when every channel was chosen without a measured test. (Weinberg & Mares, *Traction*) |
 
 ## Beyond the checklist
 
@@ -186,7 +185,8 @@ owner. Words follow `product-audit/GLOSSARY.md`.
 - `evidence` is required for `pass`, `fail`, and `na`. `kind` is `file`
   (path and line), `url`, `command` (what you ran), or `owner` (an answer from
   the grill). `excerpt` is the part that settles the Check, not a summary.
-- `impact` is `high`, `medium`, or `low` for this product and its Goals.
+- `impact` is `high`, `medium`, or `low` for this product and its Goals
+  (Nielsen, "Severity Ratings for Usability Problems").
   `effort` is `S` (under an hour), `M` (a day), or `L` (more). Set both only
   on `fail` and `unknown`.
 - `blocks` lists Check ids that cannot pass until this one does.
@@ -221,7 +221,3 @@ When run without the `product-audit` orchestrator:
    owner must approve the text and post it from their own accounts.
 
 Sources behind each Check are in [SOURCES.md](SOURCES.md).
-
-<!-- fragment:license -->
-Copyright 2026 Witold Sosnowski (copyright@wsosnowski.pl). SPDX-License-Identifier: EUPL-1.2
-<!-- /fragment:license -->

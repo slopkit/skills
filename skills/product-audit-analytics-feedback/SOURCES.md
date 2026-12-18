@@ -26,9 +26,6 @@ entry ends with the Checks it supports.
   GitLab Docs. Events and metrics are defined first, from an instrumentation
   plan, before code tracks them; a large product keeps them as a governed
   set. Checks: 07, 08.
-- Sibling skills `analytics-instrument` and `analytics-page` in this pack:
-  SlopKit Analytics keeps one catalog file per event and metric and dashboards
-  as `pages/` plus `queries/`. Used as an example only. Checks: 07, 20.
 
 ## Web analytics
 
@@ -141,3 +138,16 @@ entry ends with the Checks it supports.
 - The Bain Net Promoter System and NN/g user-feedback entries above also
   support 23: the value of feedback is the follow-up with the person who
   gave it.
+
+## Books and other literature
+
+- *Lean Analytics*, Alistair Croll and Benjamin Yoskovitz, O'Reilly, 2013.
+  One metric that matters at each stage; a good metric is a rate or ratio that changes behaviour.
+  Checks: analytics-feedback-04, 25.
+- *Continuous Discovery Habits*, Teresa Torres, Product Talk, 2021.
+  Weekly customer touchpoints by the team that builds the product, with automated recruiting.
+  Checks: analytics-feedback-17, 22.
+- *Trustworthy Online Controlled Experiments*, Ron Kohavi, Diane Tang, and Ya Xu,
+  Cambridge University Press, 2020.
+  Controlled experiments with guardrail metrics as the way to judge a change.
+  Checks: analytics-feedback-26.

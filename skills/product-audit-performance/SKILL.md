@@ -30,8 +30,6 @@ Run on its own, build that short Profile first (see "On its own").
 
 ## Checklist
 
-People can tick these Checks off by hand at [https://skills.slopkit.dev/skills/product-audit/checks/#performance](https://skills.slopkit.dev/skills/product-audit/checks/#performance).
-
 **Field data first.** It is what users feel. Query the CrUX API when a key is
 in the environment (never print it):
 
@@ -69,22 +67,23 @@ or app. `<site>` is the canonical origin.
 | performance-03 | A mobile lab run of each key route has LCP under 2.5 s, TBT under 200 ms, and CLS under 0.1 (median of three) | hosted | Lighthouse as above on each route; quote `largest-contentful-paint`, `total-blocking-time`, `cumulative-layout-shift` numericValues; for routes behind login, ask how to get a test account or record `unknown` |
 | performance-04 | Server response is fast from more than one place: TTFB 0.8 s or less at p75 in the field, and HTML is not slower than that from a second region | hosted | CrUX `experimental_time_to_first_byte` p75; `curl -sS -o /dev/null -w 'dns %{time_namelookup} tls %{time_appconnect} ttfb %{time_starttransfer}\n' <url>` five times from here; PSI `document-latency-insight` as a second vantage point; ask the owner for synthetic checks in other regions |
 | performance-05 | Page weight and JavaScript fit a budget on the landing and the heaviest app route: about 2 MiB transferred and 300 KiB of compressed JavaScript for a content page, about 1.2 MiB and 600 KiB for a JS-heavy app shell | hosted | Lighthouse `total-byte-weight` and `resource-summary` (script transfer size); check the bundler output for per-route code splitting; quote the numbers against the budget |
-| performance-06 | Text responses are compressed with `br` or `gzip`, with `Vary: Accept-Encoding`; images, video, and archives are not compressed again | hosted | `curl -sS -o /dev/null -D - -H 'Accept-Encoding: br, gzip' <url>` on HTML, the main JS and CSS, and an API JSON response; check `content-encoding` and `vary` |
-| performance-07 | Caching headers are explicit and right: hashed static assets carry `Cache-Control: max-age=31536000, immutable`; HTML uses `no-cache` (or a short `max-age`) with an `ETag` or `Last-Modified`; no response relies on heuristic caching | hosted | `curl -sSI` on the HTML, a hashed JS file, a CSS file, an image, and a font; `curl -sSI -H 'If-None-Match: <etag>' <url>` returns 304; Lighthouse `use-cache-insight` |
-| performance-08 | Pages and assets are served over HTTP/2 or HTTP/3 from a CDN or edge cache close to users | hosted | `curl -sS -o /dev/null -w '%{http_version}\n' <url>`; `curl -sSI <url> \| grep -iE 'alt-svc\|server\|via\|x-cache\|cf-cache-status\|age'`; read the deploy config; Lighthouse `modern-http-insight` |
+| performance-06 | Text responses are compressed with `br` or `gzip`, with `Vary: Accept-Encoding`; images, video, and archives are not compressed again | hosted | `curl -sS -o /dev/null -D - -H 'Accept-Encoding: br, gzip' <url>` on HTML, the main JS and CSS, and an API JSON response; check `content-encoding` and `vary` (Souders, *High Performance Web Sites*) |
+| performance-07 | Caching headers are explicit and right: hashed static assets carry `Cache-Control: max-age=31536000, immutable`; HTML uses `no-cache` (or a short `max-age`) with an `ETag` or `Last-Modified`; no response relies on heuristic caching | hosted | `curl -sSI` on the HTML, a hashed JS file, a CSS file, an image, and a font; `curl -sSI -H 'If-None-Match: <etag>' <url>` returns 304; Lighthouse `use-cache-insight` (Souders, *High Performance Web Sites*) |
+| performance-08 | Pages and assets are served over HTTP/2 or HTTP/3 from a CDN or edge cache close to users | hosted | `curl -sS -o /dev/null -w '%{http_version}\n' <url>`; `curl -sSI <url> \| grep -iE 'alt-svc\|server\|via\|x-cache\|cf-cache-status\|age'`; read the deploy config; Lighthouse `modern-http-insight` (Grigorik, *High Performance Browser Networking*) |
 | performance-09 | Images use modern formats (AVIF or WebP), responsive `srcset` and `sizes`, explicit `width` and `height` (or `aspect-ratio`), and `loading="lazy"` only below the fold | hosted, public or web app | Grep `<img` and `<picture>` in the HTML and templates; `curl -sSI` large images for `content-type` and `content-length`; Lighthouse `image-delivery-insight` and `cls-culprits-insight` |
 | performance-10 | The LCP element is discoverable in the initial HTML: an LCP image has its URL in the markup, is never lazy-loaded, and carries `fetchpriority="high"` or a preload | hosted, public | Find the LCP element in `lcp-discovery-insight` and `lcp-phases-insight`; grep its tag in `curl -sSL <url>` output |
 | performance-11 | Fonts are WOFF2, subset to the scripts used, few in number, with `font-display` set and fallback metrics (`size-adjust` or similar) so the swap does not shift layout | hosted, public or web app | Grep `@font-face` in CSS for `format`, `font-display`, `unicode-range`, `size-adjust`; count font requests; Lighthouse `font-display-insight` |
-| performance-12 | No render-blocking resources beyond a small critical CSS: head scripts are `defer`, `async`, or modules; non-critical CSS is not blocking | hosted | Read `<head>` in `curl -sSL <url>`; Lighthouse `render-blocking-insight` and `network-dependency-tree-insight` |
+| performance-12 | No render-blocking resources beyond a small critical CSS: head scripts are `defer`, `async`, or modules; non-critical CSS is not blocking | hosted | Read `<head>` in `curl -sSL <url>`; Lighthouse `render-blocking-insight` and `network-dependency-tree-insight` (Souders, *High Performance Web Sites*) |
 | performance-13 | Every third-party script is known, earns its cost, and loads late: async or deferred, embeds (video, chat, maps) behind a click or a facade, total third-party main-thread time under 250 ms | hosted, public or web app | List third-party origins from the HTML and Lighthouse `third-parties-insight`; quote transfer size and main-thread time per origin; ask the owner which are required |
 | performance-14 | Public pages are eligible for the back/forward cache: no `unload` handlers and no `Cache-Control: no-store` on non-sensitive HTML | hosted, public | `curl -sSI <url> \| grep -i cache-control`; `grep -rn "unload" <src>`; DevTools Application > Back/forward cache test when a browser is available |
 | performance-15 | A performance budget runs in CI and fails the build on regression: Lighthouse CI assertions, `size-limit`, or bundler size limits, with the limits written down | hosted web, distributed library or CLI | Find `lighthouserc.*`, `.size-limit.*`, `performance.maxAssetSize`, `bundlesize`, or a size step in the CI config; check it is required, not `allow_failure` or `\|\| true` |
 | performance-16 | Speed is tracked over time: real-user metrics (the `web-vitals` library or an RUM vendor) or CrUX History, looked at after releases | hosted, stage launched | Grep for `web-vitals`, `onLCP`, `onINP`, or an RUM snippet; ask the owner where the trend lives and when it was last checked |
-| performance-17 | API latency is measured as a distribution: p95 (and p99) per key endpoint is known, has a target, and is split by success and error | hosted with an API | Ask the owner for the dashboard and the current p95; grep for histogram metrics (`_bucket`, `histogram`, `Summary`) in the service code; time a few public calls with `curl -w '%{time_total}'` |
+| performance-17 | API latency is measured as a distribution: p95 (and p99) per key endpoint is known, has a target, and is split by success and error | hosted with an API | Ask the owner for the dashboard and the current p95; grep for histogram metrics (`_bucket`, `histogram`, `Summary`) in the service code; time a few public calls with `curl -w '%{time_total}'` (Gregg, *Systems Performance*) |
 | performance-18 | The CLI starts fast: `--version` and `--help` return in well under 1 s on a warm machine, and the common command gives feedback within 1 s | distributed CLI | `hyperfine '<cli> --version'` or `for i in 1 2 3 4 5; do /usr/bin/time -f %e <cli> --version; done`; read the entry point for eager imports |
 | performance-19 | The install is lean: the published package ships only runtime files, has few dependencies, and its size is known | distributed | `npm pack --dry-run --json \| jq '.[0] \| {size, unpackedSize, entryCount}'`; read `files` or `.npmignore`; `npm ls --all --omit=dev \| wc -l`; for binaries, the release asset sizes |
 | performance-20 | A library's cost in a user's bundle is small and tree-shakeable: ESM build, `sideEffects` declared, no heavy dependency for a small feature | distributed library for the browser | `curl -sS 'https://bundlephobia.com/api/size?package=<pkg>@<version>' \| jq '{size, gzip, dependencyCount, hasJSModule, hasSideEffects}'`; read `exports`, `module`, `sideEffects` in `package.json` |
 | performance-21 | The app feels fast while it waits: full-page loads of 1 to 10 s show a skeleton, module loads a spinner, waits over 10 s a progress indicator; frequent actions update optimistically; nothing jumps when data arrives | web app, desktop or mobile app | Open the key routes in a headless browser with network throttling and screenshot the first second; grep for skeleton, suspense, and optimistic update patterns; ask the owner which actions feel slow |
+| performance-22 | Each resource the service depends on (CPU, memory, disk, network, connection pools) has utilization, saturation, and errors monitored, so a slowdown can be located | hosted | Ask for the infrastructure dashboard and check each resource has all three signals; look for exporters or agents in the deploy config. Fail when only request latency is watched. (Gregg, *Systems Performance*) |
 
 Notes:
 
@@ -195,7 +194,8 @@ owner. Words follow `product-audit/GLOSSARY.md`.
 - `evidence` is required for `pass`, `fail`, and `na`. `kind` is `file`
   (path and line), `url`, `command` (what you ran), or `owner` (an answer from
   the grill). `excerpt` is the part that settles the Check, not a summary.
-- `impact` is `high`, `medium`, or `low` for this product and its Goals.
+- `impact` is `high`, `medium`, or `low` for this product and its Goals
+  (Nielsen, "Severity Ratings for Usability Problems").
   `effort` is `S` (under an hour), `M` (a day), or `L` (more). Set both only
   on `fail` and `unknown`.
 - `blocks` lists Check ids that cannot pass until this one does.
@@ -228,7 +228,3 @@ Without the orchestrator:
    Core Web Vitals fails on the landing and key routes first, then the cause
    each one points to (LCP discovery, render-blocking, third parties, bytes),
    then headers and protocols, then the CI budget that keeps the fix.
-
-<!-- fragment:license -->
-Copyright 2026 Witold Sosnowski (copyright@wsosnowski.pl). SPDX-License-Identifier: EUPL-1.2
-<!-- /fragment:license -->
