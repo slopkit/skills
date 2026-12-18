@@ -114,7 +114,3 @@ devenv + `./test/e2e.sh` (zellij: e2e / VM logs / k9s). `--no-zellij` for one te
 - `resources` / `replicas` copied from another app with no size or replica requirement
 
 Read `modules/app.nix`, `templates/deploy/template.yml`, `ci/deploy.sh`, `apps/example*/deploy.nix`.
-
-<!-- fragment:license -->
-Copyright 2026 Witold Sosnowski (copyright@wsosnowski.pl). SPDX-License-Identifier: EUPL-1.2
-<!-- /fragment:license -->

@@ -104,7 +104,3 @@ Do not add a package name, installer URL, login step, flags, or error messages
 without a source.
 
 For the research behind these rules, read [SOURCES.md](SOURCES.md).
-
-<!-- fragment:license -->
-Copyright 2026 Witold Sosnowski (copyright@wsosnowski.pl). SPDX-License-Identifier: EUPL-1.2
-<!-- /fragment:license -->

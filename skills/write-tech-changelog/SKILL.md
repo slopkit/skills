@@ -300,7 +300,3 @@ Return only the changelog file or the edited section unless the user asks for
 commentary.
 
 For the research behind these rules, read [SOURCES.md](SOURCES.md).
-
-<!-- fragment:license -->
-Copyright 2026 Witold Sosnowski (copyright@wsosnowski.pl). SPDX-License-Identifier: EUPL-1.2
-<!-- /fragment:license -->

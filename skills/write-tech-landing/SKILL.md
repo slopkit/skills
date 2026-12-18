@@ -118,7 +118,3 @@ Not for a README, a how-to, or a blog post. Not to fold start or docs into the l
 - Start path is clone, `bun run`, or a language-package install
 - ALL-CAPS eyebrow, middle-dot chrome, fake numbered cards
 - Hostname change before a local click-through
-
-<!-- fragment:license -->
-Copyright 2026 Witold Sosnowski (copyright@wsosnowski.pl). SPDX-License-Identifier: EUPL-1.2
-<!-- /fragment:license -->

@@ -85,7 +85,3 @@ $ curl -fsS https://pot.slopkit.dev/start/ | rg -i 'worktrunk, and git-twig' || 
 
 A page that names the new version goes live only after the artifact downloads from its
 public URL: an installer that points at a missing file breaks every install.
-
-<!-- fragment:license -->
-Copyright 2026 Witold Sosnowski (copyright@wsosnowski.pl). SPDX-License-Identifier: EUPL-1.2
-<!-- /fragment:license -->

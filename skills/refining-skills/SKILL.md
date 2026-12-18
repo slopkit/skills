@@ -76,7 +76,3 @@ A patch is not the user's prompt pasted in, a WRONG/RIGHT essay, or a list of ev
 - Sending baseline subagents to research or reconstruct the product
 
 Any of these: put the skill back. Start at Diagnose.
-
-<!-- fragment:license -->
-Copyright 2026 Witold Sosnowski (copyright@wsosnowski.pl). SPDX-License-Identifier: EUPL-1.2
-<!-- /fragment:license -->

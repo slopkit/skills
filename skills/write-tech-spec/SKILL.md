@@ -152,7 +152,3 @@ conversation, diff review, and agent control.
 3. Does any section name a file, a function, or a test case?
 4. Is Out of Scope non-empty?
 5. Does the Delivery shape follow from the work, not from ambition?
-
-<!-- fragment:license -->
-Copyright 2026 Witold Sosnowski (copyright@wsosnowski.pl). SPDX-License-Identifier: EUPL-1.2
-<!-- /fragment:license -->

@@ -93,7 +93,3 @@ Documentation follow-up for !125 (webhook sweep group lookup).
 `f2e9277`: the resolve-then-page order, the exclusion list, `allow_failure:
 false`, and the summary format strings.
 ```
-
-<!-- fragment:license -->
-Copyright 2026 Witold Sosnowski (copyright@wsosnowski.pl). SPDX-License-Identifier: EUPL-1.2
-<!-- /fragment:license -->

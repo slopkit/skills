@@ -132,7 +132,3 @@ One line per retrieved skill:
 ```text
 grilling  mattpocock/skills@main (commit 5e1f…)  MIT  installed to .agents/skills/grilling
 ```
-
-<!-- fragment:license -->
-Copyright 2026 Witold Sosnowski (copyright@wsosnowski.pl). SPDX-License-Identifier: EUPL-1.2
-<!-- /fragment:license -->

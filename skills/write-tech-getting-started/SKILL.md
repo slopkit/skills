@@ -128,7 +128,3 @@ at the URL, how to stop it, what `flint.toml` means, or how to deploy it.
 
 If first use is in scope and unverified, ask one question. Otherwise return
 the guide only.
-
-<!-- fragment:license -->
-Copyright 2026 Witold Sosnowski (copyright@wsosnowski.pl). SPDX-License-Identifier: EUPL-1.2
-<!-- /fragment:license -->

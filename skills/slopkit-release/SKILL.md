@@ -96,7 +96,3 @@ its gate: send it back.
 | "CI doesn't write the pointers, I'll write them" | Fix the wiring (lane S). Hand-made pointers rot at the next release. |
 | "The release exists, so the version is published" | Fetch the artifact from its public URL. |
 | "Site and docs can wait for a follow-up" | Lane W is part of the release. |
-
-<!-- fragment:license -->
-Copyright 2026 Witold Sosnowski (copyright@wsosnowski.pl). SPDX-License-Identifier: EUPL-1.2
-<!-- /fragment:license -->
