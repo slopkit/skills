@@ -55,8 +55,21 @@ tests, observation, or supplied substitution rules. Keep placeholders visibly
 distinct from literal values.
 
 Write for lookup: short paragraphs, parallel entry descriptions, and stable
-heading names. Put shared semantics once before the entries they govern. Link
+heading names. Structure the page to mirror the interface, and use one
+pattern for every entry (Diátaxis, "Reference"). Put shared semantics once before the entries they govern. Link
 to a tutorial, how-to, or explanation instead of embedding it.
+
+## Rules from the literature
+
+- For a command-line tool, follow the man page section order: NAME, SYNOPSIS,
+  DESCRIPTION, OPTIONS, EXIT STATUS, ENVIRONMENT, FILES, EXAMPLES, SEE ALSO,
+  using only the sections the evidence supports (man-pages(7)).
+- In a synopsis, `[ ]` marks optional parts, `...` repeatable ones, and `|`
+  alternatives (POSIX Base Definitions, "Utility Conventions"; Google
+  developer documentation style guide, "Document command-line syntax").
+- For each parameter, state its type, whether it is required, its default, and
+  its units and range, when sourced (Google developer documentation style
+  guide, "API reference code comments").
 
 ## Verification gate
 
@@ -68,11 +81,11 @@ scope.
 ## Example
 
 ```markdown
-# `flint cache`
+# `acorn cache`
 
 ## Synopsis
 
-`flint cache [--ttl SECONDS] PATH`
+`acorn cache [--ttl SECONDS] PATH`
 
 ## Arguments
 

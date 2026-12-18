@@ -59,6 +59,7 @@ the `v` prefix; the tag may carry one.
 Common Changelog is a stricter subset of Keep a Changelog. The parts applied
 here:
 
+- List breaking changes first in their group, prefixed `**Breaking:**`.
 - Communicate the impact of a change, not the activity that produced it.
 - Skip changes that a consumer of the distributed software cannot observe:
   dotfiles, development-only dependencies, formatting, and minor documentation

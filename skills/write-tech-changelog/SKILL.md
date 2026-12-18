@@ -172,6 +172,9 @@ tells the reader what to do rather than what changed.
 - A `Migration` bullet tells the reader what to do now. The breaking change
   still appears under `Changed` or `Removed`; `Migration` is the instruction,
   not a second list of changes.
+- Within a group, list breaking changes first and prefix each with
+  `**Breaking:**`, unless the existing file marks them another way (Common
+  Changelog).
 
 ## Version, date, and links
 

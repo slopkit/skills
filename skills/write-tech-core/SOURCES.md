@@ -239,3 +239,130 @@ Use Conventional Commits only when repository policy requires it. Configured
 release tooling can be evidence of that policy. Commit history and release
 notes serve different readers; do not assume a commit log can produce a useful
 changelog without editorial work.
+
+## Books and other literature
+
+Sources behind the "Rules from the literature" sections and the inline
+citations in the `write-tech-*` skills.
+
+### Prose and style
+
+- *Style: Lessons in Clarity and Grace*, Joseph M. Williams and Joseph Bizup,
+  12th edition, Pearson, 2016.
+  Characters as subjects, actions as verbs, old information before new, and
+  the point at the end of the introduction. Used in: core, blog post.
+- *The Pyramid Principle*, Barbara Minto, 3rd edition, Pearson, 2009.
+  Situation, complication, question, answer as the shape of an opening. Used
+  in: blog post.
+- *On Writing Well*, William Zinsser, 30th anniversary edition, Harper
+  Perennial, 2006.
+  Clutter: every word must do work. Used in: blog post.
+- *ISO 24495-1:2023, Plain language — Part 1: Governing principles and
+  guidelines*, International Organization for Standardization, 2023.
+  A reader can find, understand, and use the information. Used in: core.
+- [Write for a global audience](https://developers.google.com/style/translation),
+  Google developer documentation style guide.
+  Short sentences, no idioms, keep words that aid parsing. Used in: core.
+- [Voice and tone](https://developers.google.com/style/tone), Google developer
+  documentation style guide.
+  Second person, present tense, active voice. Used in: core.
+
+### Documentation types
+
+- [Tutorials](https://diataxis.fr/tutorials/), [How-to guides](https://diataxis.fr/how-to-guides/),
+  and [Reference](https://diataxis.fr/reference/), Diátaxis, Daniele Procida.
+  Reliability of a tutorial, goal-named how-tos, reference that mirrors the
+  machinery. Used in: getting started, how-to, reference, docs PR description.
+- *The Nurnberg Funnel: Designing Minimalist Instruction for Practical Computer
+  Skill*, John M. Carroll, MIT Press, 1990.
+  Real tasks first, little reading. Used in: getting started.
+- "Principles and heuristics for designing minimalist instruction", Hans van
+  der Meij and John M. Carroll, *Technical Communication* 42(2), 1995.
+  Support error recognition and recovery. Used in: getting started.
+- [Procedures](https://developers.google.com/style/procedures), Google developer
+  documentation style guide.
+  An introductory sentence, and the location before the action in each step.
+  Used in: how-to.
+- [Procedures and instructions](https://learn.microsoft.com/en-us/style-guide/procedures-instructions/),
+  Microsoft Writing Style Guide.
+  Keep procedures to about seven steps. Used in: how-to.
+- [man-pages(7)](https://man7.org/linux/man-pages/man7/man-pages.7.html),
+  Linux man-pages project.
+  Conventional section order for command reference. Used in: reference.
+- [Utility Conventions](https://pubs.opengroup.org/onlinepubs/9799919799/basedefs/V1_chap12.html),
+  POSIX.1-2024 Base Definitions, chapter 12.
+  Synopsis notation for optional and repeated arguments. Used in: reference.
+- [Document command-line syntax](https://developers.google.com/style/code-syntax)
+  and [API reference code comments](https://developers.google.com/style/api-reference-comments),
+  Google developer documentation style guide.
+  Synopsis placeholders, and type, requirement, and default per parameter.
+  Used in: reference.
+- [About the repository README file](https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-readmes),
+  GitHub Docs.
+  What a README answers, and truncation over 500 KiB. Used in: README.
+- [Standard Readme](https://github.com/RichardLitt/standard-readme), Richard
+  Littauer.
+  Section order and required sections. Used in: README.
+- *Docs Like Code*, Anne Gentle, 3rd edition, Just Write Click, 2022.
+  Docs reviewed and tested with the code they describe. Used in: docs PR
+  description.
+
+### Landing pages
+
+- *Obviously Awesome*, April Dunford, Ambient Press, 2019.
+  Positioning from competitive alternatives to market category. Used in:
+  landing.
+- *Competing Against Luck*, Clayton M. Christensen, Taddy Hall, Karen Dillon,
+  and David S. Duncan, Harper Business, 2016.
+  The job a customer hires a product to do. Used in: landing.
+- *Don't Make Me Think, Revisited*, Steve Krug, 3rd edition, New Riders, 2014.
+  A self-evident page, without happy talk. Used in: landing.
+- *Ogilvy on Advertising*, David Ogilvy, Crown, 1983.
+  The headline carries the offer. Used in: landing.
+
+### Commits and review
+
+- [Writing good CL descriptions](https://google.github.io/eng-practices/review/developer/cl-descriptions.html),
+  [Small CLs](https://google.github.io/eng-practices/review/developer/small-cls.html),
+  and [How to handle reviewer comments](https://google.github.io/eng-practices/review/developer/handling-comments.html),
+  Google Engineering Practices.
+  First line, context, one change per CL, clarify code rather than reply.
+  Used in: PR description, PR comment.
+- [Helping others review your changes](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/getting-started/helping-others-review-your-changes),
+  GitHub Docs.
+  Guide the reviewer through a large diff. Used in: PR description.
+- [Describe your changes](https://www.kernel.org/doc/html/latest/process/submitting-patches.html#describe-your-changes)
+  and [Separate your changes](https://www.kernel.org/doc/html/latest/process/submitting-patches.html#separate-your-changes),
+  Linux kernel documentation.
+  A self-contained message, one logical change per patch. Used in: commit
+  message.
+
+### Specs and plans
+
+- [INVEST in Good Stories, and SMART Tasks](https://xp123.com/articles/invest-in-good-stories-and-smart-tasks/),
+  Bill Wake, 2003; *User Stories Applied*, Mike Cohn, Addison-Wesley, 2004.
+  Story quality criteria. Used in: spec, task plan.
+- *Software Requirements*, Karl Wiegers and Joy Beatty, 3rd edition, Microsoft
+  Press, 2013; *ISO/IEC/IEEE 29148:2018*, Requirements engineering.
+  Unambiguous, verifiable requirement statements. Used in: spec.
+- *Specification by Example*, Gojko Adzic, Manning, 2011.
+  Key examples, including boundaries and failures. Used in: spec, task plan.
+- [Documenting Architecture Decisions](https://cognitect.com/blog/2011/11/15/documenting-architecture-decisions),
+  Michael Nygard, 2011.
+  Record each decision with the alternatives and reasons. Used in: spec.
+- [The Humanizing Work Guide to Splitting User Stories](https://www.humanizingwork.com/the-humanizing-work-guide-to-splitting-user-stories/),
+  Richard Lawrence and Peter Green.
+  Splitting patterns. Used in: epic plan.
+- *Crystal Clear*, Alistair Cockburn, Addison-Wesley, 2004; *Growing
+  Object-Oriented Software, Guided by Tests*, Steve Freeman and Nat Pryce,
+  Addison-Wesley, 2009.
+  The walking skeleton. Used in: epic plan.
+- *User Story Mapping*, Jeff Patton, O'Reilly, 2014.
+  Order along the user's journey. Used in: epic plan.
+- *Continuous Delivery*, Jez Humble and David Farley, Addison-Wesley, 2010.
+  An always-releasable mainline. Used in: epic plan.
+- [Introducing BDD](https://dannorth.net/introducing-bdd/), Dan North, 2006.
+  Given / When / Then. Used in: the acceptance criteria fragment.
+- *Extreme Programming Explained*, Kent Beck, 2nd edition, Addison-Wesley,
+  2004.
+  Time-boxed spikes. Used in: task plan.
