@@ -32,8 +32,11 @@ Write one self-contained comment:
 
 1. Lead with the specific problem, not praise or a label.
 2. Connect the changed line to the violated behavior or requirement.
-3. State the concrete consequence at its verified scope.
-4. Request a result or suggest a direction.
+3. State the concrete consequence at its verified scope, so the author sees
+   why it matters.
+4. Request a result or suggest a direction. Point out the problem and leave
+   the fix to the author unless a direct suggestion is cheaper for both
+   (Google Engineering Practices, "How to write code review comments").
 
 Use a code suggestion only when the surrounding types, imports, error
 conventions, and style make it valid. Otherwise describe the required
@@ -42,8 +45,9 @@ external link only when it was supplied or observed. Never invent line
 numbers, filenames, policies, affected users, or failure frequency.
 
 Mark a comment blocking only under the repository's review policy or when the
-review request explicitly asks for that classification. Use `nit`, `suggestion`,
-or similar labels only when they clarify whether action is required.
+review request explicitly asks for that classification. Use `Nit:`,
+`Optional:`, `FYI:`, or similar labels only when they clarify whether action
+is required (Google Engineering Practices, "Label comment severity").
 
 ## Reply contract
 
@@ -51,6 +55,10 @@ Answer directly. State what changed or why it will not change, then give the
 relevant evidence. Link to a commit, test, issue, or source only when it exists.
 If work remains, say exactly what remains. Do not claim resolution merely
 because you replied.
+
+When a reviewer misread the code, make the code or a code comment clearer
+instead of only explaining in the thread: the next reader will not see the
+reply (Google Engineering Practices, "How to handle reviewer comments").
 
 ## Tone and scope
 

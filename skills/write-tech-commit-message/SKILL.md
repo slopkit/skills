@@ -22,7 +22,8 @@ format.
 Read the exact staged diff or named commit. Check repository instructions and
 recent accepted history for subject format, capitalization, wrapping, issue
 syntax, and trailers. Make sure the commit is one coherent change. If it is not,
-recommend splitting it before describing it.
+recommend splitting it before describing it (Git SubmittingPatches; Linux
+kernel, "Separate your changes").
 
 Record the changed behavior, reason, non-obvious consequences, verification,
 and real issue or identity metadata.
@@ -41,7 +42,7 @@ unless repository practice calls for it.
 ## Body contract
 
 Add a body when the subject cannot preserve the reason and important context.
-Start after one blank line. Explain:
+Start after one blank line. Explain (Hutterer, "On commit messages"; Beams):
 
 1. the problem or prior constraint;
 2. the chosen change and why it fits;
@@ -54,6 +55,14 @@ Add test results only when the command and result were observed. Add issue,
 breaking-change, sign-off, and co-author trailers only with verified values and
 correct repository syntax. Never emit placeholders, guessed identities,
 fictional issues, or a breaking marker merely because behavior changed.
+
+## Rules from the literature
+
+- Aim for a subject of 50 characters and never exceed 72. Wrap the body at 72
+  unless the repository uses another width (Beams; Git SubmittingPatches).
+- The subject's action completes "If applied, this commit will ..." (Beams).
+- The message stands on its own: summarize what a linked issue or thread says
+  instead of only pointing to it (Linux kernel, "Describe your changes").
 
 ## Closed-facts mode
 

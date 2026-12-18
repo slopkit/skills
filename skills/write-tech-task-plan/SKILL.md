@@ -1,6 +1,6 @@
 ---
 name: write-tech-task-plan
-description: Writes or revises a task plan — the problem and its evidence, the behaviour in scope, the risks and dependencies that change the work, acceptance criteria, and proof. Use when a kit::task MR needs its plan.md written or deepened, before any code exists.
+description: Writes or revises a task plan — the problem and its evidence, the behaviour in scope, the risks and dependencies that change the work, acceptance criteria, and proof. Use when a task needs its plan written or deepened, before any code exists.
 license: EUPL-1.2
 disable-model-invocation: true
 ---
@@ -23,8 +23,8 @@ is wrong the moment the first file turns out to be unnecessary.
   not repeat them.
 - Read the code the task touches, enough to know which surfaces are involved
   and which risk is real.
-- Ask the human only what the repository cannot answer. Ask in a merge-request
-  comment, one focused question at a time.
+- Ask the human only what the repository cannot answer. Ask where the work is
+  tracked, one focused question at a time.
 
 ## Template
 
@@ -32,7 +32,7 @@ is wrong the moment the first file turns out to be unnecessary.
 # <Outcome, as a sentence>
 
 **Outcome:** what is true after this lands.
-**Spec:** `.slopkit/specs/<slug>/SPEC.md`, item N.       (only when true)
+**Spec:** <link to the spec>, item N.                   (only when one exists)
 
 ## Problem and evidence
 ## In scope
@@ -76,6 +76,9 @@ wrong reason. For each, give the check that would expose it and the fallback.
 If nothing could change the plan, write `None identified` rather than inventing
 risks.
 
+When reading the code cannot settle an unknown, plan a time-boxed spike first.
+Keep its answer, not its code (Beck, *Extreme Programming Explained*).
+
 ## Dependencies
 
 What must land first, and what can run in parallel. Name the other plan or MR
@@ -98,7 +101,8 @@ and route the non-ok branches through it" belongs here; "change line 31 of
 Write each criterion as external behaviour: the actor, the starting state, the
 action, and the result. Add the denial or failure path when one exists. A
 developer must be able to deliver the criterion, and a reviewer must be able to
-see that it holds.
+see that it holds. When the behaviour depends on state, write it as Given /
+When / Then (North, "Introducing BDD").
 
 Do not describe how the criterion is tested. Evidence belongs under Proof, and
 a check is not the behaviour it checks.
@@ -116,6 +120,13 @@ Choose the evidence the behaviour needs. A narrow check does not prove a wide
 behaviour, and a wide check is noise when one line settles it.
 <!-- /fragment:proof_template -->
 
+## Rules from the literature
+
+- Cover the key examples: the main path, at least one boundary, and one
+  failure (Adzic, *Specification by Example*).
+- The task is small and testable. If it is not, send it back to the epic plan
+  for a split (Wake, "INVEST in Good Stories").
+
 ## What a task plan never contains
 
 - A table of files with a column for what changes in each.
@@ -130,35 +141,33 @@ behaviour, and a wide check is noise when one line settles it.
 ## Example
 
 ```markdown
-# The steward-page guard says how long it waited
+# acorn sync reports the files it skipped
 
-**Outcome:** a `MISSING` line and a first-attempt success both report elapsed
-seconds, so a page written late by this run is distinguishable from a page an
-earlier run wrote.
-**Spec:** `.slopkit/specs/steward-page-watch/SPEC.md`, item 3.
+**Outcome:** a sync that skips files says how many and why, so a partial sync
+no longer reads like a full one.
+**Spec:** [sync-reporting.md](../specs/sync-reporting.md), item 2.
 
 ## Problem and evidence
 
-`scripts/assert-steward-page.ts` prints `steward page present: <path>` or a
-`MISSING` line. Neither carries a wall clock, so the job log cannot say whether
-the session wrote the page in this run or a previous one did. Pipeline `16599`
-shows both cases with identical output.
+`acorn sync ./site` prints `Synced 40 files` even when it skipped files it
+could not read. Issue #212 shows a deploy missing three pages after a log that
+said the sync succeeded.
 
 ## In scope
 
-- The success and `MISSING` lines both name the elapsed seconds.
-- Exit codes and the attempt budget stay as they are.
+- The summary line counts skipped files.
+- Each skipped file is named on stderr with its reason.
 
 ## Out of scope
 
-- The fetch, the retry policy, and the page path.
-- Any change to the steward session itself.
+- Retrying unreadable files.
+- Any change to exit codes.
 
 ## Risks and unknowns
 
-The elapsed value depends on the injected clock. A test that stubs `sleep` but
-not `now` proves nothing; the check is a run where both are fixed.
-Fallback: assert the suffix shape rather than exact seconds.
+A permission error and a vanished file take different error paths. A test that
+covers only one proves nothing about the other; the check is a run with both.
+Fallback: report both as "unreadable" with the raw error text.
 
 ## Dependencies
 
@@ -166,28 +175,29 @@ None.
 
 ## Approach
 
-Capture `started` once before the retry loop and format one suffix used by both
-branches. Rejected: threading a clock through the loop, which the injected
-`now` already provides.
+Collect skips in the walker and print them once after the copy loop, so the
+summary and the list come from the same count. Rejected: printing each skip as
+it happens, which interleaves with progress output.
 
 ## Acceptance criteria
 
-- A first-attempt success reads `after 1 attempt(s) (0s)`.
-- A page written on the fourth attempt reads the seconds that elapsed, not the
-  attempt count.
-- A missing page ends with the same suffix as the success line.
-- Exit codes 0, 1, and 2 keep their current meaning.
+- Given a directory with one unreadable file, when the user runs `acorn sync`,
+  then the summary reads `Synced N files, skipped 1` and stderr names the file.
+- Given a file that disappears during the sync, then it is counted as skipped
+  with its reason.
+- Given a directory with no unreadable files, the output is unchanged.
+- Exit codes keep their current meaning.
 
 ## Proof
 
-- `node --test scripts/assert-steward-page.test.ts` — the new cases pass and
-  the existing four assertions are unchanged apart from the expected strings.
-- The next `KIT_RUN_STEWARD=1` schedule on `main` prints the suffix in its job
-  log.
+- `cargo test sync::skipped`: the new cases pass and the existing output tests
+  are unchanged.
+- A manual run with `chmod 000 page.html` prints the new summary.
 
 ## Open decisions
 
-- Whether to print milliseconds — the human, only if a second is too coarse.
+- Whether to cap the stderr list for very large skips: the maintainer, only if
+  a real report shows the need.
 ```
 
 ## Self-check
