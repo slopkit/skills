@@ -38,7 +38,8 @@ $ npx -y skills@1.10.1 add mattpocock/skills --list        # names in a repo, in
 A project install lands in `./.agents/skills/<name>/` and records the source in
 `skills-lock.json`. Add `-g` only when the user asked for a user-level install.
 
-Pin when the result must be reproducible, a tag or a full commit SHA:
+Pin when the result must be reproducible. A full commit SHA is safest, because a tag can
+move (OpenSSF Scorecard, "Pinned-Dependencies"):
 
 ```console
 $ npx -y skills@1.10.1 add mattpocock/skills@v1.2.3 --skill grilling --yes
@@ -82,9 +83,9 @@ The raw pattern is `https://raw.githubusercontent.com/<owner>/<repo>/<ref>/<path
 GitLab, one folder (the project path is URL-encoded, `/` becomes `%2F`):
 
 ```console
-$ curl -s 'https://gitlab.techtailors.net/api/v4/projects/slopkit%2Fskills/repository/tree?path=skills/hunt&ref=main' | jq -r '.[] | "\(.type) \(.path)"'
-$ curl -fsSL -o .agents/skills/hunt/SKILL.md \
-    https://gitlab.techtailors.net/slopkit/skills/-/raw/main/skills/hunt/SKILL.md
+$ curl -s 'https://gitlab.com/api/v4/projects/<group>%2F<repo>/repository/tree?path=skills/<name>&ref=main' | jq -r '.[] | "\(.type) \(.path)"'
+$ curl -fsSL -o .agents/skills/<name>/SKILL.md \
+    https://gitlab.com/<group>/<repo>/-/raw/main/skills/<name>/SKILL.md
 ```
 
 The raw pattern is `https://<host>/<group>/<repo>/-/raw/<ref>/<path>`.
@@ -120,14 +121,14 @@ for this session.
 | `grilling` | `product-audit`, its Categories, `write-tech-landing` | `npx skills add mattpocock/skills --skill grilling --yes` | `https://raw.githubusercontent.com/mattpocock/skills/main/skills/productivity/grilling/SKILL.md` | MIT |
 | `frontend-design` | `write-tech-landing` | `npx skills add anthropics/skills --skill frontend-design --yes` | `https://raw.githubusercontent.com/anthropics/skills/main/skills/frontend-design/SKILL.md` | Apache 2.0 |
 | `impeccable` | design and UI work | `npx skills add pbakaus/impeccable --skill impeccable --yes` | `https://raw.githubusercontent.com/pbakaus/impeccable/main/.agents/skills/impeccable/SKILL.md` | Apache 2.0 |
-| any skill in this pack | | `npx skills add https://github.com/slopkit/skills.git --skill <name> --yes` | `https://gitlab.techtailors.net/slopkit/skills/-/raw/main/skills/<name>/SKILL.md` | not stated |
+| any skill in this pack | | `npx skills add https://github.com/slopkit/skills.git --skill <name> --yes` | `https://raw.githubusercontent.com/slopkit/skills/main/skills/<name>/SKILL.md` | EUPL-1.2 |
 
 `grilling` and `impeccable` ship sibling files; fetch the whole folder, not only
 `SKILL.md`.
 
 ## Report
 
-One line per retrieved skill:
+One line per retrieved skill, with its source, ref, and license (SLSA, "Provenance"):
 
 ```text
 grilling  mattpocock/skills@main (commit 5e1f…)  MIT  installed to .agents/skills/grilling

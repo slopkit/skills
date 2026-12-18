@@ -60,6 +60,7 @@ export const GROUPS: Group[] = [
       'write-tech-readme',
       'write-tech-blog-post',
       'write-tech-landing',
+      'slopkit-landing',
     ],
   },
   {
