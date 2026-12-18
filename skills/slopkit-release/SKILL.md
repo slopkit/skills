@@ -37,6 +37,26 @@ An unknown line stops the release and goes to the user. `wired: NO` means the pu
 path needs fixing before the tag, in its own commit. The fix is never a hand-made
 artifact, pointer or upload.
 
+### Locating a SlopKit product's site
+
+`release-website` finds a site from evidence. For SlopKit products, the
+evidence lives here:
+
+| Fact | Where it is written |
+| --- | --- |
+| domain | `cram.toml` `domain`, the product's `deploy.nix` `app.domain`, README |
+| website repo | CI input `website_project`, `AGENTS.md`/README link, sibling directory `<name>-website`; confirm with `git remote get-url origin` |
+| hosting | `deploy.nix` plus `slopkit/push/deploy` in `.gitlab-ci.yml` means Push (load `slopkit-push`); otherwise the site's CI file names the host |
+| deploy trigger | Push static apps deploy when the default branch changes; a review app deploys per branch |
+
+```console
+$ curl -fsSI https://pot.slopkit.dev | head -1
+$ rg -n 'domain' ../pot-website/deploy.nix
+```
+
+Pointers under `.well-known/cram/` belong to the release job. Lane W leaves them
+alone; if they are missing, the wiring is broken (`cram`, lane S).
+
 ## 2. Run the lanes
 
 Dispatch every lane of a wave as a subagent, all in one message. The waves:
