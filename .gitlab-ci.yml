@@ -1,4 +1,12 @@
 include:
+  # Run the Protector build `.protector/stack.nix` pins: bump its protector
+  # `rev` and `version` here together, to a short SHA published under
+  # `packages/generic/protector`.
+  - component: $CI_SERVER_FQDN/slopkit/protector/check@main
+    inputs:
+      stage: check
+      gate: ci
+      version: "540841b1"
   # Lighthouse budget and Push deploy for the site in website/.
   - project: slopkit/site
     ref: main
@@ -35,3 +43,9 @@ skills:check:
   tags: [nix]
   script:
     - nix run --inputs-from . nixpkgs#nodejs_26 -- scripts/render-skills.mjs --check
+
+# Run Protector's check on the Nix runner, as slopkit/cram does: the Execution
+# Shell is substituted from cache.slopkit.dev, which other runners cannot use.
+protector:check:
+  tags:
+    - nix
