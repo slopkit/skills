@@ -13,17 +13,34 @@ rebuild it by hand (Humble & Farley, *Continuous Delivery*).
 
 ## Before the tag
 
-All four hold, each checked with a command:
+Check `origin/main`, the commit the tag will name, not your checkout. All three hold,
+each checked with a command:
 
 ```console
-$ git fetch origin && git merge-base --is-ancestor HEAD origin/main && echo "release commit is on main"
-$ git tag --sort=-creatordate | head -3          # the pattern and tag type to copy
-$ rg -n '^version' Cargo.toml package.json         # every version file shows the new version
-$ rg -n '^## \[2.1.0\] - ' CHANGELOG.md          # the changelog section exists, dated
+$ git fetch origin
+$ git tag --sort=-creatordate | head -3                                       # the pattern and tag type to copy
+$ git grep -nE '^version|"version"' origin/main -- Cargo.toml package.json   # every version file on main shows the new version
+$ git grep -n '^## \[2.1.0\] - ' origin/main -- CHANGELOG.md                 # the changelog section is on main, dated
 ```
 
 A protected default branch means the release commit lands through a merge request; tag
 the merge commit after it lands, never the branch commit.
+
+## Work from refs, not checkouts
+
+Tag, check and build the release by ref (`origin/main`, the tag name). Never check out
+the tag, the merge commit or `origin/main` in your working copy: it stays on a detached
+HEAD, and tools that later rebase or update that checkout refuse it or move the wrong
+commit. To build or inspect the released commit, use a throwaway worktree and remove it
+afterwards:
+
+```console
+$ git worktree add --detach /tmp/acorn-2.1.0 acorn-v2.1.0
+$ git worktree remove /tmp/acorn-2.1.0
+```
+
+Before you finish, `git branch --show-current` in every checkout you touched prints a
+branch. If one prints nothing, switch it back (`git switch <branch>`).
 
 ## Tag
 
