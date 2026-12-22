@@ -8,7 +8,7 @@ Each one cost a failed run. Check them before you blame the product.
 - **One call site, one value.** An inline Snapshot is stored in the source line, so every Scenario that runs that Step must produce the same value. If an Outline row or a second Scenario differs, the run fails on the second. Use `toMatchSnapshot("name")` (stored per Scenario) for values that differ.
 - **Same name twice.** Two Scenarios with one name collide in the `.snap` file. Rename.
 - **Volatile values.** Ids, timestamps, tokens: `Serializer(hideKeys([...]))` for data, `mask` for screenshots. A Snapshot that changes every run teaches the team to run `-u` blindly.
-- **`-u` on a branch environment.** Only the Reference Environment updates the Baseline. Anywhere else a changed screenshot is `unverified`, and a CI run uses `--ci`.
+- **`-u` on a branch environment.** Only the Reference Environment updates the Baseline. Anywhere else, set `[server]` so a changed screenshot can be compared: without its Baseline image it is `unverified` and fails. A CI run uses `--ci`.
 
 ## Stubs
 
@@ -22,11 +22,11 @@ Each one cost a failed run. Check them before you blame the product.
 - **Trace headers on every request.** The browser adapter sends `traceparent` and `baggage` on every request the page makes, to every origin. A separate API origin gets a CORS preflight for those headers and must allow them: `Access-Control-Allow-Headers: traceparent, baggage`. A page that works by hand and fails under Hunt with a CORS error on its API call is this.
 - **Wait on the page, not the clock.** `ctx.browser.waitFor({ text })`, `{ url }` or `{ css: 'body[data-screen="Pricing"]' }`. A fixed sleep is the main source of flaky Scenarios.
 - **One browser per Scenario run**, with its own cookies. Do not log in once in a `Before` and share it.
-- **The browser clock is real** even after a Clock Shift. A page that computes "3 days left" in JavaScript still shows real time.
+- **Only the page's clock shifts** in the browser, from hunt 0.5.0: `Date` and `Intl`. Timers run on, and the browser expires cookies and checks certificates by real time.
 
 ## Time and data
 
-- **Shifted time is for servers.** Jetlag shifts the services it started (`jetlag run --listen`), not Postgres: `now()` in a query stays real, so seed through the product and compare relative to real time.
+- **Shifted time is for servers.** Jetlag shifts the services it started (`jetlag run --listen`), not the database: `now()` in a query stays real, so seed through the product and compare relative to real time.
 - **Always `@controlled`** with `ctx.clock`. Another Scenario running while the clock is shifted fails for a reason nobody can see.
 - **Database access is read-only** and Hunt refuses a role with write privileges. If `hunt db` fails on the role, fix the role, not Hunt.
 - **Unique data per Scenario.** Parallel Workers share one Environment. A fixed email makes Scenarios fight over it.
