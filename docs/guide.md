@@ -31,6 +31,7 @@ Personal skills for technical writing and SlopKit Push deploys.
 - `cram`
 - `forge-release`
 - `release-website`
+- `slopkit-website`
 - `hunt`
 - `product-audit`, with one `product-audit-<category>` skill per audit
   Category: `seo`, `agent-readiness`, `positioning`, `onboarding-docs`,
@@ -57,6 +58,13 @@ and `grilling` for product values.
 `slopkit-landing` layers the SlopKit specifics on top of `write-tech-landing`:
 the self-hosted positioning frame, claim words that must stay apart, `/start/`
 and `/docs/`, and the `@slopkit/brand` theme.
+
+`slopkit-website` holds the rules every SlopKit product site shares: chrome,
+voice and analytics from `@slopkit/brand`, claims and glossary terms from the
+product source, `/start/` run for real with a verified note, docs pinned to a
+release tag, `.well-known/cram` left to the release job, GitHub-only repository
+links, and a static `deploy.nix` without resources. Each site's `AGENTS.md`
+keeps only its product's facts.
 
 `write-tech-spec`, `write-tech-epic-plan`, and `write-tech-task-plan` cover the
 planning artifacts: a spec states the problem and the outcome, an epic plan

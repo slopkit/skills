@@ -66,8 +66,8 @@ export const GROUPS: Group[] = [
   {
     id: 'shipping',
     name: 'Shipping',
-    line: 'Deploy with SlopKit Push, then tag, publish and check a release through to the website.',
-    skills: ['slopkit-push', 'slopkit-release', 'forge-release', 'cram', 'release-website'],
+    line: 'Deploy with SlopKit Push, then tag, publish and check a release through to the website, and keep a product site true to its release.',
+    skills: ['slopkit-push', 'slopkit-release', 'forge-release', 'cram', 'release-website', 'slopkit-website'],
   },
   {
     id: 'analytics',
