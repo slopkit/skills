@@ -6,8 +6,9 @@
 import { readdirSync, readFileSync, statSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { getCollection, type CollectionEntry } from 'astro:content';
+import { SOURCE_URL } from './content.config.ts';
 
-export const SOURCE_URL = 'https://github.com/slopkit/skills/blob/main/skills';
+export { SOURCE_URL };
 export const INSTALL = "npx skills add https://github.com/slopkit/skills.git --skill '*' --yes";
 
 export const AUDIT = 'product-audit';
@@ -198,12 +199,15 @@ export function auditChecks(skill: Skill): Check[] {
   return rows;
 }
 
-/** Files in the skill folder besides SKILL.md. */
+/** Files in the skill folder besides SKILL.md, subfolders such as references/ included. */
 export function siblingFiles(skill: Skill): string[] {
-  const dir = dirname(resolve(skill.filePath!));
-  return readdirSync(dir)
-    .filter((f) => f !== 'SKILL.md' && statSync(join(dir, f)).isFile())
-    .sort();
+  const root = dirname(resolve(skill.filePath!));
+  const walk = (rel: string): string[] =>
+    readdirSync(join(root, rel)).flatMap((f) => {
+      const path = rel ? `${rel}/${f}` : f;
+      return statSync(join(root, path)).isDirectory() ? walk(path) : [path];
+    });
+  return walk('').filter((f) => f !== 'SKILL.md').sort();
 }
 
 /** The SKILL.md file as published, front matter included. */

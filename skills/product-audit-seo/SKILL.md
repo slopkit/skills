@@ -1,6 +1,6 @@
 ---
 name: product-audit-seo
-description: Use when auditing a product's search engine readiness — robots.txt, XML sitemaps, Google Search Console and Bing Webmaster Tools, IndexNow, canonical URLs and redirects, titles and meta descriptions, Open Graph and X cards, structured data, hreflang, 404 handling, JS-only rendering, internal links, and favicons in results; or when someone asks "why are we not on Google" or "is our SEO set up". Part of product-audit; also runs on its own.
+description: Use when auditing a product's search engine readiness — robots.txt, sitemaps, Search Console, IndexNow, canonical URLs, titles and meta, Open Graph, structured data, hreflang, JS-only rendering; or when asked "why are we not on Google".
 license: EUPL-1.2
 ---
 
@@ -74,40 +74,12 @@ platform with its own robots rules, PDFs without `X-Robots-Tag`, or a recent
 domain move. Report each as an extra Finding with ID `seo-x1`, `seo-x2`, and
 so on, with the same evidence rules.
 
-## Open Questions
+## Open Questions and Fix Context
 
-Typical facts only the owner has:
-
-- Is the domain in Google Search Console and Bing Webmaster Tools, as which
-  property type, and who are the verified owners?
-- What does the Page Indexing report show for the pages that matter most?
-- Which pages should rank and for which searches, and which hosts or paths
-  should stay out of search?
-- Are there older domains, paths, or a previous site whose URLs still get
-  traffic or links?
-- Which languages and regions does the product serve, now and in the next
-  three months?
-
-## Fix Context
-
-Ask a question only when one of the Checks it names failed.
-
-- seo-01 to seo-05: Walk me through how robots.txt, the sitemap, and robots
-  meta tags are produced today and how a change reaches production. Who
-  approves it, and what must never be crawled?
-- seo-06 to seo-09: Who controls DNS for the domain, through which provider,
-  and which tools, CLIs, or MCP servers can an agent use for DNS, Search
-  Console, and Bing Webmaster Tools? What has been tried with these accounts
-  before?
-- seo-10, seo-11, seo-21: Where do redirects and error pages live today
-  (framework, CDN, proxy, hosting config), and what changed in the URL
-  structure over the product's life?
-- seo-12 to seo-20: How are page heads, share images, and structured data
-  generated, and who decides titles, descriptions, and images? What brand or
-  legal limits apply to them?
-- seo-22, seo-23: How does the site render today, why was that chosen, and
-  what would a change to the rendering or navigation have to keep working?
-- seo-25: Where do the brand assets live and who owns them?
+After the checklist, when a Check is `unknown` or `fail`, read
+[references/owner-questions.md](references/owner-questions.md): the Open
+Questions for facts only the owner has, and the Fix Context questions for
+failed Checks.
 
 <!-- fragment:audit_finding_format -->
 ## Return format

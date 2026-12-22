@@ -1,6 +1,6 @@
 ---
 name: product-audit-onboarding-docs
-description: Use when auditing whether a new user can get from zero to first success and find answers afterwards — README essentials, install paths, getting started and time to first success, tutorial/how-to/reference/explanation coverage, API and CLI reference, examples, troubleshooting, docs search, versioned docs, broken links, upgrade guides, translated docs and the locale switch, and for SaaS the sign-up to first value path and empty states. Part of product-audit; also runs on its own.
+description: Use when auditing whether a new user gets from zero to first success — README, install paths, getting started, tutorials, how-tos, API and CLI reference, examples, troubleshooting, docs search and versions, upgrade guides, empty states.
 license: EUPL-1.2
 ---
 
@@ -111,47 +111,12 @@ with no examples, an error message in the product that points nowhere. Report
 each as an extra Finding with IDs `onboarding-docs-x1`, `onboarding-docs-x2`,
 and so on, with the same evidence rules.
 
-## Open Questions
+## Open Questions and Fix Context
 
-Ask only what files, URLs, and CLIs cannot tell you:
-
-- Who is the first-time user, and what do they consider a first success?
-- Is time to first success measured? What is it, and where does the data live?
-- Which platforms, runtimes, and versions are supported, and which only
-  happen to work?
-- Which major versions are still supported, and for how long?
-- Where are the docs hosted, and is any docs content outside the repository
-  (a wiki, a CMS, a help-center product)?
-- What does a new SaaS user see right after sign-up? A recording or a test
-  account the owner provides settles `onboarding-docs-19` to
-  `onboarding-docs-21`.
-- Which questions do support and community channels hear most from new users?
-- Which non-English markets do the Goals target, and who translates and
-  reviews docs for them?
-
-## Fix Context
-
-Ask only for Checks that failed. These are open-ended on purpose:
-
-- Describe the person who arrives at the product for the first time: what
-  they know, what they are trying to do that day, and what would make them
-  give up.
-- Where do new users get stuck today, and how do you know? Which support
-  threads, issues, or session recordings show it?
-- Walk me through how the docs are written, built, previewed, deployed, and
-  versioned today. What breaks when a release ships?
-- Who reviews docs changes, and who decides what the quickstart promises?
-- Which parts of onboarding can change (sign-up fields, approval steps,
-  sandbox keys), and which are fixed by sales, legal, or security?
-- What docs tooling is already chosen or ruled out, and which generators,
-  link checkers, or test runners can run in CI?
-- Which writing skills or style guides should a fixing agent follow? The
-  `write-tech-readme`, `write-tech-getting-started`, `write-tech-reference`,
-  and `write-tech-how-to` skills cover the matching page types.
-- Which platforms can a fixing agent actually test an install on?
-- How do translations get made and reviewed today, who notices when a
-  translated page falls behind, and which locales would you drop rather than
-  keep half-current?
+After the checklist, when a Check is `unknown` or `fail`, read
+[references/owner-questions.md](references/owner-questions.md): the Open
+Questions for facts only the owner has, and the Fix Context questions for
+failed Checks.
 
 <!-- fragment:audit_finding_format -->
 ## Return format

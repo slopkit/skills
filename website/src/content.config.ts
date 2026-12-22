@@ -8,6 +8,9 @@ import { docs } from '@slopkit/brand/content';
 /** The pack's skill folders, one level above this site. */
 const SKILLS_DIR = resolve(process.cwd(), '../skills');
 
+/** Where the site links a skill's other files; it serves only SKILL.md itself. */
+export const SOURCE_URL = 'https://github.com/slopkit/skills/blob/main/skills';
+
 /**
  * Split a SKILL.md into its front matter fields and body. Values are taken
  * as written after the first colon, like the skills CLI reads them, so a
@@ -52,6 +55,8 @@ function skillsLoader(): Loader {
           rendered.html = rendered.html
             .replace(/ id="([^"]+)"/g, ' id="skill-$1"')
             .replace(/ href="#([^"]+)"/g, ' href="#skill-$1"')
+            // Links to sibling files (SOURCES.md, references/...) go to the source.
+            .replace(/ href="(?![a-z][a-z0-9+.-]*:|[#/])([^"]+)"/g, ` href="${SOURCE_URL}/${name}/$1"`)
             // Task-list boxes in a skill are read-only text, not controls.
             .replace(/<input([^>]*type="checkbox"[^>]*)>/g, '<input$1 aria-hidden="true" tabindex="-1">');
           store.set({ id: name, data, body, filePath: relative(process.cwd(), filePath), digest: generateDigest(text), rendered });
