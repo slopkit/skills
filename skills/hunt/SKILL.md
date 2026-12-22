@@ -43,7 +43,7 @@ $ hunt explore 'Given an Account "Grace"' 'When I open the pricing page' 'Then I
 ## Third parties, time, data
 
 - **Stubs** for payments, email, SMS, OAuth: `await ctx.stub({ host, method, path, respond })` in a Given Step. It is a Decoy Rule that answers only this Scenario's requests and is removed when it ends. Use `handler` (a module) when the answer depends on the request. Assert on `ctx.stubCalls({ host, path })` when the Then is "the provider was called once". The Environment must run through Decoy and propagate `baggage`; a request without it gets no Stub (Decoy answers 502).
-- **Clock** `ctx.clock.shift("15d")` makes every Clock Driver (Jetlag, a product "set time" endpoint) move together, and Hunt resets it at the end of the Scenario. Tag the Scenario `@controlled`. The browser's clock is not shifted, and neither is the database's `now()`; assert on what the server renders, not on what the browser computes.
+- **Clock** `ctx.clock.shift("15d")` makes every Clock Driver (Jetlag, a product "set time" endpoint) move together, and Hunt resets it at the end of the Scenario. Tag the Scenario `@controlled`. The browser's pages move too (`Date` and `Intl`, from hunt 0.5.0); the database's `now()` does not, and cookies keep real time.
 - **Database** checks use `ctx.db.query(sql, params)`: read-only by design, a role with `SELECT` only, one statement. Never try to seed or clean up through it. Create data through the product (UI or API), the way a user would.
 
 ## Running and reading failures
@@ -57,7 +57,7 @@ $ hunt upload                     # send the newest run to the hosted service
 ```
 
 - A failure prints the Step, the error and, for a Snapshot, a diff. A screenshot mismatch names the percentage and a diff image; open it (and the `.hunt/runs/<run>/<Scenario>/` screenshots) before you decide whether the product or the Baseline is wrong.
-- `unverified` means the Baseline image is not on this machine, so the screenshot was not compared. It is not a pass. Configure `[server]` in `hunt.toml` and `HUNT_TOKEN` so the run fetches Baseline images.
+- `unverified` means the Baseline image is not on this machine, so the changed screenshot could not be compared. It fails the Step (from hunt 0.5.0; older versions let it pass). Configure `[server]` in `hunt.toml` and `HUNT_TOKEN` so the run fetches Baseline images.
 - `undefined` Steps need a definition, `ambiguous` ones have two: make the patterns distinct.
 - With the hosted service, `hunt upload` prints a Run Overview image URL. Paste its Markdown in the merge request description; reviewers read the before and after thumbnails there.
 - Decide per failure: product bug (fix the product, keep the Scenario), intended change (read the diff, `-u`, commit the `.snap` files in the same merge request as the product change), flaky wait (replace sleeps with `waitFor` on text or `data-screen`, never `setTimeout`).

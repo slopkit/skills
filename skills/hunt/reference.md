@@ -11,7 +11,7 @@ workers = 1
 # artifacts = ".hunt/runs"
 
 [browser]                     # agent-browser; flags pick the Browser Host
-adapter = "agent-browser"
+adapter = "agent-browser"     # or "playwright" (the project's own) with engine = "chromium", "firefox" or "webkit"
 args = ["--headed"]           # e.g. ["--cdp", "9222"]
 
 [snapshots]
@@ -23,7 +23,7 @@ url = "https://hunt.example.com"
 project = "shop"
 token_env = "HUNT_TOKEN"      # the token is read from the variable, never written in the file
 
-[data_sources.app]            # read-only Postgres
+[data_sources.app]            # read-only Postgres, MySQL or MariaDB (by URL scheme)
 url_env = "APP_DATABASE_URL"
 ```
 
@@ -51,7 +51,7 @@ Given("an Account {string}", async (ctx: Context, name: string) => {
 | Snapshots | `ctx.expect(v).toMatchSnapshot(name?)`, `.toMatchInlineSnapshot()` |
 | Stubs | `ctx.stub({host, method?, path?: {exact}\|{prefix}, headers?, priority?, respond: {status, json, headers?} \| handler: "handlers/x.ts" \| {module, env, mode}})`, `ctx.stubCalls({host, path})` |
 | Clock | `ctx.clock.shift("15d")`, `shiftTo(iso, {freeze})`, `advance("1h")`, `freeze()`, `reset()` |
-| Database | `ctx.db.query(sql, params?)`, `ctx.db.source("name").query(...)` |
+| Database | `ctx.db.query(sql, params?)`, `ctx.db.source("name").query(...)`; parameters are `$1` on Postgres, `?` on MySQL and MariaDB |
 | Hooks | `Before(fn)`, `After(fn)`; `ctx.scenario.tags` has `exploration` in `hunt explore` |
 
 Patterns are Cucumber Expressions (`{string}`, `{int}`, `{float}`, `{word}`) or regular expressions. A doc string, then a data table, are appended to the function's arguments. Return a value from a Step to see it in `hunt explore`.
