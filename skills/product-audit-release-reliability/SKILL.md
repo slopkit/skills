@@ -1,6 +1,6 @@
 ---
 name: product-audit-release-reliability
-description: Use when auditing whether a product can ship safely and stay up — CI on every change, tests and lint in CI, branch protection, semantic versioning and tags, the release and deploy process, signed artifacts and provenance, dependency updates, rollback, health checks, uptime and error monitoring, backups and restores, on-call and postmortems. Part of product-audit; also runs on its own.
+description: Use when auditing whether a product ships safely and stays up — CI, tests and lint, branch protection, semver and tags, release and deploy, signed artifacts, dependency updates, rollback, health checks, monitoring, backups, on-call.
 license: EUPL-1.2
 ---
 
@@ -78,46 +78,12 @@ DORA numbers (deploy frequency, change lead time, change fail rate, failed
 deployment recovery time) when the owner tracks them. Give each extra Finding
 the same evidence standard as a listed Check.
 
-## Open Questions
+## Open Questions and Fix Context
 
-Typical facts only the owner has:
-
-- Which monitoring, uptime, error-tracking, and paging services are in use,
-  and which URLs and alerts they cover.
-- Who gets alerted when production breaks, through what, and at what hours.
-- Where backups go, how often, how long they are kept, and when a restore was
-  last tested.
-- Whether anyone can deploy or publish by hand, and with which credentials.
-- Which versions are still supported, and what users were told.
-- The last incident: what broke, how it was found, how long it lasted.
-- Branch protection or pipeline settings the CLI cannot read with the
-  current token.
-
-## Fix Context
-
-Ask each only when a related Check failed. Follow the answers further than
-the questions go.
-
-- Walk me through how a release happens today, step by step, from merged
-  change to users having it. Who runs each step, from where, with what
-  credentials?
-- What broke the last time a release or deploy went wrong? How did you find
-  out, how long did it take, and how did you get back?
-- Where does production run, who has access to it, and how is that access
-  granted and removed?
-- Which CI, hosting, registry, monitoring, and paging tools do you use, on
-  which accounts or plans? Which of them can an agent reach through a CLI or
-  an MCP server, and which need you in a browser?
-- When something breaks at 3 a.m., who gets woken up, and how? Who should?
-- How is data stored and backed up today, and what would you lose if the
-  database disappeared right now?
-- Which branch protection or required checks would get in your way, and who
-  must still be able to bypass them?
-- What is off limits: services you will not pay for, settings you do not want
-  changed, tools you have tried and dropped (and why)?
-
-For tags and forge releases, the Fix Prompt can point the fixing agent to
-the `forge-release` skill. Otherwise name the product's own tools.
+After the checklist, when a Check is `unknown` or `fail`, read
+[references/owner-questions.md](references/owner-questions.md): the Open
+Questions for facts only the owner has, and the Fix Context questions for
+failed Checks.
 
 <!-- fragment:audit_finding_format -->
 ## Return format

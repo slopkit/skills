@@ -1,6 +1,6 @@
 ---
 name: product-audit-accessibility
-description: Use when auditing whether people with disabilities can use a product's landing page, docs, app, and CLI — WCAG 2.2 AA, axe-core, pa11y, or Lighthouse scans, color contrast, keyboard and focus, landmarks and headings, alt text, form labels and errors, accessible names, reduced motion, zoom and reflow, captions, docs code blocks, NO_COLOR and screen-reader-friendly CLI output, accessible emails and PDFs, an accessibility feedback route, a11y checks in CI, European Accessibility Act scope; or when someone asks "is our site accessible". Part of product-audit; also runs on its own.
+description: Use when auditing whether people with disabilities can use a product — WCAG 2.2 AA, axe-core scans, contrast, keyboard and focus, alt text, form labels, captions, NO_COLOR CLI output, European Accessibility Act; or "is our site accessible".
 license: EUPL-1.2
 ---
 
@@ -89,39 +89,12 @@ payment) that trap focus, an overlay widget sold as a fix, native or desktop app
 or an accessibility regression in recent commits. Report each as an extra
 Finding with ID `accessibility-x1`, `accessibility-x2`, and so on.
 
-## Open Questions
+## Open Questions and Fix Context
 
-- Who uses the product with assistive tech today, and what have they reported?
-- Which test account and app flows can be walked, and which must not be touched?
-- Has anyone tested by hand or with disabled users, and what came of it?
-- Does the product sell to EU consumers, public sector buyers, or businesses
-  that ask for an ACR? Headcount and turnover band?
-- Which tool sends the product's emails, and which PDFs go to users?
-
-## Fix Context
-
-Ask a question only when one of the Checks it names failed.
-
-- accessibility-01, 24: Walk me through how UI changes are tested before they
-  ship today. Which browsers, test runners, and CI minutes are there, and what
-  would make a new failing check unwelcome?
-- accessibility-04 to 11, 16: Who owns the design system or component library,
-  where do colors and focus styles come from, and which brand colors or
-  components are off limits to change? Is any of it a vendor library you
-  cannot patch?
-- accessibility-08, 12 to 14: Which flows matter most to users and revenue,
-  how are forms and auth built (in-house or a provider), and what has been
-  tried when keyboard or screen reader problems came up?
-- accessibility-17, 18: Who makes the videos and animations, with which tools,
-  and how are captions produced and reviewed today?
-- accessibility-20, 21: Which libraries draw the CLI's colors, prompts, and
-  spinners, which output do scripts and users depend on, and what must stay
-  backward compatible?
-- accessibility-22: Who owns the email templates and PDF generation, and what
-  does the sending tool allow you to change?
-- accessibility-23, 25, 26: Who would answer accessibility reports, what legal
-  or contract pressure exists (EAA, public sector tenders, customer
-  questionnaires), and what budget or people exist for an external audit?
+After the checklist, when a Check is `unknown` or `fail`, read
+[references/owner-questions.md](references/owner-questions.md): the Open
+Questions for facts only the owner has, and the Fix Context questions for
+failed Checks.
 
 <!-- fragment:audit_finding_format -->
 ## Return format

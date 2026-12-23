@@ -1,0 +1,239 @@
+spec:
+  description: Lint AGENTS.md, CLAUDE.md and Agent Skills (SKILL.md) in the consuming repository.
+  inputs:
+    stage:
+      default: .pre
+      description: Stage for the check job. `.pre` fits any pipeline's stages.
+    job_name:
+      default: agent-docs
+      description: Name of the job this component adds.
+    runner_tags:
+      default: nix
+      description: Runner tag. The runner needs nix, nothing else.
+    agnix_version:
+      default: 0.62.0
+      description: Exact npm version of agnix (github.com/agent-sh/agnix).
+    nodejs:
+      default: nixpkgs#nodejs_24
+      description: Installable that provides node and npx.
+    layer_paths:
+      default: layers rig/layers
+      description: >-
+        Space-separated directories of Rig layers. Their AGENTS.md and SKILL.md
+        files ship into sessions: links and file references there are not
+        checked, and a skill's name may be the layer directory or a skill name
+        declared in the layer's default.nix.
+    exclude:
+      default: "**/tests/** **/fixtures/** **/testdata/**"
+      description: Space-separated globs of paths not to check, such as test fixtures.
+    max_agents_md_lines:
+      default: "200"
+      description: Line limit for the root AGENTS.md.
+    max_agents_md_bytes:
+      default: "16384"
+      description: Byte limit for the root AGENTS.md.
+    max_skill_lines:
+      default: "500"
+      description: Line limit for every SKILL.md.
+    warn_description_chars:
+      default: "300"
+      description: A skill description longer than this is a warning. Over 1024 is an error (agnix).
+---
+
+# One job that fails on:
+# - agnix errors (default rules): SKILL.md frontmatter that is missing or not
+#   YAML, a skill name that breaks the spec or does not match its directory, a
+#   description over 1024 chars, broken relative Markdown links in AGENTS.md and
+#   SKILL.md, and more. agnix warnings are printed and do not fail.
+# - SKILL.md over max_skill_lines;
+# - a `.agents/skills` without `.claude/skills -> ../.agents/skills` beside it
+#   (Claude Code reads only `.claude/skills`);
+# - a CLAUDE.md that does anything but import AGENTS.md (a CLAUDE.md hides every
+#   AGENTS.md below it from Claude Code);
+# - a root AGENTS.md over the line or byte limit.
+#
+# The script is inline because a component does not carry its repository's files
+# into the pipeline that includes it.
+
+"$[[ inputs.job_name ]]":
+  stage: $[[ inputs.stage ]]
+  tags:
+    - $[[ inputs.runner_tags ]]
+  needs: []
+  interruptible: true
+  retry:
+    max: 2
+    when: [runner_system_failure, scheduler_failure]
+  rules:
+    - if: $CI_PIPELINE_SOURCE == "merge_request_event"
+    - if: $CI_PIPELINE_SOURCE == "schedule"
+      when: never
+    - if: $CI_COMMIT_BRANCH && $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
+  variables:
+    AGENT_DOCS_AGNIX_VERSION: "$[[ inputs.agnix_version ]]"
+    AGENT_DOCS_NODEJS: "$[[ inputs.nodejs ]]"
+    AGENT_DOCS_LAYER_PATHS: "$[[ inputs.layer_paths ]]"
+    AGENT_DOCS_EXCLUDE: "$[[ inputs.exclude ]]"
+    AGENT_DOCS_MAX_AGENTS_MD_LINES: "$[[ inputs.max_agents_md_lines ]]"
+    AGENT_DOCS_MAX_AGENTS_MD_BYTES: "$[[ inputs.max_agents_md_bytes ]]"
+    AGENT_DOCS_MAX_SKILL_LINES: "$[[ inputs.max_skill_lines ]]"
+    AGENT_DOCS_WARN_DESCRIPTION_CHARS: "$[[ inputs.warn_description_chars ]]"
+    npm_config_update_notifier: "false"
+    npm_config_fund: "false"
+    npm_config_audit: "false"
+  script:
+    - |
+      set -euo pipefail
+
+      if ! command -v nix >/dev/null 2>&1; then
+        echo "agent-docs: nix is not on PATH on this runner." >&2
+        exit 1
+      fi
+      nixb() { nix --extra-experimental-features 'nix-command flakes' build --no-link --print-out-paths "$1"; }
+      export PATH="$(nixb "$AGENT_DOCS_NODEJS")/bin:$(nixb nixpkgs#gitMinimal)/bin:$PATH"
+
+      # agnix reads its config from a file; build it from the inputs.
+      work="$(mktemp -d)"
+      trap 'rm -rf "$work"' EXIT
+      toml_list() { local out="" item; for item in "$@"; do out="$out${out:+, }\"$item\""; done; printf '[%s]' "$out"; }
+      read -r -a excludes <<<"$AGENT_DOCS_EXCLUDE"
+      read -r -a layers <<<"$AGENT_DOCS_LAYER_PATHS"
+      layer_globs=()
+      for layer in ${layers[@]+"${layers[@]}"}; do layer_globs+=("${layer%/}/**"); done
+      {
+        echo "exclude = $(toml_list 'node_modules/**' '.git/**' 'target/**' '.devenv/**' '.direnv/**' ${excludes[@]+"${excludes[@]}"})"
+        if [ ${#layer_globs[@]} -gt 0 ]; then
+          echo
+          echo "# Layer files ship into sessions: their links and paths resolve there."
+          echo "# Skill names come from default.nix and are checked below."
+          echo "[[overrides]]"
+          echo "paths = $(toml_list "${layer_globs[@]}")"
+          echo 'disabled_rules = ["REF-001", "REF-002", "CDX-AG-005", "AS-017"]'
+        fi
+      } >"$work/agnix.toml"
+
+      status=0
+      echo "agent-docs: agnix@${AGENT_DOCS_AGNIX_VERSION}"
+      npx -y "agnix@${AGENT_DOCS_AGNIX_VERSION}" --config "$work/agnix.toml" . || status=1
+
+      echo
+      echo "agent-docs: repository checks"
+      node - <<'JS' || status=1
+      const fs = require("fs");
+      const path = require("path");
+      const { execFileSync } = require("child_process");
+      const env = process.env;
+      const words = (s) => (s || "").split(/\s+/).filter(Boolean);
+      const globRe = (g) =>
+        new RegExp("^" + g.replace(/[.+^${}()|[\]\\]/g, "\\$&")
+          .replace(/\*\*\//g, "\u0000").replace(/\*\*/g, ".*").replace(/\*/g, "[^/]*")
+          .replace(/\?/g, "[^/]").replace(/\u0000/g, "(?:.*/)?") + "$");
+      const excludes = words(env.AGENT_DOCS_EXCLUDE).map(globRe);
+      const layers = words(env.AGENT_DOCS_LAYER_PATHS).map((p) => p.replace(/\/+$/, "") + "/");
+      const maxAgentsLines = Number(env.AGENT_DOCS_MAX_AGENTS_MD_LINES);
+      const maxAgentsBytes = Number(env.AGENT_DOCS_MAX_AGENTS_MD_BYTES);
+      const maxSkillLines = Number(env.AGENT_DOCS_MAX_SKILL_LINES);
+      const warnDescription = Number(env.AGENT_DOCS_WARN_DESCRIPTION_CHARS);
+
+      const files = execFileSync("git", ["ls-files", "-z", "--cached", "--others", "--exclude-standard"], { encoding: "utf8" })
+        .split("\0").filter(Boolean)
+        .filter((f) => fs.existsSync(f) && !excludes.some((re) => re.test(f)));
+      const errors = [];
+      const warnings = [];
+      const lineCount = (text) => text.length === 0 ? 0 : text.split("\n").length - (text.endsWith("\n") ? 1 : 0);
+
+      // Frontmatter scalars: enough to read name and description. agnix checks the YAML itself.
+      function frontmatter(text) {
+        const m = /^---\r?\n([\s\S]*?)\r?\n---\s*(\r?\n|$)/.exec(text);
+        if (!m) return null;
+        const lines = m[1].split(/\r?\n/);
+        const out = {};
+        for (let i = 0; i < lines.length; i++) {
+          const kv = /^([A-Za-z0-9_-]+):\s*(.*)$/.exec(lines[i]);
+          if (!kv) continue;
+          let value = kv[2].trim();
+          if (/^[>|][+-]?$/.test(value) || value === "") {
+            const block = [];
+            while (i + 1 < lines.length && (/^\s+\S/.test(lines[i + 1]) || lines[i + 1].trim() === "")) block.push(lines[++i].trim());
+            value = block.join(value.startsWith("|") ? "\n" : " ").trim();
+          } else if (/^(["']).*\1$/.test(value)) {
+            value = value.slice(1, -1);
+          }
+          out[kv[1]] = value;
+        }
+        return out;
+      }
+
+      for (const file of files) {
+        const base = path.posix.basename(file);
+        const dir = path.posix.dirname(file);
+
+        if (base === "SKILL.md") {
+          const text = fs.readFileSync(file, "utf8");
+          const n = lineCount(text);
+          if (n > maxSkillLines) errors.push(`${file}: ${n} lines, over ${maxSkillLines}; move detail into references/`);
+          const fm = frontmatter(text) || {};
+          const desc = fm.description || "";
+          if (desc.length > warnDescription && desc.length <= 1024) {
+            warnings.push(`${file}: description is ${desc.length} chars, over ${warnDescription}; every session pays for it`);
+          }
+          const layer = layers.find((l) => file.startsWith(l));
+          if (layer && fm.name) {
+            // A layer installs its SKILL.md under the skill name its default.nix declares.
+            const layerDir = path.posix.basename(dir);
+            const nix = path.posix.join(dir, "default.nix");
+            const declared = fs.existsSync(nix)
+              ? [...fs.readFileSync(nix, "utf8").matchAll(/\bname\s*=\s*"([^"]+)"/g)].map((m) => m[1])
+              : [];
+            if (fm.name !== layerDir && !declared.includes(fm.name)) {
+              errors.push(`${file}: name '${fm.name}' is neither the layer directory '${layerDir}' nor a skill name in ${nix}`);
+            }
+          }
+        }
+
+        if (base === "CLAUDE.md") {
+          // A CLAUDE.md makes Claude Code skip every AGENTS.md below it, so it may only import one.
+          const body = fs.readFileSync(file, "utf8").trim();
+          const m = /^@((?:\.\.?\/)?AGENTS\.md)$/.exec(body);
+          if (fs.lstatSync(file).isSymbolicLink() || !m) {
+            errors.push(`${file}: a CLAUDE.md may contain only '@AGENTS.md'; put rules in AGENTS.md`);
+          } else if (!fs.existsSync(path.posix.join(dir, m[1]))) {
+            errors.push(`${file}: imports ${m[1]}, which does not exist`);
+          }
+        }
+      }
+
+      // Claude Code reads .claude/skills only; the other agents read .agents/skills.
+      const skillRoots = new Set();
+      for (const file of files) {
+        const i = file.indexOf(".agents/skills/");
+        if (i === 0 || (i > 0 && file[i - 1] === "/")) skillRoots.add(file.slice(0, i));
+      }
+      for (const root of skillRoots) {
+        const link = root + ".claude/skills";
+        let target = null;
+        try { target = fs.lstatSync(link).isSymbolicLink() ? fs.readlinkSync(link) : "(not a symlink)"; } catch { target = "(missing)"; }
+        if (target !== "../.agents/skills") {
+          errors.push(`${link}: must be a symlink to ../.agents/skills, found ${target}; run: ln -s ../.agents/skills ${link}`);
+        }
+      }
+
+      if (fs.existsSync("AGENTS.md")) {
+        const text = fs.readFileSync("AGENTS.md", "utf8");
+        const n = lineCount(text);
+        const bytes = Buffer.byteLength(text);
+        if (n > maxAgentsLines) errors.push(`AGENTS.md: ${n} lines, over ${maxAgentsLines}`);
+        if (bytes > maxAgentsBytes) errors.push(`AGENTS.md: ${bytes} bytes, over ${maxAgentsBytes}`);
+      }
+
+      for (const w of warnings) console.log(`warning: ${w}`);
+      for (const e of errors) console.log(`error: ${e}`);
+      console.log(`${errors.length} errors, ${warnings.length} warnings`);
+      process.exit(errors.length ? 1 : 0);
+      JS
+
+      if [ "$status" -ne 0 ]; then
+        echo
+        echo "agent-docs: failed. agnix explains a rule with: npx -y agnix@${AGENT_DOCS_AGNIX_VERSION} explain <RULE>" >&2
+      fi
+      exit "$status"

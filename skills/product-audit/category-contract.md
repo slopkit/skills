@@ -8,8 +8,9 @@ Category.
 
 ```text
 skills/product-audit-<category>/
-  SKILL.md     # the skill
-  SOURCES.md   # cited sources behind each Check
+  SKILL.md                      # the skill
+  SOURCES.md                    # cited sources behind each Check
+  references/owner-questions.md # Open Questions and Fix Context
 ```
 
 ## SKILL.md
@@ -19,9 +20,14 @@ Frontmatter:
 ```yaml
 ---
 name: product-audit-<category>
-description: Use when auditing <what> for a product — <concrete triggers>. Part of product-audit; also runs on its own.
+description: Use when auditing <what> for a product — <main nouns of the Checks>.
 ---
 ```
+
+Keep the description under about 250 characters: every model-invocable
+description is loaded on every turn, and the 14 product-audit skills share
+that budget. Name the Category's main nouns, one per distinct trigger; the
+body carries the rest. Leave out `: ` so the line stays a plain YAML scalar.
 
 Sections, in this order:
 
@@ -42,18 +48,21 @@ Sections, in this order:
 4. **Beyond the checklist.** The checklist is the floor. Tell the agent to use
    its own knowledge of the field to look further and report extra Findings
    with IDs `<category>-x1`, `<category>-x2`, and so on.
-5. **Open Questions.** Typical facts only the owner has for this Category.
-6. **Fix Context.** Open-ended questions for the grill, asked only when a
-   related Check failed. They ask how things work, who owns them, what has been
-   tried, what is off limits. Not yes/no questions.
-7. **Return format.** The `audit_finding_format` fragment marker, with no heading of its own (the fragment brings `## Return format`), rendered by
+5. **Open Questions and Fix Context.** A short pointer to
+   `references/owner-questions.md`, read after the checklist when a Check is
+   `unknown` or `fail`. That file holds two sections:
+   - **Open Questions**: typical facts only the owner has for this Category.
+   - **Fix Context**: open-ended questions for the grill, asked only when a
+     related Check failed. They ask how things work, who owns them, what has
+     been tried, what is off limits. Not yes/no questions.
+6. **Return format.** The `audit_finding_format` fragment marker, with no heading of its own (the fragment brings `## Return format`), rendered by
    `scripts/render-skills.mjs`:
 
    ```markdown
    <!-- fragment:audit_finding_format -->
    ```
 
-8. **On its own.** When run without the orchestrator: build a short Profile,
+7. **On its own.** When run without the orchestrator: build a short Profile,
    ask the Goals, audit, grill the Open Questions and Fix Context with the
    `grilling` skill (see `product-audit` for how to load it), then print the
    Findings and a single Fix Prompt using

@@ -1,6 +1,6 @@
 ---
 name: product-audit
-description: Use when auditing what a product still lacks before or after launch — open source, commercial, or internal — across SEO, agent readiness, positioning, docs, community, launch, analytics, trust and legal, and release reliability; when someone asks "what is missing", "are we ready to launch", or for a product checklist; or when they want a prioritized list of prompts agents can run to fix a project's setup.
+description: Use when auditing what a product still lacks before or after launch, across every audit Category at once; when someone asks "what is missing" or "are we ready to launch"; or for a prioritized list of fix prompts agents can run.
 license: EUPL-1.2
 ---
 
