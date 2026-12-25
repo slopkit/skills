@@ -25,6 +25,7 @@ Personal skills for technical writing and SlopKit Push deploys.
 - `slopkit-push`
 - `analytics-page`
 - `analytics-instrument`
+- `ask`
 - `mem`
 - `quickpage`
 - `slopkit-release`
@@ -128,6 +129,10 @@ pages and new event or metric names.
 facts with uppercase IDs, keep the plan in `mem now`, and hand notes to a later
 session with `mem export` and `mem import`. It applies from the first turn and
 after every decision or hurdle.
+
+`ask` is for sessions with the `ask` tool, where a shared agent that has read a
+product's docs and `--help` answers questions: when to ask and when to search,
+how to write the question, and which answers to check.
 
 `quickpage` publishes and updates MDX pages on quickpage.slopkit.dev with a git
 push: where to put the file, the commit identity that routes reader comments to

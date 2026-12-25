@@ -91,8 +91,8 @@ export const GROUPS: Group[] = [
   {
     id: 'tooling',
     name: 'Tooling',
-    line: 'Fix a skill that gave a bad result, get a skill another one needs, keep a session log, and publish a page someone can comment on.',
-    skills: ['refining-skills', 'skill-retrieval', 'mem', 'quickpage'],
+    line: 'Fix a skill that gave a bad result, get a skill another one needs, ask an agent that has read a product’s docs, keep a session log, and publish a page someone can comment on.',
+    skills: ['refining-skills', 'skill-retrieval', 'ask', 'mem', 'quickpage'],
   },
 ];
 
