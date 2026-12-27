@@ -82,6 +82,19 @@ Set group deploy token `REGISTRY_PULL_USER` / `REGISTRY_PULL_PASSWORD` (job toke
 
 Cancel running GitLab pipelines on the project before pushing CI fixes (shared `omega-nix` runner).
 
+## One-VM installs
+
+For a product other people run themselves: a public `vm.nix` (same `app` format plus `app.vm`), separate from `deploy.nix`, which holds private domains and tenants. `ci/vm-files.sh` turns it into a signed apt repository with the package `slopkit-<name>`, `install.sh`, `cloud-init.yaml` and the cloud templates. VMs update daily from the published files, so merging a changed `vm.nix` reaches every installed VM. Read "One-VM installs" in Push `docs/guide.md` first. Examples: `slopkit/rig-website` (container), `slopkit/hunt-website` (Cram binary through `components.<name>.cram`).
+
+- **Build order** in the static site's `build.command`: `vm-files.sh vm.nix public/vm`, then delete the key file (`$CRAM_RELEASE_KEY`), then `bun install` and the site build. npm packages run code, so the key is gone before they do.
+- **Key**: `CRAM_RELEASE_KEY` is a protected file variable of the `slopkit` group, shared with Cram releases. Commit its public half as `vm-keyring.gpg` next to `vm.nix`; copy the file from `rig-website`. Installed VMs trust only that key, so ask the user before replacing it.
+- `vm.baseUrl` is the public URL of the published directory. `cors.enable = true` lets the Azure portal read its template.
+- `variables.NAME` is filled on the VM: declare `app.vm.secrets.NAME.from` as `"generate"` or `"ask"`. `variables.SLOPKIT_HOST` is the VM's address.
+- Set `healthPath`: with it, a release that hangs or answers with errors is undone; without it, only a crash is.
+- Debian packages go in `vm.packages`. `vm.setup` runs inside a package upgrade, where apt is locked.
+- `postgres`, `objectStorage`, `sso`, `replicas`, `resources`, `domain` and static apps are errors there.
+- Check a change with Push's `test/vm-install.sh <vm.nix> <path>` (KVM); a change to Push itself also with `test/vm-update.sh` and `test/vm-package.sh`.
+
 ## Ingress / local URLs
 
 `ingressClassName: traefik`. Public path: Cloudflare proxied CNAME -> `flyio.wsosnowski.pl` (Fly app `home-gateway`, socat 80/443) -> Tailscale -> Traefik on omega. Zones run Cloudflare SSL **Flexible**: Cloudflare talks to Traefik on port 80 only; origin 443 is unused and does not work through the gateway. Prod TLS: ClusterIssuer **`default`**, one Cloudflare dns01 solver for `techtailors.net`, `wsosnowski.pl`, `wito.dev`, `slopkit.dev`, `podule.dev`; the cert only serves LAN clients that hit Traefik directly.
