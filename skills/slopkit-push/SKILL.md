@@ -82,6 +82,14 @@ Set group deploy token `REGISTRY_PULL_USER` / `REGISTRY_PULL_PASSWORD` (job toke
 
 Cancel running GitLab pipelines on the project before pushing CI fixes (shared `omega-nix` runner).
 
+## One-VM installs
+
+For a product other people run themselves: a public `vm.nix` (same `app` format plus `app.vm`), separate from `deploy.nix`, which holds private domains and tenants. `bash "$PUSH_FLAKE/ci/vm-files.sh" vm.nix dist/vm` in a static site's `build.command` publishes `install.sh`, `cloud-init.yaml` and the AWS, Azure, Google Cloud and Linode files; set `cors.enable = true` for the Azure portal. Examples: `slopkit/rig-website` (container), `slopkit/hunt-website` (Cram binary through `components.<name>.cram`).
+
+- `variables.NAME` is filled on the VM: declare `app.vm.secrets.NAME.from` as `"generate"` or `"ask"`. `variables.SLOPKIT_HOST` is the VM's address.
+- `postgres`, `objectStorage`, `sso`, `replicas`, `resources`, `domain` and static apps are errors there.
+- Check a change with Push's `test/vm-install.sh <vm.nix> <path>` (KVM). Options: Push `modules/backends/vm/options.nix`.
+
 ## Ingress / local URLs
 
 `ingressClassName: traefik`. Public path: Cloudflare proxied CNAME -> `flyio.wsosnowski.pl` (Fly app `home-gateway`, socat 80/443) -> Tailscale -> Traefik on omega. Zones run Cloudflare SSL **Flexible**: Cloudflare talks to Traefik on port 80 only; origin 443 is unused and does not work through the gateway. Prod TLS: ClusterIssuer **`default`**, one Cloudflare dns01 solver for `techtailors.net`, `wsosnowski.pl`, `wito.dev`, `slopkit.dev`, `podule.dev`; the cert only serves LAN clients that hit Traefik directly.
