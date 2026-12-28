@@ -14,7 +14,7 @@ spec:
       default: 0.62.0
       description: Exact npm version of agnix (github.com/agent-sh/agnix).
     nodejs:
-      default: nixpkgs#nodejs_24
+      default: nixpkgs#nodejs_26
       description: Installable that provides node and npx.
     layer_paths:
       default: layers rig/layers
