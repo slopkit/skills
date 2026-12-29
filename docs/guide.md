@@ -34,6 +34,7 @@ Personal skills for technical writing and SlopKit Push deploys.
 - `release-website`
 - `slopkit-website`
 - `hunt`
+- `pile`
 - `product-audit`, with one `product-audit-<category>` skill per audit
   Category: `seo`, `agent-readiness`, `positioning`, `onboarding-docs`,
   `community`, `launch-distribution`, `analytics-feedback`, `trust-legal`,
@@ -111,6 +112,10 @@ deploys. The agent applies it when that work starts.
 Snapshots, Stubs and Clock Shifts for Controlled Environments, and reading a
 failed run. `reference.md` has the Step API, `hunt.toml` and the flags;
 `pitfalls.md` has the mistakes that failed runs before.
+
+`pile` is for code that lives on a SlopKit Pile server: starting or joining a
+Thread, waiting for Checks, handing on a Stage, asking a person, and landing. It
+has a table for agents that know `glab`.
 
 `product-audit` finds what a product still lacks and turns it into a
 prioritized list of prompts for agents. It dispatches one subagent per
