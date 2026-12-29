@@ -47,12 +47,14 @@ Given("an Account {string}", async (ctx: Context, name: string) => {
 | Shared state, one Scenario | `ctx.state`, `ctx.scenario.{name,tags,runId}`, `ctx.log(msg)` |
 | HTTP to the product | `ctx.fetch` (adds `traceparent` and `baggage`); plain `fetch` does not, so Stubs and coverage miss it |
 | Browser | `ctx.browser.open/click/fill/text/waitFor/press/eval/screenshot/snapshot/vitals/a11y`; targets are CSS or `{role,name}`, `{label}`, `{text}`, `{placeholder}`, `{testid}` |
-| Screen | `ctx.screen(name, state?, {mask?, full?})` |
+| Window, dark mode | `ctx.browser.emulate({viewport?: {width, height}, scale?, colorScheme?})`, for the rest of the Scenario (from hunt 0.7.0) |
+| Frames, routes, console errors, elements in shadow roots | `const page = await ctx.browser.playwright<Page>()`: Playwright's `Page` of the same tab (from hunt 0.7.0). Needs `playwright-core` in the project, a Node Step Host and the `agent-browser` adapter; Hunt opens and closes the browser |
+| Screen | `ctx.screen(name, state?, {mask?, full?, compare?})` |
 | Snapshots | `ctx.expect(v).toMatchSnapshot(name?)`, `.toMatchInlineSnapshot()` |
 | Stubs | `ctx.stub({host, method?, path?: {exact}\|{prefix}, headers?, priority?, respond: {status, json, headers?} \| handler: "handlers/x.ts" \| {module, env, mode}})`, `ctx.stubCalls({host, path})` |
 | Clock | `ctx.clock.shift("15d")`, `shiftTo(iso, {freeze})`, `advance("1h")`, `freeze()`, `reset()` |
 | Database | `ctx.db.query(sql, params?)`, `ctx.db.source("name").query(...)`; parameters are `$1` on Postgres, `?` on MySQL and MariaDB |
-| Hooks | `Before(fn)`, `After(fn)`; `ctx.scenario.tags` has `exploration` in `hunt explore` |
+| Hooks | `Before(fn)`, `After(fn)`; one that throws fails the Scenario (`After` from hunt 0.7.0); `ctx.scenario.tags` has `exploration` in `hunt explore` |
 
 Patterns are Cucumber Expressions (`{string}`, `{int}`, `{float}`, `{word}`) or regular expressions. A doc string, then a data table, are appended to the function's arguments. Return a value from a Step to see it in `hunt explore`.
 
@@ -70,10 +72,10 @@ export default {
 
 | Command | Use |
 |---|---|
-| `hunt list [--tags EXPR]` | Features, Scenarios, Steps, expanded Outlines |
+| `hunt list [FEATURE[:LINE]...] [--tags EXPR]` | Features, Scenarios, Steps, expanded Outlines |
 | `hunt steps` | the Step definitions that are loaded |
 | `hunt explore STEP... [--save FILE --name NAME] [--json]` | Exploration; Steps as arguments or lines on stdin; exit 0 pass, 1 fail, 2 bad input; `--save` refuses to overwrite |
-| `hunt run [-t EXPR] [--workers N] [-u] [--ci] [--format text\|json\|message] [--messages FILE]` | run Scenarios |
+| `hunt run [FEATURE[:LINE]...] [-t EXPR] [--workers N] [-u] [--ci] [--format text\|json\|message] [--messages FILE]` | run Scenarios: all, or those of a directory, a Feature, a line or an Examples row |
 | `hunt db [name]` | check the Data Source role |
 | `hunt serve`, `hunt upload [RUN]` | the hosted service and sending a run to it |
 | `hunt run --map` | Mapping Run: one Worker, writes `map.json` with the functions each Step's requests ran (needs Stalker Sensors and rat, `[mapping]` in `hunt.toml`) |

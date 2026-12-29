@@ -24,12 +24,19 @@ Each one cost a failed run. Check them before you blame the product.
 - **One browser per Scenario run**, with its own cookies. Do not log in once in a `Before` and share it.
 - **Only the page's clock shifts** in the browser, from hunt 0.5.0: `Date` and `Intl`. Timers run on, and the browser expires cookies and checks certificates by real time.
 
+- **Playwright's `goBack`** across documents hangs on a page that Chrome brings back from memory: pass `{ waitUntil: "commit" }` and wait for what the page shows.
+
 ## Time and data
 
 - **Shifted time is for servers.** Jetlag shifts the services it started (`jetlag run --listen`), not the database: `now()` in a query stays real, so seed through the product and compare relative to real time.
 - **Always `@controlled`** with `ctx.clock`. Another Scenario running while the clock is shifted fails for a reason nobody can see.
 - **Database access is read-only** and Hunt refuses a role with write privileges. If `hunt db` fails on the role, fix the role, not Hunt.
-- **Unique data per Scenario.** Parallel Workers share one Environment. A fixed email makes Scenarios fight over it.
+- **Unique data per Scenario.** Parallel Workers share one Environment. A fixed email makes Scenarios fight over it. Where the product has tenants, give each Scenario its own.
+- **A Step is ready when the product is.** What the product does in the background (events, indexes, jobs) lags behind on a busy machine: end a Given by polling the API until it is there. `--workers 8` a few times brings such races out.
+
+## Step definitions
+
+- **`/` and `()` in a pattern are syntax.** `print/press` means either word and `(s)` is optional. Use a regular expression when the text has them, or the Step is `undefined`.
 
 ## Process
 
