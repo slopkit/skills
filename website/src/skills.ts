@@ -83,6 +83,12 @@ export const GROUPS: Group[] = [
     skills: ['hunt'],
   },
   {
+    id: 'pile',
+    name: 'Pile',
+    line: 'Work in a Thread on SlopKit Pile: wait for Checks, ask people, hand on a Stage and land.',
+    skills: ['pile'],
+  },
+  {
     id: 'product',
     name: 'Product',
     line: 'Find what a product still lacks before or after launch, and get a list of prompts that fix it.',
