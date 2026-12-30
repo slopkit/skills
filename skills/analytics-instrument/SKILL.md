@@ -1,6 +1,6 @@
 ---
 name: analytics-instrument
-description: Use when adding a new SlopKit Analytics event or metric to a product — pick a name and schema, implement the track or metric call, write the catalog file, then add a dedicated panel page. After the name exists, use analytics-page for the page. Do not invent generic views that already exist on /events and /metrics.
+description: Use when adding a new SlopKit Analytics event or metric to a product — pick a name and schema, implement the track or metric call, write the catalog file, then add a dedicated panel page. After the name exists, use analytics-page for the page. Do not invent generic views that already exist on /p/events and /p/metrics.
 license: EUPL-1.2
 ---
 
@@ -14,7 +14,7 @@ If the name already exists in catalog or infer, do not invent a second name. Use
 
 - Event: a verb phrase the product already uses in the UI or logs (`Signed Up`, `Checkout Failed`). Track needs `event` plus `userId` or `anonymousId`.
 - Metric: a dotted name (`checkout.latency`) with a numeric `value`. Attributes are opaque keys.
-- Catalog is one DuckDB `STRUCT` file: `catalog/events/<name>.struct` casts `events.properties`; `catalog/metrics/<name>.struct` casts `metrics.attributes`. The STRUCT body does not repeat the column name. Percent-encode path-illegal characters in the stem.
+- Catalog is one DuckDB `STRUCT` file: `catalog/events/<name>.struct` types `events.properties` in the view `ev_<name>`; `catalog/metrics/<name>.struct` types `metrics.attributes` in `m_<name>`. The STRUCT body does not repeat the column name: `STRUCT("plan" VARCHAR, "seats" BIGINT)`. Types are `VARCHAR`, `BIGINT`, `DOUBLE`, `BOOLEAN`, `TIMESTAMP`, `DATE` and `VARCHAR[]`. A field that does not fit its type reads as `NULL`. Percent-encode path-illegal characters in the stem.
 
 Do not invent a third property bag. Keep Segment `properties` and OTLP `attributes`.
 
@@ -28,7 +28,7 @@ Call the new name from the real feature path, not from a one-off script you leav
 
 Brainstorm cuts that this name can actually answer: a property you just stored, a failure reason, a step, a duration. Write those down, then keep the ones the schema supports.
 
-Do **not** add generic views that `/events` and `/metrics` already serve (all names, daily volume for everything, a raw log of everything).
+Do **not** add generic views that `/p/events` and `/p/metrics` already serve (all names, daily volume for everything, a raw log of everything).
 
 ## Page
 
