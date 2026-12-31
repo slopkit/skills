@@ -8,7 +8,7 @@ include:
     inputs:
       stage: check
       gate: ci
-      version: "1446341f"
+      version: "12dbae73"
   # Lighthouse budget and Push deploy for the site in website/.
   - project: slopkit/site
     ref: main
