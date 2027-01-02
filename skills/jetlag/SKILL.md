@@ -19,12 +19,14 @@ Read the code that decides, then pick:
 | The limit compares | Do |
 |---|---|
 | the wall clock (`SystemTime`, `Date.now`, `time.time`) with a stored time | shift |
-| a monotonic clock (`Instant`, `time.Since`, `performance.now`) | shift with `--monotonic`; restart the process after the reset, or its timers can hang |
+| a monotonic clock (`Instant`, `time.Since`, `performance.now`) | shift with `--monotonic`, see below |
 | a file's age (`now - mtime`) | shift the process that reads it. File times come from the kernel and stay real, so even a file written a moment ago looks old |
 | the database's `now()` | shift the database's processes too |
-| nothing: it waits in a sleep, a timer or a poll timeout | Jetlag does not shorten the wait. Trigger the work another way, or lower the interval in the settings |
+| nothing: it already waits in a sleep or a timer | Go and Node: `--monotonic` fires the timers that are due. Python, Rust and `sleep` wait on in real time: trigger the work another way, or lower the interval in the settings |
 
 Processes that compare times with each other need the same shift.
+
+`--monotonic` has two traps (seen with Jetlag 0.1.1). In Python and Rust, a wait that starts after the shift can last the whole offset longer: `time.sleep(1)` and `recv_timeout` of one second hang for 11 minutes after a shift of 11. And after a reset, timers set during the shift can hang, so restart the process.
 
 ## 2. Shift at the right moment
 
