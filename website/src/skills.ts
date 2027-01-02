@@ -79,8 +79,8 @@ export const GROUPS: Group[] = [
   {
     id: 'testing',
     name: 'Testing',
-    line: 'Write, run and debug end-to-end tests with SlopKit Hunt.',
-    skills: ['hunt'],
+    line: 'Write, run and debug end-to-end tests with SlopKit Hunt, and move the clock with SlopKit Jetlag instead of waiting.',
+    skills: ['hunt', 'jetlag'],
   },
   {
     id: 'pile',
