@@ -8,7 +8,7 @@ license: EUPL-1.2
 
 `jetlag` shifts the clock a running process sees, static Go and Rust binaries included. A test that would wait 10 minutes takes seconds, and runs the real code with its real limit.
 
-Linux x86-64 only. Shift processes you can throw away: a test run, a local container, a test environment. Install with `curl -fsSL https://jetlag.slopkit.dev/install.sh | sh`; `jetlag <command> -h` has the flags. `DO_NOT_TRACK=1` turns telemetry off.
+Linux x86-64 only. Shift processes you can throw away: a test run, a local container, a test environment. Needs Jetlag 0.3.0 (`jetlag version`; `jetlag update` raises it). Install with `curl -fsSL https://jetlag.slopkit.dev/install.sh | sh`; `jetlag <command> -h` has the flags. `DO_NOT_TRACK=1` turns telemetry off.
 
 In a Hunt Scenario, use `ctx.clock.shift("15d")` instead: it drives Jetlag and resets the clock (skill `hunt`).
 
@@ -19,14 +19,19 @@ Read the code that decides, then pick:
 | The limit compares | Do |
 |---|---|
 | the wall clock (`SystemTime`, `Date.now`, `time.time`) with a stored time | shift |
-| a monotonic clock (`Instant`, `time.Since`, `performance.now`) | shift with `--monotonic`, see below |
+| a monotonic clock (`Instant`, `time.Since`, `performance.now`) | shift with `--monotonic` |
 | a file's age (`now - mtime`) | shift the process that reads it. File times come from the kernel and stay real, so even a file written a moment ago looks old |
 | the database's `now()` | shift the database's processes too |
-| nothing: it already waits in a sleep or a timer | Go and Node: `--monotonic` fires the timers that are due. Python, Rust and `sleep` wait on in real time: trigger the work another way, or lower the interval in the settings |
+| nothing: it already waits in a sleep or a timeout | shift with `--wake`: waits that are due end at once, longer ones get shorter. It implies `--monotonic` |
+| nothing: `timerfd`, `alarm`, `setitimer` or a socket timeout | these stay on real time. Trigger the work another way, or lower the interval in the settings |
 
 Processes that compare times with each other need the same shift.
 
-`--monotonic` has two traps (seen with Jetlag 0.1.1). In Python and Rust, a wait that starts after the shift can last the whole offset longer: `time.sleep(1)` and `recv_timeout` of one second hang for 11 minutes after a shift of 11. And after a reset, timers set during the shift can hang, so restart the process.
+After `--monotonic` or `--wake`, three things change:
+
+- Start the program with `jetlag run`. In a process Jetlag did not start, new waits such as Python's `time.sleep(1)` or Rust's `recv_timeout` last longer by the whole offset, and Jetlag warns about it.
+- The program then ends when Jetlag is killed, so keep `jetlag run` alive until the test is done.
+- Restart the program after a reset: a Go timer set during the shift waits for the shifted time, and Node aborts when its clock goes back to before it started.
 
 ## 2. Shift at the right moment
 
