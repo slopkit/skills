@@ -34,6 +34,7 @@ Personal skills for technical writing and SlopKit Push deploys.
 - `release-website`
 - `slopkit-website`
 - `hunt`
+- `jetlag`
 - `pile`
 - `product-audit`, with one `product-audit-<category>` skill per audit
   Category: `seo`, `agent-readiness`, `positioning`, `onboarding-docs`,
@@ -112,6 +113,10 @@ deploys. The agent applies it when that work starts.
 Snapshots, Stubs and Clock Shifts for Controlled Environments, and reading a
 failed run. `reference.md` has the Step API, `hunt.toml` and the flags;
 `pitfalls.md` has the mistakes that failed runs before.
+
+`jetlag` is for tests that would have to wait: it shifts a process's clock with
+SlopKit Jetlag, says which clocks and files move and which stay real, and asks
+for a run of the old version as proof.
 
 `pile` is for code that lives on a SlopKit Pile server: starting or joining a
 Thread, waiting for Checks, handing on a Stage, asking a person, and landing. It
